@@ -11,97 +11,118 @@ DataManager::~DataManager() {
     delete[] data;
 }
 
-void DataManager::inputManually() {
-    cout << "Enter the size of the array: ";
-    int newSize;
-    if (!(cin >> newSize) || newSize <= 0) {
-        cout << "Invalid size. Please enter a positive integer." << endl;
-        cin.clear();
-        cin.ignore(1000, '\n');
+void DataManager::copyFrom(const DataManager& other) {
+    if (this == &other) {
         return;
     }
 
-    // Clean up old data if any
     delete[] data;
-    size = newSize;
-    data = new int[size];
+    size = other.size;
 
-    cout << "Enter " << size << " integers:" << endl;
-    for (int i = 0; i < size; ++i) {
-        cout << "Element [" << i << "]: ";
-        while (!(cin >> data[i]) || data[i] < 0) { // Assuming non-negative for simplicity
-             cout << "Invalid input. Please enter a non-negative integer: ";
-             cin.clear();
-             cin.ignore(1000, '\n');
+    if (size > 0 && other.data != nullptr) {
+        data = new int[size];
+        for (int i = 0; i < size; ++i) {
+            data[i] = other.data[i];
         }
+    } else {
+        data = nullptr;
+        size = 0;
     }
 }
 
-void DataManager::generateRandom() {
+bool DataManager::inputManually() {
     cout << "Enter the size of the array: ";
     int newSize;
     if (!(cin >> newSize) || newSize <= 0) {
         cout << "Invalid size. Please enter a positive integer." << endl;
         cin.clear();
         cin.ignore(1000, '\n');
-        return;
+        return false;
+    }
+
+    int* newData = new int[newSize];
+
+    cout << "Enter " << newSize << " integers:" << endl;
+    for (int i = 0; i < newSize; ++i) {
+        cout << "Element [" << i << "]: ";
+        while (!(cin >> newData[i])) {
+            cout << "Invalid input. Please enter an integer: ";
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
+    }
+
+    delete[] data;
+    data = newData;
+    size = newSize;
+    return true;
+}
+
+bool DataManager::generateRandom() {
+    cout << "Enter the size of the array: ";
+    int newSize;
+    if (!(cin >> newSize) || newSize <= 0) {
+        cout << "Invalid size. Please enter a positive integer." << endl;
+        cin.clear();
+        cin.ignore(1000, '\n');
+        return false;
     }
 
     delete[] data;
     size = newSize;
     data = new int[size];
 
-    srand(static_cast<unsigned int>(time(0)));
+    srand(time(0));
 
     cout << "Generating " << size << " random integers..." << endl;
     for (int i = 0; i < size; ++i) {
-        data[i] = rand() % 100; // Random numbers between 0 and 99
+        data[i] = rand() % 100;
     }
+    return true;
 }
 
-void DataManager::generateAscending() {
-    cout << "Enter the size of the array: ";
-    int newSize;
-    if (!(cin >> newSize) || newSize <= 0) {
-        cout << "Invalid size. Please enter a positive integer." << endl;
-        cin.clear();
-        cin.ignore(1000, '\n');
-        return;
+bool DataManager::generateAscending() {
+    if (size <= 0) {
+        cout << "No data available to sort. Please generate data first." << endl;
+        return false;
     }
 
-    delete[] data;
-    size = newSize;
-    data = new int[size];
-
-    cout << "Generating " << size << " ascending integers..." << endl;
-    int currentVal = 0;
+    cout << "Generating ascending order based on current size (" << size << ")..." << endl;
     for (int i = 0; i < size; ++i) {
-        data[i] = currentVal;
-        currentVal += (rand() % 10) + 1; // Increment by 1-10 to ensure strictly ascending or just use +1
+        data[i] = i;
     }
+    return true;
 }
 
-void DataManager::generateDescending() {
-    cout << "Enter the size of the array: ";
-    int newSize;
-    if (!(cin >> newSize) || newSize <= 0) {
-        cout << "Invalid size. Please enter a positive integer." << endl;
-        cin.clear();
-        cin.ignore(1000, '\n');
+bool DataManager::generateDescending() {
+    if (size <= 0) {
+        cout << "No data available to sort. Please generate data first." << endl;
+        return false;
+    }
+
+    cout << "Generating descending order based on current size (" << size << ")..." << endl;
+    for (int i = 0; i < size; ++i) {
+        data[i] = size - i - 1;
+    }
+    return true;
+}
+
+void DataManager::sortAscending() {
+    if (size <= 0) {
+        cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
+    // TODO: Implement custom sorting algorithm
+    cout << "Sorting functionality will be implemented in Phase 4." << endl;
+}
 
-    delete[] data;
-    size = newSize;
-    data = new int[size];
-
-    cout << "Generating " << size << " descending integers..." << endl;
-    int currentVal = 100;
-    for (int i = 0; i < size; ++i) {
-        data[i] = currentVal;
-        currentVal -= (rand() % 10) + 1;
-        if (currentVal < 0) currentVal = 0; // Prevent negative for simple demo
+void DataManager::sortDescending() {
+    if (size <= 0) {
+        cout << "No data available to sort. Please generate data first." << endl;
+        return;
     }
+    // TODO: Implement custom sorting algorithm
+    cout << "Sorting functionality will be implemented in Phase 4." << endl;
 }
 
 void DataManager::display() const {
@@ -112,7 +133,10 @@ void DataManager::display() const {
 
     cout << "Array elements: [ ";
     for (int i = 0; i < size; ++i) {
-        cout << data[i] << (i == size - 1 ? "" : ", ");
+        cout << data[i];
+        if (i < size - 1) {
+            cout << ", ";
+        }
     }
     cout << " ]" << endl;
 }

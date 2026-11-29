@@ -8,10 +8,139 @@ Application::Application() {
 }
 
 void Application::run() {
-    cout << "========================================" << endl;
-    cout << "       DSA Analyzer - Welcome!         " << endl;
-    cout << "========================================" << endl;
-    cout << "Initializing application..." << endl;
-    cout << "Ready to explore Data Structures & Algorithms." << endl;
-    cout << "========================================" << endl;
+    int choice;
+    while (true) {
+        cout << "\n========================================" << endl;
+        cout << "       DSA Analyzer - Main Menu         " << endl;
+        cout << "========================================" << endl;
+        cout << "1. Data Management" << endl;
+        cout << "2. Display Current Data" << endl;
+        cout << "3. Exit" << endl;
+        cout << "========================================" << endl;
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "Invalid input. Please enter a number." << endl;
+            cin.clear();
+            cin.ignore(1000, '\n');
+            continue;
+        }
+
+        if (choice == 3) {
+            cout << "Exiting application. Goodbye!" << endl;
+            break;
+        }
+
+        switch (choice) {
+            case 1:
+                showDataManagementMenu();
+                break;
+            case 2:
+                dataManager.display();
+                break;
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+                break;
+        }
+    }
+}
+
+void Application::showDataManagementMenu() {
+    int choice;
+    while (true) {
+        cout << "\n--- Data Management ---" << endl;
+        cout << "1. Manual Input" << endl;
+        cout << "2. Random Data Generation" << endl;
+        cout << "3. Keep Original Data" << endl;
+        cout << "4. Generate Ascending Data" << endl;
+        cout << "5. Generate Descending Data" << endl;
+        cout << "6. Back to Main Menu" << endl;
+        cout << "-----------------------" << endl;
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "Invalid input. Please enter a number." << endl;
+            cin.clear();
+            cin.ignore(1000, '\n');
+            continue;
+        }
+
+        if (choice == 6) {
+            break;
+        }
+
+        bool dataCreated = false;
+
+        switch (choice) {
+            case 1:
+                dataCreated = dataManager.inputManually();
+                break;
+            case 2:
+                dataCreated = dataManager.generateRandom();
+                break;
+            case 3:
+                if (originalDataManager.getSize() > 0) {
+                    dataManager.copyFrom(originalDataManager);
+                    dataCreated = true;
+                } else {
+                    cout << "No original data available." << endl;
+                    dataCreated = false;
+                }
+                break;
+            case 4:
+                dataCreated = dataManager.generateAscending();
+                break;
+            case 5:
+                dataCreated = dataManager.generateDescending();
+                break;
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+                continue;
+        }
+
+        if (dataCreated) {
+            // If we just created new data (Manual or Random), save it as original
+            if (choice == 1 || choice == 2) {
+                originalDataManager.copyFrom(dataManager);
+            }
+
+            dataManager.display();
+            showTransformationMenu();
+        }
+    }
+}
+
+void Application::showTransformationMenu() {
+    int choice;
+    while (true) {
+        cout << "\n--- Transformation Menu ---" << endl;
+        cout << "1. Sort Ascending" << endl;
+        cout << "2. Sort Descending" << endl;
+        cout << "3. Back to Data Management" << endl;
+        cout << "-----------------------" << endl;
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "Invalid input. Please enter a number." << endl;
+            cin.clear();
+            cin.ignore(1000, '\n');
+            continue;
+        }
+
+        switch (choice) {
+            case 1:
+                dataManager.sortAscending();
+                dataManager.display();
+                break;
+            case 2:
+                dataManager.sortDescending();
+                dataManager.display();
+                break;
+            case 3:
+                return;
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+                break;
+        }
+    }
 }
