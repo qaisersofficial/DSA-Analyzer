@@ -2,22 +2,27 @@
 #define DATAMANAGER_H
 
 class DataManager {
-private:
-    int* data;
-    int size;
-
 public:
     DataManager();
     ~DataManager();
 
-    void inputManually();
-    void generateRandom();
-    void generateAscending();
-    void generateDescending();
+    bool inputManually();
+    bool generateRandom();
+    bool generateAscending();
+    bool generateDescending();
+
+    void sortAscending();
+    void sortDescending();
     void display() const;
+
+    void copyFrom(const DataManager& other);
 
     int* getData() const;
     int getSize() const;
+
+private:
+    int* data;
+    int size;
 };
 
 #endif // DATAMANAGER_H
