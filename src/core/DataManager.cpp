@@ -1,4 +1,5 @@
 #include "DataManager.h"
+#include "linear/array/sorting/BubbleSort.h"
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
@@ -112,8 +113,8 @@ void DataManager::sortAscending() {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    // TODO: Implement custom sorting algorithm
-    cout << "Sorting functionality will be implemented in Phase 4." << endl;
+    BubbleSort::sortAscending(data, size);
+    cout << "Data sorted in ascending order using Bubble Sort." << endl;
 }
 
 void DataManager::sortDescending() {
@@ -121,8 +122,8 @@ void DataManager::sortDescending() {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    // TODO: Implement custom sorting algorithm
-    cout << "Sorting functionality will be implemented in Phase 4." << endl;
+    BubbleSort::sortDescending(data, size);
+    cout << "Data sorted in descending order using Bubble Sort." << endl;
 }
 
 void DataManager::display() const {
