@@ -1,4 +1,6 @@
 #include "Application.h"
+#include "linear/array/searching/LinearSearch.h"
+#include "linear/array/searching/BinarySearch.h"
 #include <iostream>
 
 using namespace std;
@@ -14,8 +16,9 @@ void Application::run() {
         cout << "       DSA Analyzer - Main Menu         " << endl;
         cout << "========================================" << endl;
         cout << "1. Data Management" << endl;
-        cout << "2. Display Current Data" << endl;
-        cout << "3. Exit" << endl;
+        cout << "2. Searching Algorithms" << endl;
+        cout << "3. Display Current Data" << endl;
+        cout << "4. Exit" << endl;
         cout << "========================================" << endl;
         cout << "Enter your choice: ";
 
@@ -26,7 +29,7 @@ void Application::run() {
             continue;
         }
 
-        if (choice == 3) {
+        if (choice == 4) {
             cout << "Exiting application. Goodbye!" << endl;
             break;
         }
@@ -36,6 +39,9 @@ void Application::run() {
                 showDataManagementMenu();
                 break;
             case 2:
+                showSearchingMenu();
+                break;
+            case 3:
                 dataManager.display();
                 break;
             default:
@@ -201,6 +207,83 @@ void Application::showTransformationMenu() {
             default:
                 cout << "Invalid choice. Please try again." << endl;
                 break;
+        }
+    }
+}
+
+void Application::showSearchingMenu() {
+    int choice;
+    int target;
+    while (true) {
+        cout << "\n--- Searching Menu ---" << endl;
+        cout << "1. Linear Search" << endl;
+        cout << "2. Iterative Binary Search" << endl;
+        cout << "3. Recursive Binary Search" << endl;
+        cout << "4. Back" << endl;
+        cout << "-----------------------" << endl;
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "Invalid input. Please enter a number." << endl;
+            cin.clear();
+            cin.ignore(1000, '\n');
+            continue;
+        }
+
+        if (choice == 4) {
+            return;
+        }
+
+        if (dataManager.getSize() <= 0) {
+            cout << "Array is empty. Please generate data first." << endl;
+            continue;
+        }
+
+        cout << "Enter target value to search: ";
+        if (!(cin >> target)) {
+            cout << "Invalid input. Please enter an integer." << endl;
+            cin.clear();
+            cin.ignore(1000, '\n');
+            continue;
+        }
+
+        int index = -1;
+        int* data = dataManager.getData();
+        int size = dataManager.getSize();
+
+        switch (choice) {
+            case 1:
+                index = LinearSearch::search(data, size, target);
+                break;
+            case 2:
+            case 3:
+            {
+                bool isSortedAsc = true;
+                bool isSortedDesc = true;
+                for (int i = 0; i < size - 1; ++i) {
+                    if (data[i] > data[i+1]) isSortedAsc = false;
+                    if (data[i] < data[i+1]) isSortedDesc = false;
+                }
+                if (!isSortedAsc && !isSortedDesc) {
+                    cout << "Array is not sorted. Binary search requires a sorted array." << endl;
+                    continue;
+                }
+
+                if (choice == 2)
+                    index = BinarySearch::iterativeSearch(data, size, target, isSortedAsc);
+                else
+                    index = BinarySearch::recursiveSearch(data, 0, size - 1, target, isSortedAsc);
+                break;
+            }
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+                continue;
+        }
+
+        if (index != -1) {
+            cout << "Value " << target << " found at index: " << index << endl;
+        } else {
+            cout << "Value " << target << " not found." << endl;
         }
     }
 }
