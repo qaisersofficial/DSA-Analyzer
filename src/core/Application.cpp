@@ -120,9 +120,11 @@ void Application::showTransformationMenu() {
         cout << "4. Selection Sort Descending" << endl;
         cout << "5. Insertion Sort Ascending" << endl;
         cout << "6. Insertion Sort Descending" << endl;
-        cout << "7. Merge Sort Ascending" << endl;
-        cout << "8. Merge Sort Descending" << endl;
-        cout << "9. Back to Data Management" << endl;
+        cout << "7. Quick Sort Ascending" << endl;
+        cout << "8. Quick Sort Descending" << endl;
+        cout << "9. Merge Sort Ascending" << endl;
+        cout << "10. Merge Sort Descending" << endl;
+        cout << "11. Back to Data Management" << endl;
         cout << "-----------------------" << endl;
         cout << "Enter your choice: ";
 
@@ -159,14 +161,22 @@ void Application::showTransformationMenu() {
                 dataManager.display();
                 break;
             case 7:
-                dataManager.sortMergeAscending();
+                dataManager.sortQuickAscending();
                 dataManager.display();
                 break;
             case 8:
-                dataManager.sortMergeDescending();
+                dataManager.sortQuickDescending();
                 dataManager.display();
                 break;
             case 9:
+                dataManager.sortMergeAscending();
+                dataManager.display();
+                break;
+            case 10:
+                dataManager.sortMergeDescending();
+                dataManager.display();
+                break;
+            case 11:
                 return;
             default:
                 cout << "Invalid choice. Please try again." << endl;

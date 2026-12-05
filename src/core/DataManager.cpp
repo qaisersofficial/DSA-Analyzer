@@ -3,6 +3,7 @@
 #include "linear/array/sorting/SelectionSort.h"
 #include "linear/array/sorting/InsertionSort.h"
 #include "linear/array/sorting/MergeSort.h"
+#include "linear/array/sorting/QuickSort.h"
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
@@ -181,6 +182,24 @@ void DataManager::sortMergeDescending() {
     }
     MergeSort::sortDescending(data, size);
     cout << "Data sorted in descending order using Merge Sort." << endl;
+}
+
+void DataManager::sortQuickAscending() {
+    if (size <= 0) {
+        cout << "No data available to sort. Please generate data first." << endl;
+        return;
+    }
+    QuickSort::sortAscending(data, size);
+    cout << "Data sorted in ascending order using Quick Sort." << endl;
+}
+
+void DataManager::sortQuickDescending() {
+    if (size <= 0) {
+        cout << "No data available to sort. Please generate data first." << endl;
+        return;
+    }
+    QuickSort::sortDescending(data, size);
+    cout << "Data sorted in descending order using Quick Sort." << endl;
 }
 
 void DataManager::display() const {
