@@ -23,6 +23,8 @@ public:
     void sortQuickDescending();
     void sortHeapAscending();
     void sortHeapDescending();
+    void sortShellAscending();
+    void sortShellDescending();
     void display() const;
 
     void copyFrom(const DataManager& other);

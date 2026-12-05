@@ -5,6 +5,7 @@
 #include "linear/array/sorting/MergeSort.h"
 #include "linear/array/sorting/QuickSort.h"
 #include "linear/array/sorting/HeapSort.h"
+#include "linear/array/sorting/ShellSort.h"
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
@@ -219,6 +220,24 @@ void DataManager::sortHeapDescending() {
     }
     HeapSort::sortDescending(data, size);
     cout << "Data sorted in descending order using Heap Sort." << endl;
+}
+
+void DataManager::sortShellAscending() {
+    if (size <= 0) {
+        cout << "No data available to sort. Please generate data first." << endl;
+        return;
+    }
+    ShellSort::sortAscending(data, size);
+    cout << "Data sorted in ascending order using Shell Sort." << endl;
+}
+
+void DataManager::sortShellDescending() {
+    if (size <= 0) {
+        cout << "No data available to sort. Please generate data first." << endl;
+        return;
+    }
+    ShellSort::sortDescending(data, size);
+    cout << "Data sorted in descending order using Shell Sort." << endl;
 }
 
 void DataManager::display() const {
