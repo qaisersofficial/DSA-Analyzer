@@ -114,9 +114,11 @@ void Application::showTransformationMenu() {
     int choice;
     while (true) {
         cout << "\n--- Transformation Menu ---" << endl;
-        cout << "1. Sort Ascending" << endl;
-        cout << "2. Sort Descending" << endl;
-        cout << "3. Back to Data Management" << endl;
+        cout << "1. Bubble Sort Ascending" << endl;
+        cout << "2. Bubble Sort Descending" << endl;
+        cout << "3. Selection Sort Ascending" << endl;
+        cout << "4. Selection Sort Descending" << endl;
+        cout << "5. Back to Data Management" << endl;
         cout << "-----------------------" << endl;
         cout << "Enter your choice: ";
 
@@ -137,6 +139,14 @@ void Application::showTransformationMenu() {
                 dataManager.display();
                 break;
             case 3:
+                dataManager.sortSelectionAscending();
+                dataManager.display();
+                break;
+            case 4:
+                dataManager.sortSelectionDescending();
+                dataManager.display();
+                break;
+            case 5:
                 return;
             default:
                 cout << "Invalid choice. Please try again." << endl;
