@@ -15,6 +15,8 @@ public:
     void sortDescending();
     void sortSelectionAscending();
     void sortSelectionDescending();
+    void sortInsertionAscending();
+    void sortInsertionDescending();
     void display() const;
 
     void copyFrom(const DataManager& other);

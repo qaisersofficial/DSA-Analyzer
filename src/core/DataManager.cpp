@@ -1,6 +1,7 @@
 #include "DataManager.h"
 #include "linear/array/sorting/BubbleSort.h"
 #include "linear/array/sorting/SelectionSort.h"
+#include "linear/array/sorting/InsertionSort.h"
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
@@ -143,6 +144,24 @@ void DataManager::sortSelectionDescending() {
     }
     SelectionSort::sortDescending(data, size);
     cout << "Data sorted in descending order using Selection Sort." << endl;
+}
+
+void DataManager::sortInsertionAscending() {
+    if (size <= 0) {
+        cout << "No data available to sort. Please generate data first." << endl;
+        return;
+    }
+    InsertionSort::sortAscending(data, size);
+    cout << "Data sorted in ascending order using Insertion Sort." << endl;
+}
+
+void DataManager::sortInsertionDescending() {
+    if (size <= 0) {
+        cout << "No data available to sort. Please generate data first." << endl;
+        return;
+    }
+    InsertionSort::sortDescending(data, size);
+    cout << "Data sorted in descending order using Insertion Sort." << endl;
 }
 
 void DataManager::display() const {
