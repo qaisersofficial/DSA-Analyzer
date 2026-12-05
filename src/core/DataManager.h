@@ -21,6 +21,8 @@ public:
     void sortMergeDescending();
     void sortQuickAscending();
     void sortQuickDescending();
+    void sortHeapAscending();
+    void sortHeapDescending();
     void display() const;
 
     void copyFrom(const DataManager& other);
