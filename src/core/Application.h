@@ -13,6 +13,7 @@ private:
     DataManager originalDataManager;
     void showDataManagementMenu();
     void showTransformationMenu();
+    void showSearchingMenu();
 };
 
 #endif // APPLICATION_H
