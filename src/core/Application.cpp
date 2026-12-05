@@ -124,7 +124,9 @@ void Application::showTransformationMenu() {
         cout << "8. Quick Sort Descending" << endl;
         cout << "9. Merge Sort Ascending" << endl;
         cout << "10. Merge Sort Descending" << endl;
-        cout << "11. Back to Data Management" << endl;
+        cout << "11. Heap Sort Ascending" << endl;
+        cout << "12. Heap Sort Descending" << endl;
+        cout << "13. Back to Data Management" << endl;
         cout << "-----------------------" << endl;
         cout << "Enter your choice: ";
 
@@ -177,6 +179,14 @@ void Application::showTransformationMenu() {
                 dataManager.display();
                 break;
             case 11:
+                dataManager.sortHeapAscending();
+                dataManager.display();
+                break;
+            case 12:
+                dataManager.sortHeapDescending();
+                dataManager.display();
+                break;
+            case 13:
                 return;
             default:
                 cout << "Invalid choice. Please try again." << endl;
