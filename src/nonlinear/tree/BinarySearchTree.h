@@ -1,0 +1,37 @@
+#ifndef BINARYSEARCHTREE_H
+#define BINARYSEARCHTREE_H
+
+struct BSTNode {
+    int data;
+    BSTNode* left;
+    BSTNode* right;
+    BSTNode(int val) : data(val), left(nullptr), right(nullptr) {}
+};
+
+class BinarySearchTree {
+private:
+    BSTNode* root;
+    BSTNode* insert(BSTNode* node, int val);
+    bool search(BSTNode* node, int val);
+    BSTNode* deleteNode(BSTNode* node, int val);
+    BSTNode* findMin(BSTNode* node);
+    void deleteTree(BSTNode* node);
+    void inorder(BSTNode* node);
+    void preorder(BSTNode* node);
+    void postorder(BSTNode* node);
+    int countNodes(BSTNode* node);
+
+public:
+    BinarySearchTree();
+    ~BinarySearchTree();
+    bool insert(int val);
+    bool search(int val);
+    void deleteNode(int val);
+    void displayInorder();
+    void displayPreorder();
+    void displayPostorder();
+    int countNodes();
+    void generateRandom(int count);
+};
+
+#endif
