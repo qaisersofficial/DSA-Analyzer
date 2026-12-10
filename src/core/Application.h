@@ -14,6 +14,18 @@ private:
     void showDataManagementMenu();
     void showTransformationMenu();
     void showSearchingMenu();
+    void showLinkedListMenu();
+    void showDoublyLinkedListMenu();
+    void showCircularLinkedListMenu();
+    void showTreeOperationsMenu();
+    void showBinaryTreeMenu();
+    void showBinarySearchTreeMenu();
+    void showAVLTreeMenu();
+    void showMinHeapMenu();
+    void showMaxHeapMenu();
+    void showGraphOperationsMenu();
+    void showGraphMatrixMenu();
+    void showGraphListMenu();
 };
 
 #endif // APPLICATION_H
