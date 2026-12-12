@@ -194,7 +194,6 @@ void AVLTree::generateRandom(int count) {
     }
     deleteTree(root);
     root = nullptr;
-    srand(time(0));
     int inserted = 0;
     for (int i = 0; i < count; ++i) {
         if (insert(rand() % 100)) inserted++;
