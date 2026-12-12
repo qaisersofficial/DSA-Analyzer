@@ -104,3 +104,12 @@ Partition(array, low, high)
 - Sorted data is the worst case here because the pivot is always the last value.
 - Empty and one-element arrays need no work and return safely.
 - Negative and duplicate values sort in the same way as other values.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [QuickSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/QuickSort.h)
+- [QuickSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/QuickSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/05-QuickSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/05-QuickSort/QuickSort-flowcharts.drawio)

@@ -98,3 +98,12 @@ RemoveMax()
 
 - The root is always the maximum value. Reading it takes O(1) time.
 - Heap array is not fully sorted. Only parent-child order is fixed.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [MaxHeap.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/MaxHeap.h)
+- [MaxHeap.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/MaxHeap.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/19-MaxHeap/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/19-MaxHeap/MaxHeap-flowcharts.drawio)

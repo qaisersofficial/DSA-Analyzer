@@ -89,3 +89,12 @@ LinearSearch(array, size, target)
 
 - It works on sorted and unsorted data.
 - The first element is the best case. A missing value is the worst case.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [LinearSearch.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/LinearSearch.h)
+- [LinearSearch.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/LinearSearch.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/08-LinearSearch/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/08-LinearSearch/LinearSearch-flowcharts.drawio)

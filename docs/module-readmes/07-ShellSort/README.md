@@ -97,3 +97,12 @@ ShellSort(array, size)
 - In this project the gap is halved every time: n/2, n/4, and so on.
 - Empty and one-element arrays need no work and return safely.
 - Negative and duplicate values sort in the same way as other values.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [ShellSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/ShellSort.h)
+- [ShellSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/ShellSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/07-ShellSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/07-ShellSort/ShellSort-flowcharts.drawio)

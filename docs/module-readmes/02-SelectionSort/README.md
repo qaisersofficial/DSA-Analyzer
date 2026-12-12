@@ -95,3 +95,12 @@ SelectionSort(array, size)
 - It checks the full remaining part every time, so even sorted data takes O(n^2) comparisons.
 - Empty and one-element arrays need no work and return safely.
 - Negative and duplicate values sort in the same way as other values.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [SelectionSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/SelectionSort.h)
+- [SelectionSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/SelectionSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/02-SelectionSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/02-SelectionSort/SelectionSort-flowcharts.drawio)

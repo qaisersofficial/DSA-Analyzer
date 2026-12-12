@@ -1,59 +1,108 @@
-# Sorting Algorithms
+# Shell Sort
 
-This folder contains implementations of seven classic sorting algorithms for arrays. Each algorithm provides both ascending and descending order variants.
+**Files:** `src/linear/array/sorting/ShellSort.h and ShellSort.cpp`
 
-## Algorithms
+## What this module does
 
-### 1. Bubble Sort
-- **Time Complexity**: O(n²) average/worst, O(n) best (optimized)
-- **Space Complexity**: O(1)
-- **Stable**: Yes
-- **Description**: Repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order. Early exit stops after a pass with no swaps, giving the O(n) best case.
+Shell sort is a better form of insertion sort. It first compares values that are far apart. The distance is called the gap. The gap becomes half again and again. In the last step the gap is 1, which is normal insertion sort on nearly sorted data.
 
-### 2. Selection Sort
-- **Time Complexity**: O(n²) all cases
-- **Space Complexity**: O(1)
-- **Stable**: No
-- **Description**: Divides the array into sorted and unsorted regions. Repeatedly selects the minimum (or maximum) element from the unsorted region and moves it to the sorted region.
+## Header file (.h)
 
-### 3. Insertion Sort
-- **Time Complexity**: O(n²) average/worst, O(n) best
-- **Space Complexity**: O(1)
-- **Stable**: Yes
-- **Description**: Builds the sorted array one element at a time by inserting each new element into its correct position in the already-sorted portion.
+The header file is like a list of promises. It tells other files what
+this module can do, but it does not do the real work itself.
 
-### 4. Merge Sort
-- **Time Complexity**: O(n log n) all cases
-- **Space Complexity**: O(n) for temporary arrays
-- **Stable**: Yes
-- **Description**: Divide-and-conquer algorithm that recursively splits the array in half, sorts each half, and merges them back together.
+- The header only declares the class and its functions. It has no sorting code.
+- Both functions are static, so we call them with the class name. No object is needed.
+- Each function receives the array, the size, and PerfStats for counting.
+- Declared function: sortAscending(arr, size, stats)
+- Declared function: sortDescending(arr, size, stats)
 
-### 5. Quick Sort
-- **Time Complexity**: O(n log n) average, O(n²) worst
-- **Space Complexity**: Average O(log n), worst O(n) recursion stack (last-element pivot). Self-swaps are not counted as swaps.
-- **Stable**: No
-- **Description**: Divide-and-conquer algorithm that picks a pivot element and partitions the array around it, placing smaller elements before and larger elements after the pivot.
+![Shell Sort header file flowchart](header-flowchart.png)
 
-### 6. Heap Sort
-- **Time Complexity**: O(n log n) all cases
-- **Space Complexity**: O(1)
-- **Stable**: No
-- **Description**: Builds a binary heap (max-heap for ascending, min-heap for descending) and repeatedly extracts the root element to build the sorted array.
+## CPP file (.cpp)
 
-### 7. Shell Sort
-- **Time Complexity**: Best O(n log n), worst O(n²); average is gap-dependent for the halving gap sequence (n/2, n/4, ...)
-- **Space Complexity**: O(1)
-- **Stable**: No
-- **Description**: Generalization of insertion sort that allows exchange of far-apart elements. Uses a gap sequence that decreases over time.
+The cpp file has the real code. When a function is called, the work
+written here actually runs.
 
-## Usage
-All sorting algorithms are implemented as static methods in their respective classes. They operate on raw arrays:
-```cpp
-PerfStats stats;
-BubbleSort::sortAscending(data, size, stats);
-QuickSort::sortDescending(data, size, stats);
-// etc.
+- The cpp file has the real sorting work for both orders.
+- Counters are reset at the start, so old numbers never mix with a new run.
+- Every comparison, real swap and move is counted where it happens.
+- The array is sorted in place. The caller gives a fresh copy when the original data must stay safe.
+
+### Step by step working
+
+1. Reset comparisons, swaps and moves
+2. Set gap = size / 2
+3. Take values that are gap distance apart
+4. Shift bigger values by gap places
+5. Put the key at its correct place
+6. Make the gap half
+7. Is the gap zero?
+8. Array is sorted
+
+![Shell Sort cpp file flowchart](cpp-flowchart.png)
+
+## How both files work together
+
+First, the menu or another file includes the header file. This gives it
+the class name and function names. When the user selects this module,
+the function is called and the code in the cpp file runs. After the
+work is done, the result and counters come back and are shown on the
+screen.
+
+![Shell Sort combined flowchart](combined-flowchart.png)
+
+All three flowcharts above are also in one draw.io file:
+`ShellSort-flowcharts.drawio`. It has three pages - header file,
+cpp file and combined flow. The pictures in this README are exported
+from that same draw.io file, so both always match.
+
+## Example
+
+```
+Input:  [ 42, 17, 8, 99, 23 ]
+Working: Gap 2: 42 17 8 99 23 -> 8 17 42 99 23; Gap 1: -> 8 17 23 42 99
+Output: [ 8, 17, 23, 42, 99 ]
 ```
 
-## Integration
-Access via Main Menu → Data Management → Transformation Menu, Main Menu → Performance Analyzer, or Main Menu → Algorithm Comparison. Comparisons run every algorithm on a fresh copy of identical input and verify the sorted output.
+## Pseudocode
+
+The main working of this module in simple pseudocode:
+
+```
+ShellSort(array, size)
+    gap = size / 2
+    while gap > 0
+        for i = gap to size - 1
+            key = array[i]
+            j = i
+            while j >= gap and array[j - gap] > key
+                array[j] = array[j - gap]
+                j = j - gap
+            array[j] = key
+        gap = gap / 2
+```
+
+## Complexity
+
+| Work | Complexity |
+|---|---|
+| Best time | O(n log n) |
+| Average time | Depends on gap |
+| Worst time | O(n^2) |
+| Extra space | O(1) |
+
+## Points to remember
+
+- In this project the gap is halved every time: n/2, n/4, and so on.
+- Empty and one-element arrays need no work and return safely.
+- Negative and duplicate values sort in the same way as other values.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [ShellSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/ShellSort.h)
+- [ShellSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/ShellSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/07-ShellSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/07-ShellSort/ShellSort-flowcharts.drawio)

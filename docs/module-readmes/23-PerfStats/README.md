@@ -92,3 +92,11 @@ Reset()
 
 - Self-swaps are not counted because no real exchange happens.
 - Counters must reset before every run, including comparison runs.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [PerfStats.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/PerfStats.h)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/23-PerfStats/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/23-PerfStats/PerfStats-flowcharts.drawio)

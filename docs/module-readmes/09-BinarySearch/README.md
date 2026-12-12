@@ -99,3 +99,12 @@ BinarySearch(array, size, target)   // array must be sorted
 
 - Unsorted data is rejected with a clear message in the menu.
 - Duplicates return the first index and still take O(log n) time.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [BinarySearch.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/BinarySearch.h)
+- [BinarySearch.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/BinarySearch.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/09-BinarySearch/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/09-BinarySearch/BinarySearch-flowcharts.drawio)

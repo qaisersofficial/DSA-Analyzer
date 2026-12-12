@@ -102,3 +102,12 @@ Insert(node, value)
 
 - Balance factor means left height minus right height. It must stay between -1 and 1.
 - This is why AVL search stays fast on sorted data, unlike a plain BST.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [AVLTree.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/AVLTree.h)
+- [AVLTree.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/AVLTree.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/17-AVLTree/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/17-AVLTree/AVLTree-flowcharts.drawio)
