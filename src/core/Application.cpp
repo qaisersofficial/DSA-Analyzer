@@ -1,3 +1,4 @@
+#include "PerfStats.h"
 #include "Application.h"
 #include "linear/array/searching/LinearSearch.h"
 #include "linear/array/searching/BinarySearch.h"
@@ -237,6 +238,7 @@ void Application::showTransformationMenu() {
 void Application::showSearchingMenu() {
     int choice;
     int target;
+    PerfStats stats;
     while (true) {
         cout << "\n--- Searching Menu ---" << endl;
         cout << "1. Linear Search" << endl;
@@ -275,8 +277,7 @@ void Application::showSearchingMenu() {
         int size = dataManager.getSize();
 
         switch (choice) {
-            case 1:
-                index = LinearSearch::search(data, size, target);
+            index = LinearSearch::search(data, size, target, stats);
                 break;
             case 2:
             case 3:
@@ -293,9 +294,9 @@ void Application::showSearchingMenu() {
                 }
 
                 if (choice == 2)
-                    index = BinarySearch::iterativeSearch(data, size, target, isSortedAsc);
+                    index = BinarySearch::iterativeSearch(data, size, target, isSortedAsc, stats);
                 else
-                    index = BinarySearch::recursiveSearch(data, 0, size - 1, target, isSortedAsc);
+                    index = BinarySearch::recursiveSearch(data, 0, size - 1, target, isSortedAsc, stats);
                 break;
             }
             default:
