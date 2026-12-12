@@ -77,3 +77,8 @@ This folder contains implementations of three fundamental linked list types for 
 
 ## Usage
 Access via Main Menu → Linked List Operations → Select list type.
+---
+
+## Menu Operations and Metrics
+
+All three lists support insert/delete at the beginning, end and a 1-based position, search, display, count, random list generation (values 0 to 99, replacing the old list), and a time/space complexity display. Search reports the actual node visits/comparisons and measured execution time; search complexity is O(n) and space complexity is O(n) for n nodes.

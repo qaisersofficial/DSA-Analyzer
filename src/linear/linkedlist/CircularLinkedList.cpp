@@ -1,4 +1,5 @@
 #include "CircularLinkedList.h"
+#include <cstdlib>
 #include <iostream>
 
 using namespace std;
@@ -158,4 +159,30 @@ void CircularLinkedList::deleteFromPosition(int pos) {
     CircularNode* toDelete = temp->next;
     temp->next = toDelete->next;
     delete toDelete;
+}
+
+bool CircularLinkedList::search(int val, int& nodeVisits) {
+    nodeVisits = 0;
+    if (head == nullptr) return false;
+    CircularNode* temp = head;
+    do {
+        nodeVisits++;
+        if (temp->data == val) return true;
+        temp = temp->next;
+    } while (temp != head);
+    return false;
+}
+
+void CircularLinkedList::generateRandom(int count) {
+    if (count <= 0) {
+        cout << "Invalid count." << endl;
+        return;
+    }
+    // Replace the old list with a fresh random list (values 0 to 99).
+    while (head != nullptr) {
+        deleteFromBeginning();
+    }
+    for (int i = 0; i < count; ++i) {
+        insertAtEnd(rand() % 100);
+    }
 }
