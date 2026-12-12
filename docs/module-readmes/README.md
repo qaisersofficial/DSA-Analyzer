@@ -1,0 +1,28 @@
+# Module Notes
+
+This folder has one README for every module of the project. Each README explains the header file, the cpp file, and how both files work together. Flowcharts are given as pictures and also as one draw.io file with three pages.
+
+1. [Bubble Sort](01-BubbleSort/README.md)
+2. [Selection Sort](02-SelectionSort/README.md)
+3. [Insertion Sort](03-InsertionSort/README.md)
+4. [Merge Sort](04-MergeSort/README.md)
+5. [Quick Sort](05-QuickSort/README.md)
+6. [Heap Sort](06-HeapSort/README.md)
+7. [Shell Sort](07-ShellSort/README.md)
+8. [Linear Search](08-LinearSearch/README.md)
+9. [Binary Search](09-BinarySearch/README.md)
+10. [Singly Linked List](10-SinglyLinkedList/README.md)
+11. [Doubly Linked List](11-DoublyLinkedList/README.md)
+12. [Circular Linked List](12-CircularLinkedList/README.md)
+13. [Stack](13-Stack/README.md)
+14. [Queue](14-Queue/README.md)
+15. [Binary Tree](15-BinaryTree/README.md)
+16. [Binary Search Tree](16-BinarySearchTree/README.md)
+17. [AVL Tree](17-AVLTree/README.md)
+18. [Min Heap](18-MinHeap/README.md)
+19. [Max Heap](19-MaxHeap/README.md)
+20. [Graph (Adjacency Matrix)](20-GraphMatrix/README.md)
+21. [Graph (Adjacency List)](21-GraphList/README.md)
+22. [Data Manager](22-DataManager/README.md)
+23. [Performance Stats](23-PerfStats/README.md)
+24. [Application (Menus)](24-Application/README.md)
