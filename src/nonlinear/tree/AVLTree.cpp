@@ -6,7 +6,7 @@
 
 using namespace std;
 
-AVLTree::AVLTree() : root(nullptr) {}
+AVLTree::AVLTree() : root(nullptr), rotationCount(0) {}
 
 AVLTree::~AVLTree() {
     deleteTree(root);
@@ -28,6 +28,7 @@ int AVLTree::getBalance(AVLNode* node) {
 }
 
 AVLNode* AVLTree::rotateRight(AVLNode* y) {
+    rotationCount++;
     AVLNode* x = y->left;
     AVLNode* T2 = x->right;
     x->right = y;
@@ -38,6 +39,7 @@ AVLNode* AVLTree::rotateRight(AVLNode* y) {
 }
 
 AVLNode* AVLTree::rotateLeft(AVLNode* x) {
+    rotationCount++;
     AVLNode* y = x->right;
     AVLNode* T2 = y->left;
     y->left = x;
@@ -194,9 +196,31 @@ void AVLTree::generateRandom(int count) {
     }
     deleteTree(root);
     root = nullptr;
+    rotationCount = 0;
     int inserted = 0;
     for (int i = 0; i < count; ++i) {
         if (insert(rand() % 100)) inserted++;
     }
     cout << "Generated " << inserted << " unique nodes." << endl;
+}
+
+bool AVLTree::search(int val, int& comparisons) {
+    comparisons = 0;
+    return search(root, val, comparisons);
+}
+
+bool AVLTree::search(AVLNode* node, int val, int& comparisons) {
+    if (node == nullptr) return false;
+    comparisons++;
+    if (node->data == val) return true;
+    if (val < node->data) return search(node->left, val, comparisons);
+    return search(node->right, val, comparisons);
+}
+
+int AVLTree::getHeight() {
+    return getHeight(root);
+}
+
+int AVLTree::getRotationCount() {
+    return rotationCount;
 }

@@ -62,3 +62,11 @@ This folder contains implementations of different tree and heap data structures 
 - Empty structure handling
 - Random generation using `rand()` seeded once at startup
 - Beginner-friendly C++ with clear pointer logic
+
+---
+
+## BST vs AVL Comparison
+
+Main Menu → Algorithm Comparison → BST vs AVL Comparison inserts exactly the same values into separate BST and AVL instances (duplicates are skipped by both) and displays inserted nodes, tree height, insertion time, search result, search comparisons, search time, actual AVL rotation count, and theoretical complexities. Sorted input shows the difference clearly: the BST becomes skewed while the AVL tree stays balanced.
+
+Each tree/heap menu also has a time/space complexity option showing the current node count and height. AVL rotations are counted by actual instrumentation in the rotation functions; a double rotation counts as two single rotations.

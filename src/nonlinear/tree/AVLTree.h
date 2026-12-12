@@ -12,6 +12,7 @@ struct AVLNode {
 class AVLTree {
 private:
     AVLNode* root;
+    int rotationCount;
     int getHeight(AVLNode* node);
     int getBalance(AVLNode* node);
     AVLNode* newNode(int val);
@@ -21,6 +22,7 @@ private:
     AVLNode* deleteNode(AVLNode* node, int val);
     AVLNode* findMin(AVLNode* node);
     bool search(AVLNode* node, int val);
+    bool search(AVLNode* node, int val, int& comparisons);
     void deleteTree(AVLNode* node);
     void inorder(AVLNode* node);
     void preorder(AVLNode* node);
@@ -33,6 +35,9 @@ public:
     ~AVLTree();
     bool insert(int val);
     bool search(int val);
+    bool search(int val, int& comparisons);
+    int getHeight();
+    int getRotationCount();
     void deleteNode(int val);
     void displayInorder();
     void displayPreorder();

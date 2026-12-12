@@ -119,3 +119,14 @@ void BinaryTree::generateRandom(int count) {
         insert(rand() % 100);
     }
 }
+
+int BinaryTree::getHeight() {
+    return getHeight(root);
+}
+
+int BinaryTree::getHeight(BinaryNode* node) {
+    if (node == nullptr) return 0;
+    int leftHeight = getHeight(node->left);
+    int rightHeight = getHeight(node->right);
+    return (leftHeight > rightHeight ? leftHeight : rightHeight) + 1;
+}
