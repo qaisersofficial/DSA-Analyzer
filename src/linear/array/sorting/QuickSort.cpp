@@ -27,18 +27,22 @@ int QuickSort::partitionAsc(int* arr, int low, int high, PerfStats& stats) {
         stats.comparisons++;
         if (arr[j] < pivot) {
             i++;
-            int temp = arr[i];
-            arr[i] = arr[j];
-            arr[j] = temp;
-            stats.swaps++;
-            stats.moves += 3;
+            if (i != j) { // Do not count a self-swap as an exchange.
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+                stats.swaps++;
+                stats.moves += 3;
+            }
         }
     }
-    int temp = arr[i + 1];
-    arr[i + 1] = arr[high];
-    arr[high] = temp;
-    stats.swaps++;
-    stats.moves += 3;
+    if (i + 1 != high) { // Pivot is already in place: no swap.
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+        stats.swaps++;
+        stats.moves += 3;
+    }
     return (i + 1);
 }
 
@@ -57,17 +61,21 @@ int QuickSort::partitionDesc(int* arr, int low, int high, PerfStats& stats) {
         stats.comparisons++;
         if (arr[j] > pivot) {
             i++;
-            int temp = arr[i];
-            arr[i] = arr[j];
-            arr[j] = temp;
-            stats.swaps++;
-            stats.moves += 3;
+            if (i != j) { // Do not count a self-swap as an exchange.
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+                stats.swaps++;
+                stats.moves += 3;
+            }
         }
     }
-    int temp = arr[i + 1];
-    arr[i + 1] = arr[high];
-    arr[high] = temp;
-    stats.swaps++;
-    stats.moves += 3;
+    if (i + 1 != high) { // Pivot is already in place: no swap.
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+        stats.swaps++;
+        stats.moves += 3;
+    }
     return (i + 1);
 }
