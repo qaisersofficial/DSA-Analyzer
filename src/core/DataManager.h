@@ -1,6 +1,8 @@
 #ifndef DATAMANAGER_H
 #define DATAMANAGER_H
 
+#include "PerfStats.h"
+
 class DataManager {
 public:
     DataManager();
@@ -11,20 +13,20 @@ public:
     bool generateAscending();
     bool generateDescending();
 
-    void sortAscending();
-    void sortDescending();
-    void sortSelectionAscending();
-    void sortSelectionDescending();
-    void sortInsertionAscending();
-    void sortInsertionDescending();
-    void sortMergeAscending();
-    void sortMergeDescending();
-    void sortQuickAscending();
-    void sortQuickDescending();
-    void sortHeapAscending();
-    void sortHeapDescending();
-    void sortShellAscending();
-    void sortShellDescending();
+    void sortAscending(PerfStats& stats);
+    void sortDescending(PerfStats& stats);
+    void sortSelectionAscending(PerfStats& stats);
+    void sortSelectionDescending(PerfStats& stats);
+    void sortInsertionAscending(PerfStats& stats);
+    void sortInsertionDescending(PerfStats& stats);
+    void sortMergeAscending(PerfStats& stats);
+    void sortMergeDescending(PerfStats& stats);
+    void sortQuickAscending(PerfStats& stats);
+    void sortQuickDescending(PerfStats& stats);
+    void sortHeapAscending(PerfStats& stats);
+    void sortHeapDescending(PerfStats& stats);
+    void sortShellAscending(PerfStats& stats);
+    void sortShellDescending(PerfStats& stats);
     void display() const;
 
     void copyFrom(const DataManager& other);
