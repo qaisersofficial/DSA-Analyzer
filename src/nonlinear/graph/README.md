@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - The Node struct stores dest, weight and next pointer.
 - adjList is an array of Node pointers, one list for each vertex.
 
-![Graph (Adjacency List) header file flowchart](header-flowchart.png)
+![Graph (Adjacency List) header file flowchart](../../../docs/module-readmes/20-GraphMatrix/header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -45,7 +45,7 @@ written here actually runs.
 10. Update distances using edge weights
 11. Print distance and path for every vertex
 
-![Graph (Adjacency List) cpp file flowchart](cpp-flowchart.png)
+![Graph (Adjacency List) cpp file flowchart](../../../docs/module-readmes/20-GraphMatrix/cpp-flowchartpng)
 
 ## How both files work together
 
@@ -55,7 +55,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Graph (Adjacency List) combined flowchart](combined-flowchart.png)
+![Graph (Adjacency List) combined flowchart](../../../docs/module-readmes/20-GraphMatrix/combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `GraphList-flowcharts.drawio`. It has three pages - header file,
@@ -116,5 +116,5 @@ See the real code of this module in our project repository:
 
 - [GraphList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphList.h)
 - [GraphList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphList.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/21-GraphList/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/21-GraphList/GraphList-flowcharts.drawio)
+- [Module notes and flowcharts](./21-GraphList/README.md)
+- [Flowcharts draw.io file](../../../docs/module-readmes/20-GraphMatrix/GraphList-flowcharts)

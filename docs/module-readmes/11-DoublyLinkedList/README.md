@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Head and tail pointers are both stored.
 - Display forward and display backward are separate functions.
 
-![Doubly Linked List header file flowchart](header-flowchart.png)
+![Doubly Linked List header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -41,7 +41,7 @@ written here actually runs.
 7. Update head or tail if needed
 8. Display forward or backward when asked
 
-![Doubly Linked List cpp file flowchart](cpp-flowchart.png)
+![Doubly Linked List cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -51,7 +51,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Doubly Linked List combined flowchart](combined-flowchart.png)
+![Doubly Linked List combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `DoublyLinkedList-flowcharts.drawio`. It has three pages - header file,
@@ -109,5 +109,5 @@ See the real code of this module in our project repository:
 
 - [DoublyLinkedList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/DoublyLinkedList.h)
 - [DoublyLinkedList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/DoublyLinkedList.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/11-DoublyLinkedList/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/11-DoublyLinkedList/DoublyLinkedList-flowcharts.drawio)
+- [Module notes and flowcharts](./11-DoublyLinkedList/README.md)
+- [Flowcharts draw.io file](./DoublyLinkedList-flowcharts)

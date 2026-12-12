@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - It returns the index of the target, or -1 when the target is not found.
 - PerfStats is passed so comparisons can be counted.
 
-![Linear Search header file flowchart](header-flowchart.png)
+![Linear Search header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -38,7 +38,7 @@ written here actually runs.
 7. Is the array finished?
 8. Return -1
 
-![Linear Search cpp file flowchart](cpp-flowchart.png)
+![Linear Search cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -48,7 +48,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Linear Search combined flowchart](combined-flowchart.png)
+![Linear Search combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `LinearSearch-flowcharts.drawio`. It has three pages - header file,
@@ -96,5 +96,5 @@ See the real code of this module in our project repository:
 
 - [LinearSearch.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/LinearSearch.h)
 - [LinearSearch.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/LinearSearch.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/08-LinearSearch/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/08-LinearSearch/LinearSearch-flowcharts.drawio)
+- [Module notes and flowcharts](./08-LinearSearch/README.md)
+- [Flowcharts draw.io file](./LinearSearch-flowcharts)

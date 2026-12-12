@@ -18,7 +18,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortDescending(data, size, stats)
 - Declared function: Private merge and recursive helper functions
 
-![Merge Sort header file flowchart](header-flowchart.png)
+![Merge Sort header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -43,7 +43,7 @@ written here actually runs.
 9. Is the full array joined?
 10. Array is sorted
 
-![Merge Sort cpp file flowchart](cpp-flowchart.png)
+![Merge Sort cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -53,7 +53,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Merge Sort combined flowchart](combined-flowchart.png)
+![Merge Sort combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `MergeSort-flowcharts.drawio`. It has three pages - header file,
@@ -103,5 +103,5 @@ See the real code of this module in our project repository:
 
 - [MergeSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/MergeSort.h)
 - [MergeSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/MergeSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/04-MergeSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/04-MergeSort/MergeSort-flowcharts.drawio)
+- [Module notes and flowcharts](./04-MergeSort/README.md)
+- [Flowcharts draw.io file](./MergeSort-flowcharts)

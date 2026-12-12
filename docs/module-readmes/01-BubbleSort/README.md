@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortAscending(data, size, stats)
 - Declared function: sortDescending(data, size, stats)
 
-![Bubble Sort header file flowchart](header-flowchart.png)
+![Bubble Sort header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -43,7 +43,7 @@ written here actually runs.
 10. Start the next pass on the smaller remaining part
 11. Stop because the data is sorted
 
-![Bubble Sort cpp file flowchart](cpp-flowchart.png)
+![Bubble Sort cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -53,7 +53,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Bubble Sort combined flowchart](combined-flowchart.png)
+![Bubble Sort combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `BubbleSort-flowcharts.drawio`. It has three pages - header file,
@@ -105,5 +105,5 @@ See the real code of this module in our project repository:
 
 - [BubbleSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/BubbleSort.h)
 - [BubbleSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/BubbleSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/01-BubbleSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/01-BubbleSort/BubbleSort-flowcharts.drawio)
+- [Module notes and flowcharts](./01-BubbleSort/README.md)
+- [Flowcharts draw.io file](./BubbleSort-flowcharts)

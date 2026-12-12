@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - The ascending flag tells the function which order the data is in.
 - Both return the first matching index, or -1.
 
-![Binary Search header file flowchart](header-flowchart.png)
+![Binary Search header file flowchart](../../../docs/module-readmes/08-LinearSearch/header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 7. Is low greater than high?
 8. Return the saved index or -1
 
-![Binary Search cpp file flowchart](cpp-flowchart.png)
+![Binary Search cpp file flowchart](../../../docs/module-readmes/08-LinearSearch/cpp-flowchartpng)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Binary Search combined flowchart](combined-flowchart.png)
+![Binary Search combined flowchart](../../../docs/module-readmes/08-LinearSearch/combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `BinarySearch-flowcharts.drawio`. It has three pages - header file,
@@ -106,5 +106,5 @@ See the real code of this module in our project repository:
 
 - [BinarySearch.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/BinarySearch.h)
 - [BinarySearch.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/BinarySearch.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/09-BinarySearch/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/09-BinarySearch/BinarySearch-flowcharts.drawio)
+- [Module notes and flowcharts](./09-BinarySearch/README.md)
+- [Flowcharts draw.io file](../../../docs/module-readmes/08-LinearSearch/BinarySearch-flowcharts)
