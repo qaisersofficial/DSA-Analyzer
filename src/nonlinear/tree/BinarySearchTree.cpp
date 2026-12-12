@@ -131,3 +131,27 @@ void BinarySearchTree::generateRandom(int count) {
     }
     cout << "Generated " << inserted << " unique nodes." << endl;
 }
+
+bool BinarySearchTree::search(int val, int& comparisons) {
+    comparisons = 0;
+    return search(root, val, comparisons);
+}
+
+bool BinarySearchTree::search(BSTNode* node, int val, int& comparisons) {
+    if (node == nullptr) return false;
+    comparisons++;
+    if (node->data == val) return true;
+    if (val < node->data) return search(node->left, val, comparisons);
+    return search(node->right, val, comparisons);
+}
+
+int BinarySearchTree::getHeight() {
+    return getHeight(root);
+}
+
+int BinarySearchTree::getHeight(BSTNode* node) {
+    if (node == nullptr) return 0;
+    int leftHeight = getHeight(node->left);
+    int rightHeight = getHeight(node->right);
+    return (leftHeight > rightHeight ? leftHeight : rightHeight) + 1;
+}

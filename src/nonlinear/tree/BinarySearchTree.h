@@ -20,12 +20,16 @@ private:
     void preorder(BSTNode* node);
     void postorder(BSTNode* node);
     int countNodes(BSTNode* node);
+    int getHeight(BSTNode* node);
+    bool search(BSTNode* node, int val, int& comparisons);
 
 public:
     BinarySearchTree();
     ~BinarySearchTree();
     bool insert(int val);
     bool search(int val);
+    bool search(int val, int& comparisons);
+    int getHeight();
     void deleteNode(int val);
     void displayInorder();
     void displayPreorder();

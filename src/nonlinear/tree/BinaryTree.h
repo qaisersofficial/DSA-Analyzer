@@ -16,6 +16,7 @@ private:
     void preorder(BinaryNode* node);
     void postorder(BinaryNode* node);
     int countNodes(BinaryNode* node);
+    int getHeight(BinaryNode* node);
     bool search(BinaryNode* node, int val);
 
 public:
@@ -27,6 +28,7 @@ public:
     void displayPreorder();
     void displayPostorder();
     int countNodes();
+    int getHeight();
     void generateRandom(int count);
 };
 
