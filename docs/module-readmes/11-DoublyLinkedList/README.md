@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Head and tail pointers are both stored.
 - Display forward and display backward are separate functions.
 
-![Doubly Linked List header file flowchart](./header-flowchartpng)
+![Doubly Linked List header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -41,7 +41,7 @@ written here actually runs.
 7. Update head or tail if needed
 8. Display forward or backward when asked
 
-![Doubly Linked List cpp file flowchart](./cpp-flowchartpng)
+![Doubly Linked List cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -51,7 +51,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Doubly Linked List combined flowchart](./combined-flowchartpng)
+![Doubly Linked List combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `DoublyLinkedList-flowcharts.drawio`. It has three pages - header file,

@@ -18,7 +18,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortDescending(arr, size, stats)
 - Declared function: Private quickSort and partition helper functions
 
-![Quick Sort header file flowchart](./header-flowchartpng)
+![Quick Sort header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -42,7 +42,7 @@ written here actually runs.
 8. Sort the right side by recursion
 9. Array is sorted
 
-![Quick Sort cpp file flowchart](./cpp-flowchartpng)
+![Quick Sort cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -52,7 +52,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Quick Sort combined flowchart](./combined-flowchartpng)
+![Quick Sort combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `QuickSort-flowcharts.drawio`. It has three pages - header file,

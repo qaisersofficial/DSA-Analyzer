@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Head and tail pointers are stored.
 - The tail node's next pointer always points to the head.
 
-![Circular Linked List header file flowchart](./header-flowchartpng)
+![Circular Linked List header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 6. For display or search, stop after one full round
 7. List is ready in circular form
 
-![Circular Linked List cpp file flowchart](./cpp-flowchartpng)
+![Circular Linked List cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Circular Linked List combined flowchart](./combined-flowchartpng)
+![Circular Linked List combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `CircularLinkedList-flowcharts.drawio`. It has three pages - header file,

@@ -18,7 +18,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortDescending(data, size, stats)
 - Declared function: Private merge and recursive helper functions
 
-![Merge Sort header file flowchart](./header-flowchartpng)
+![Merge Sort header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -43,7 +43,7 @@ written here actually runs.
 9. Is the full array joined?
 10. Array is sorted
 
-![Merge Sort cpp file flowchart](./cpp-flowchartpng)
+![Merge Sort cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -53,7 +53,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Merge Sort combined flowchart](./combined-flowchartpng)
+![Merge Sort combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `MergeSort-flowcharts.drawio`. It has three pages - header file,

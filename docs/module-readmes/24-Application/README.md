@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - Helper functions read choices safely and prepare a fresh data copy.
 - Report and complexity printing functions are declared here.
 
-![Application (Menus) header file flowchart](./header-flowchartpng)
+![Application (Menus) header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -43,7 +43,7 @@ written here actually runs.
 9. Show result and report
 10. Go back to the main menu
 
-![Application (Menus) cpp file flowchart](./cpp-flowchartpng)
+![Application (Menus) cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -53,7 +53,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Application (Menus) combined flowchart](./combined-flowchartpng)
+![Application (Menus) combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `Application-flowcharts.drawio`. It has three pages - header file,

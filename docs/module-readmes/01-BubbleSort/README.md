@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortAscending(data, size, stats)
 - Declared function: sortDescending(data, size, stats)
 
-![Bubble Sort header file flowchart](./header-flowchartpng)
+![Bubble Sort header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -43,7 +43,7 @@ written here actually runs.
 10. Start the next pass on the smaller remaining part
 11. Stop because the data is sorted
 
-![Bubble Sort cpp file flowchart](./cpp-flowchartpng)
+![Bubble Sort cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -53,7 +53,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Bubble Sort combined flowchart](./combined-flowchartpng)
+![Bubble Sort combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `BubbleSort-flowcharts.drawio`. It has three pages - header file,
