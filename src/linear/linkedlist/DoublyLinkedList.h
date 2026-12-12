@@ -23,6 +23,8 @@ public:
     void deleteFromEnd();
     void deleteFromPosition(int pos);
     bool search(int val);
+    bool search(int val, int& nodeVisits);
+    void generateRandom(int count);
     void displayForward();
     void displayBackward();
     int countNodes();
