@@ -18,7 +18,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortDescending(arr, size, stats)
 - Declared function: Private heapifyMax and heapifyMin helper functions
 
-![Heap Sort header file flowchart](header-flowchart.png)
+![Heap Sort header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -40,7 +40,7 @@ written here actually runs.
 6. Is the heap empty?
 7. Array is sorted
 
-![Heap Sort cpp file flowchart](cpp-flowchart.png)
+![Heap Sort cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -50,7 +50,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Heap Sort combined flowchart](combined-flowchart.png)
+![Heap Sort combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `HeapSort-flowcharts.drawio`. It has three pages - header file,
@@ -99,5 +99,5 @@ See the real code of this module in our project repository:
 
 - [HeapSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/HeapSort.h)
 - [HeapSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/HeapSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/06-HeapSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/06-HeapSort/HeapSort-flowcharts.drawio)
+- [Module notes and flowcharts](./06-HeapSort/README.md)
+- [Flowcharts draw.io file](./HeapSort-flowcharts)

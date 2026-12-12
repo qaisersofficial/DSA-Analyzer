@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - push, pop, peek, display, count, isEmpty and isFull are declared.
 - pop and peek return the value through a reference parameter and also return true or false.
 
-![Stack header file flowchart](header-flowchart.png)
+![Stack header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -38,7 +38,7 @@ written here actually runs.
 7. Read the top value; pop also decreases top
 8. Display or count when asked
 
-![Stack cpp file flowchart](cpp-flowchart.png)
+![Stack cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -48,7 +48,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Stack combined flowchart](combined-flowchart.png)
+![Stack combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `Stack-flowcharts.drawio`. It has three pages - header file,
@@ -105,5 +105,5 @@ See the real code of this module in our project repository:
 
 - [Stack.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/stack/Stack.h)
 - [Stack.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/stack/Stack.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/13-Stack/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/13-Stack/Stack-flowcharts.drawio)
+- [Module notes and flowcharts](./13-Stack/README.md)
+- [Flowcharts draw.io file](./Stack-flowcharts)

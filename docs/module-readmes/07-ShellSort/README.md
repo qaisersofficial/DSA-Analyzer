@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortAscending(arr, size, stats)
 - Declared function: sortDescending(arr, size, stats)
 
-![Shell Sort header file flowchart](header-flowchart.png)
+![Shell Sort header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -40,7 +40,7 @@ written here actually runs.
 7. Is the gap zero?
 8. Array is sorted
 
-![Shell Sort cpp file flowchart](cpp-flowchart.png)
+![Shell Sort cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -50,7 +50,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Shell Sort combined flowchart](combined-flowchart.png)
+![Shell Sort combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `ShellSort-flowcharts.drawio`. It has three pages - header file,
@@ -104,5 +104,5 @@ See the real code of this module in our project repository:
 
 - [ShellSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/ShellSort.h)
 - [ShellSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/ShellSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/07-ShellSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/07-ShellSort/ShellSort-flowcharts.drawio)
+- [Module notes and flowcharts](./07-ShellSort/README.md)
+- [Flowcharts draw.io file](./ShellSort-flowcharts)

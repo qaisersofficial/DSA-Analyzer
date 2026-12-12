@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - reset() makes all counters zero again before a new run.
 - There is no cpp file because the work is very small.
 
-![Performance Stats header file flowchart](header-flowchart.png)
+![Performance Stats header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -38,7 +38,7 @@ written here actually runs.
 6. Algorithm finishes
 7. Report reads the final counters
 
-![Performance Stats cpp file flowchart](cpp-flowchart.png)
+![Performance Stats cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -48,7 +48,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Performance Stats combined flowchart](combined-flowchart.png)
+![Performance Stats combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `PerfStats-flowcharts.drawio`. It has three pages - header file,
@@ -98,5 +98,5 @@ Reset()
 See the real code of this module in our project repository:
 
 - [PerfStats.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/PerfStats.h)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/23-PerfStats/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/23-PerfStats/PerfStats-flowcharts.drawio)
+- [Module notes and flowcharts](./23-PerfStats/README.md)
+- [Flowcharts draw.io file](./PerfStats-flowcharts)

@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Head and tail pointers are stored.
 - The tail node's next pointer always points to the head.
 
-![Circular Linked List header file flowchart](header-flowchart.png)
+![Circular Linked List header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 6. For display or search, stop after one full round
 7. List is ready in circular form
 
-![Circular Linked List cpp file flowchart](cpp-flowchart.png)
+![Circular Linked List cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Circular Linked List combined flowchart](combined-flowchart.png)
+![Circular Linked List combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `CircularLinkedList-flowcharts.drawio`. It has three pages - header file,
@@ -108,5 +108,5 @@ See the real code of this module in our project repository:
 
 - [CircularLinkedList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/CircularLinkedList.h)
 - [CircularLinkedList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/CircularLinkedList.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/12-CircularLinkedList/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/12-CircularLinkedList/CircularLinkedList-flowcharts.drawio)
+- [Module notes and flowcharts](./12-CircularLinkedList/README.md)
+- [Flowcharts draw.io file](./CircularLinkedList-flowcharts)

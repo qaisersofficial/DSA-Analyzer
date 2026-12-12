@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - enqueue, dequeue, peekFront, display, count, isEmpty and isFull are declared.
 - A separate count is kept, so full and empty are easy to check.
 
-![Queue header file flowchart](header-flowchart.png)
+![Queue header file flowchart](../../../docs/module-readmes/14-Queue/header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 8. Update the element count
 9. Display or count when asked
 
-![Queue cpp file flowchart](cpp-flowchart.png)
+![Queue cpp file flowchart](../../../docs/module-readmes/14-Queue/cpp-flowchartpng)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Queue combined flowchart](combined-flowchart.png)
+![Queue combined flowchart](../../../docs/module-readmes/14-Queue/combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `Queue-flowcharts.drawio`. It has three pages - header file,
@@ -108,5 +108,5 @@ See the real code of this module in our project repository:
 
 - [Queue.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/queue/Queue.h)
 - [Queue.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/queue/Queue.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/14-Queue/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/14-Queue/Queue-flowcharts.drawio)
+- [Module notes and flowcharts](./14-Queue/README.md)
+- [Flowcharts draw.io file](../../../docs/module-readmes/14-Queue/Queue-flowcharts)

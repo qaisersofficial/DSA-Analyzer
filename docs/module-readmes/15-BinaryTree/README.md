@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - Public functions are simple to call from the menu. They start the work from the root.
 - Height and node count functions are declared.
 
-![Binary Tree header file flowchart](header-flowchart.png)
+![Binary Tree header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 7. For traversal, print values in the selected order
 8. Count nodes and height when asked
 
-![Binary Tree cpp file flowchart](cpp-flowchart.png)
+![Binary Tree cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Binary Tree combined flowchart](combined-flowchart.png)
+![Binary Tree combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `BinaryTree-flowcharts.drawio`. It has three pages - header file,
@@ -100,5 +100,5 @@ See the real code of this module in our project repository:
 
 - [BinaryTree.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/BinaryTree.h)
 - [BinaryTree.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/BinaryTree.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/15-BinaryTree/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/15-BinaryTree/BinaryTree-flowcharts.drawio)
+- [Module notes and flowcharts](./15-BinaryTree/README.md)
+- [Flowcharts draw.io file](./BinaryTree-flowcharts)

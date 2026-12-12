@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortAscending(data, size, stats)
 - Declared function: sortDescending(data, size, stats)
 
-![Selection Sort header file flowchart](header-flowchart.png)
+![Selection Sort header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -42,7 +42,7 @@ written here actually runs.
 9. Are all positions done?
 10. Array is sorted
 
-![Selection Sort cpp file flowchart](cpp-flowchart.png)
+![Selection Sort cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -52,7 +52,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Selection Sort combined flowchart](combined-flowchart.png)
+![Selection Sort combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `SelectionSort-flowcharts.drawio`. It has three pages - header file,
@@ -102,5 +102,5 @@ See the real code of this module in our project repository:
 
 - [SelectionSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/SelectionSort.h)
 - [SelectionSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/SelectionSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/02-SelectionSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/02-SelectionSort/SelectionSort-flowcharts.drawio)
+- [Module notes and flowcharts](./02-SelectionSort/README.md)
+- [Flowcharts draw.io file](./SelectionSort-flowcharts)

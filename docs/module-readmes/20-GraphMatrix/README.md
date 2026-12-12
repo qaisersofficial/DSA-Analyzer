@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - Private helper functions check valid vertices and help DFS.
 - The matrix is a 2D dynamic array: int** matrix.
 
-![Graph (Adjacency Matrix) header file flowchart](header-flowchart.png)
+![Graph (Adjacency Matrix) header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -44,7 +44,7 @@ written here actually runs.
 10. Update distances of its neighbours
 11. Print distance and path for every vertex
 
-![Graph (Adjacency Matrix) cpp file flowchart](cpp-flowchart.png)
+![Graph (Adjacency Matrix) cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -54,7 +54,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Graph (Adjacency Matrix) combined flowchart](combined-flowchart.png)
+![Graph (Adjacency Matrix) combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `GraphMatrix-flowcharts.drawio`. It has three pages - header file,
@@ -117,5 +117,5 @@ See the real code of this module in our project repository:
 
 - [GraphMatrix.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphMatrix.h)
 - [GraphMatrix.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphMatrix.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/20-GraphMatrix/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/20-GraphMatrix/GraphMatrix-flowcharts.drawio)
+- [Module notes and flowcharts](./20-GraphMatrix/README.md)
+- [Flowcharts draw.io file](./GraphMatrix-flowcharts)

@@ -18,7 +18,7 @@ this module can do, but it does not do the real work itself.
 - Rotation count is stored in the class and can be read for comparison.
 - Tree details display shows node, children, height and balance factor.
 
-![AVL Tree header file flowchart](header-flowchart.png)
+![AVL Tree header file flowchart](./header-flowchartpng)
 
 ## CPP file (.cpp)
 
@@ -42,7 +42,7 @@ written here actually runs.
 7. Update heights after rotation
 8. Tree is balanced again
 
-![AVL Tree cpp file flowchart](cpp-flowchart.png)
+![AVL Tree cpp file flowchart](./cpp-flowchartpng)
 
 ## How both files work together
 
@@ -52,7 +52,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![AVL Tree combined flowchart](combined-flowchart.png)
+![AVL Tree combined flowchart](./combined-flowchartpng)
 
 All three flowcharts above are also in one draw.io file:
 `AVLTree-flowcharts.drawio`. It has three pages - header file,
@@ -109,5 +109,5 @@ See the real code of this module in our project repository:
 
 - [AVLTree.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/AVLTree.h)
 - [AVLTree.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/AVLTree.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/17-AVLTree/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/17-AVLTree/AVLTree-flowcharts.drawio)
+- [Module notes and flowcharts](./17-AVLTree/README.md)
+- [Flowcharts draw.io file](./AVLTree-flowcharts)
