@@ -1,6 +1,6 @@
 # Graph Data Structure
 
-This module implements two classic representations of an **Undirected Graph**.
+This module implements two classic representations of a graph. Both support **directed or undirected** and **weighted or unweighted** edges.
 
 ---
 
@@ -8,7 +8,7 @@ This module implements two classic representations of an **Undirected Graph**.
 
 **Storage:**
 - 2D dynamic array `int** matrix` of size `V x V`
-- `matrix[i][j] = 1` if an edge exists between vertex `i` and vertex `j`
+- `matrix[i][j]` stores the edge weight if an edge exists between vertex `i` and vertex `j` (unweighted edges use weight 1)
 - `matrix[i][j] = 0` otherwise
 
 **Characteristics:**
@@ -24,12 +24,12 @@ This module implements two classic representations of an **Undirected Graph**.
 **Storage:**
 - Array of linked lists: `Node** adjList` of size `V`
 - Each `Node` stores a destination vertex and a pointer to the next node
-- For each edge `u-v`, nodes are added to both `adjList[u]` and `adjList[v]`
+- Each `Node` stores destination and weight. Undirected edges are stored in both directions; directed edges only from source to destination.
 
 **Characteristics:**
 - Space: O(V + E)
 - Check edge: O(degree)
-- Add edge: O(1) amortized (head insertion)
+- Add edge: O(degree), because duplicate edges are checked first
 - Good for sparse graphs
 
 ---
