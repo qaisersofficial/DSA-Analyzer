@@ -1,4 +1,5 @@
 #include "LinearSearch.h"
+#include "PerfStats.h"
 
 using namespace std;
 
