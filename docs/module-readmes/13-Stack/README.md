@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - push, pop, peek, display, count, isEmpty and isFull are declared.
 - pop and peek return the value through a reference parameter and also return true or false.
 
-![Stack header file flowchart](./header-flowchartpng)
+![Stack header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -38,7 +38,7 @@ written here actually runs.
 7. Read the top value; pop also decreases top
 8. Display or count when asked
 
-![Stack cpp file flowchart](./cpp-flowchartpng)
+![Stack cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -48,7 +48,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Stack combined flowchart](./combined-flowchartpng)
+![Stack combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `Stack-flowcharts.drawio`. It has three pages - header file,

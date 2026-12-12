@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - The Node struct stores dest, weight and next pointer.
 - adjList is an array of Node pointers, one list for each vertex.
 
-![Graph (Adjacency List) header file flowchart](../../../docs/module-readmes/20-GraphMatrix/header-flowchartpng)
+![Graph (Adjacency List) header file flowchart](../../../docs/module-readmes/15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -45,7 +45,7 @@ written here actually runs.
 10. Update distances using edge weights
 11. Print distance and path for every vertex
 
-![Graph (Adjacency List) cpp file flowchart](../../../docs/module-readmes/20-GraphMatrix/cpp-flowchartpng)
+![Graph (Adjacency List) cpp file flowchart](../../../docs/module-readmes/15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -55,7 +55,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Graph (Adjacency List) combined flowchart](../../../docs/module-readmes/20-GraphMatrix/combined-flowchartpng)
+![Graph (Adjacency List) combined flowchart](../../../docs/module-readmes/23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `GraphList-flowcharts.drawio`. It has three pages - header file,

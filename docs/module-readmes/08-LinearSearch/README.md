@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - It returns the index of the target, or -1 when the target is not found.
 - PerfStats is passed so comparisons can be counted.
 
-![Linear Search header file flowchart](./header-flowchartpng)
+![Linear Search header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -38,7 +38,7 @@ written here actually runs.
 7. Is the array finished?
 8. Return -1
 
-![Linear Search cpp file flowchart](./cpp-flowchartpng)
+![Linear Search cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -48,7 +48,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Linear Search combined flowchart](./combined-flowchartpng)
+![Linear Search combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `LinearSearch-flowcharts.drawio`. It has three pages - header file,

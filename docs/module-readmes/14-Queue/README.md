@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - enqueue, dequeue, peekFront, display, count, isEmpty and isFull are declared.
 - A separate count is kept, so full and empty are easy to check.
 
-![Queue header file flowchart](./header-flowchartpng)
+![Queue header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 8. Update the element count
 9. Display or count when asked
 
-![Queue cpp file flowchart](./cpp-flowchartpng)
+![Queue cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Queue combined flowchart](./combined-flowchartpng)
+![Queue combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `Queue-flowcharts.drawio`. It has three pages - header file,

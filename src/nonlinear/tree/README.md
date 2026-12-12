@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - heapifyUp, heapifyDown and resize are private helper functions.
 - Public functions are insert, remove maximum, get maximum, display, count and random generation.
 
-![Max Heap header file flowchart](../../../docs/module-readmes/15-BinaryTree/header-flowchartpng)
+![Max Heap header file flowchart](../../../docs/module-readmes/15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 8. Heapify down to fix the order
 9. Display heap and count when asked
 
-![Max Heap cpp file flowchart](../../../docs/module-readmes/15-BinaryTree/cpp-flowchartpng)
+![Max Heap cpp file flowchart](../../../docs/module-readmes/15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Max Heap combined flowchart](../../../docs/module-readmes/15-BinaryTree/combined-flowchartpng)
+![Max Heap combined flowchart](../../../docs/module-readmes/23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `MaxHeap-flowcharts.drawio`. It has three pages - header file,

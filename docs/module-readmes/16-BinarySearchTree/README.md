@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Search can also count comparisons.
 - Height function is declared for the BST vs AVL comparison.
 
-![Binary Search Tree header file flowchart](./header-flowchartpng)
+![Binary Search Tree header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -42,7 +42,7 @@ written here actually runs.
 8. Count comparisons on the way
 9. Inorder traversal prints sorted values
 
-![Binary Search Tree cpp file flowchart](./cpp-flowchartpng)
+![Binary Search Tree cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -52,7 +52,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Binary Search Tree combined flowchart](./combined-flowchartpng)
+![Binary Search Tree combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `BinarySearchTree-flowcharts.drawio`. It has three pages - header file,

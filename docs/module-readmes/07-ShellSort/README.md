@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortAscending(arr, size, stats)
 - Declared function: sortDescending(arr, size, stats)
 
-![Shell Sort header file flowchart](./header-flowchartpng)
+![Shell Sort header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -40,7 +40,7 @@ written here actually runs.
 7. Is the gap zero?
 8. Array is sorted
 
-![Shell Sort cpp file flowchart](./cpp-flowchartpng)
+![Shell Sort cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -50,7 +50,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Shell Sort combined flowchart](./combined-flowchartpng)
+![Shell Sort combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `ShellSort-flowcharts.drawio`. It has three pages - header file,

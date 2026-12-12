@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - reset() makes all counters zero again before a new run.
 - There is no cpp file because the work is very small.
 
-![Performance Stats header file flowchart](./header-flowchartpng)
+![Performance Stats header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -38,7 +38,7 @@ written here actually runs.
 6. Algorithm finishes
 7. Report reads the final counters
 
-![Performance Stats cpp file flowchart](./cpp-flowchartpng)
+![Performance Stats cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -48,7 +48,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Performance Stats combined flowchart](./combined-flowchartpng)
+![Performance Stats combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `PerfStats-flowcharts.drawio`. It has three pages - header file,

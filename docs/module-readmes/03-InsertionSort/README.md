@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortAscending(data, size, stats)
 - Declared function: sortDescending(data, size, stats)
 
-![Insertion Sort header file flowchart](./header-flowchartpng)
+![Insertion Sort header file flowchart](../15-BinaryTree/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -41,7 +41,7 @@ written here actually runs.
 8. Are all values picked?
 9. Array is sorted
 
-![Insertion Sort cpp file flowchart](./cpp-flowchartpng)
+![Insertion Sort cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -51,7 +51,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Insertion Sort combined flowchart](./combined-flowchartpng)
+![Insertion Sort combined flowchart](../23-PerfStats/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `InsertionSort-flowcharts.drawio`. It has three pages - header file,
