@@ -1,84 +1,112 @@
-# Linked List Implementations
+# Circular Linked List
 
-This folder contains implementations of three fundamental linked list types for educational purposes.
+**Files:** `src/linear/linkedlist/CircularLinkedList.h and CircularLinkedList.cpp`
 
----
+## What this module does
 
-## 1. Singly Linked List (`SinglyLinkedList`)
+A circular linked list has no end. The last node points back to the head node. This class keeps head and tail pointers. After every insert and delete, the tail is joined back to the head so the circle never breaks.
 
-**Structure**: Each node contains `data` and a pointer to the `next` node.
+## Header file (.h)
 
-### Operations
-- `insertAtBeginning(int val)` - O(1)
-- `insertAtEnd(int val)` - O(n)
-- `deleteFromBeginning()` - O(1)
-- `deleteFromEnd()` - O(n)
-- `search(int val)` - O(n)
-- `display()` - O(n)
-- `countNodes()` - O(n)
+The header file is like a list of promises. It tells other files what
+this module can do, but it does not do the real work itself.
 
-### Features
-- Simple, memory-efficient
-- Forward traversal only
-- Good for stacks/queues
+- The CircularNode struct is declared in the header. One node stores one value and the address of the next node.
+- The class keeps the head pointer private, so outside code cannot break the links by mistake.
+- Constructor and destructor are declared. The destructor frees all nodes.
+- Head and tail pointers are stored.
+- The tail node's next pointer always points to the head.
 
----
+![Circular Linked List header file flowchart](header-flowchart.png)
 
-## 2. Doubly Linked List (`DoublyLinkedList`)
+## CPP file (.cpp)
 
-**Structure**: Each node contains `data`, a pointer to the `next` node, and a pointer to the `prev` node.
+The cpp file has the real code. When a function is called, the work
+written here actually runs.
 
-### Operations
-- `insertAtBeginning(int val)` - O(1)
-- `insertAtEnd(int val)` - O(1)
-- `deleteFromBeginning()` - O(1)
-- `deleteFromEnd()` - O(1)
-- `search(int val)` - O(n)
-- `displayForward()` - O(n)
-- `displayBackward()` - O(n)
-- `countNodes()` - O(n)
+- Insert at beginning makes the new node the head and joins tail to it.
+- Insert at end uses the tail pointer and keeps the circle closed.
+- Display and search stop after one full round, when they reach the head again.
+- Delete from end must first find the node before the tail, so it takes O(n) time.
 
-### Features
-- Bidirectional traversal
-- Efficient deletion from both ends
-- More memory per node (extra pointer)
-- Good for deques, browser history
+### Step by step working
 
----
+1. User selects an operation
+2. Is the list empty?
+3. Make the node point to itself
+4. Insert or delete the node
+5. Join tail next pointer back to head
+6. For display or search, stop after one full round
+7. List is ready in circular form
 
-## 3. Circular Linked List (`CircularLinkedList`)
+![Circular Linked List cpp file flowchart](cpp-flowchart.png)
 
-**Structure**: Similar to singly linked list, but the last node points back to the head.
+## How both files work together
 
-### Operations
-- `insertAtBeginning(int val)` - O(1)
-- `insertAtEnd(int val)` - O(1) with tail pointer
-- `deleteFromBeginning()` - O(1)
-- `deleteFromEnd()` - O(n)
-- `search(int val)` - O(n)
-- `display()` - O(n)
-- `countNodes()` - O(n)
+First, the menu or another file includes the header file. This gives it
+the class name and function names. When the user selects this module,
+the function is called and the code in the cpp file runs. After the
+work is done, the result and counters come back and are shown on the
+screen.
 
-### Features
-- Circular traversal (useful for round-robin scheduling)
-- No NULL termination
-- Single reference can represent the whole list
+![Circular Linked List combined flowchart](combined-flowchart.png)
 
----
+All three flowcharts above are also in one draw.io file:
+`CircularLinkedList-flowcharts.drawio`. It has three pages - header file,
+cpp file and combined flow. The pictures in this README are exported
+from that same draw.io file, so both always match.
 
-## Common Design Decisions
-- All use dynamic memory allocation (`new`/`delete`)
-- No STL containers used (educational purpose)
-- Empty list handling in all operations
-- Proper destructors to prevent memory leaks
-- Beginner-friendly C++ with clear pointer manipulation
+## Example
 
----
+```
+Random list generated:
+25 -> 20 -> 35 -> 64 -> (back to head)
+```
 
-## Usage
-Access via Main Menu → Linked List Operations → Select list type.
----
+## Pseudocode
 
-## Menu Operations and Metrics
+The main working of this module in simple pseudocode:
 
-All three lists support insert/delete at the beginning, end and a 1-based position, search, display, count, random list generation (values 0 to 99, replacing the old list), and a time/space complexity display. Search reports the actual node visits/comparisons and measured execution time; search complexity is O(n) and space complexity is O(n) for n nodes.
+```
+InsertAtBeginning(value)
+    newNode = make node with value
+    if list is empty
+        head = tail = newNode
+        newNode.next = newNode     // points to itself
+    else
+        newNode.next = head
+        head = newNode
+        tail.next = head           // circle stays closed
+
+Display()
+    node = head
+    repeat
+        print node.data
+        node = node.next
+    until node == head             // one full round
+```
+
+## Complexity
+
+| Work | Complexity |
+|---|---|
+| Insert at beginning / end | O(1) |
+| Insert at position | O(n) |
+| Delete from beginning | O(1) |
+| Delete from end / position | O(n) |
+| Search | O(n) |
+| Space | O(n) |
+
+## Points to remember
+
+- One-node list points to itself. This case is handled separately.
+- Display must stop at the head again, otherwise it will run forever.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [CircularLinkedList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/CircularLinkedList.h)
+- [CircularLinkedList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/CircularLinkedList.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/12-CircularLinkedList/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/12-CircularLinkedList/CircularLinkedList-flowcharts.drawio)

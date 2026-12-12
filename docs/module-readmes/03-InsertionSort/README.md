@@ -95,3 +95,12 @@ InsertionSort(array, size)
 - It is very fast on data that is already sorted or almost sorted.
 - Empty and one-element arrays need no work and return safely.
 - Negative and duplicate values sort in the same way as other values.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [InsertionSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/InsertionSort.h)
+- [InsertionSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/InsertionSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/03-InsertionSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/03-InsertionSort/InsertionSort-flowcharts.drawio)

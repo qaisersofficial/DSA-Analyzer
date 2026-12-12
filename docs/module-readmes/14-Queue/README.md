@@ -101,3 +101,12 @@ Dequeue()
 
 - The % capacity step is what makes the array circular.
 - Count tells us if the queue is full or empty.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [Queue.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/queue/Queue.h)
+- [Queue.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/queue/Queue.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/14-Queue/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/14-Queue/Queue-flowcharts.drawio)

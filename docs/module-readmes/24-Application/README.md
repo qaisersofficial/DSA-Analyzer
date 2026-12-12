@@ -106,3 +106,12 @@ Run()
 
 - Original data is never sorted directly in performance and comparison work.
 - Copying and preparation time is not counted in execution time.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [Application.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/Application.h)
+- [Application.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/Application.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/24-Application/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/24-Application/Application-flowcharts.drawio)

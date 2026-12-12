@@ -110,3 +110,12 @@ Dijkstra(source)
 
 - Matrix is good when the graph has many edges.
 - BFS and DFS also print vertices visited, edges explored and time.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [GraphMatrix.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphMatrix.h)
+- [GraphMatrix.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphMatrix.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/20-GraphMatrix/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/20-GraphMatrix/GraphMatrix-flowcharts.drawio)

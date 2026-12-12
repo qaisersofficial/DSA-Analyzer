@@ -102,3 +102,12 @@ DeleteNode(node)
 
 - Each node uses one extra pointer compared with a singly linked list.
 - Forgetting to fix the prev pointer is the most common mistake in this list.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [DoublyLinkedList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/DoublyLinkedList.h)
+- [DoublyLinkedList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/DoublyLinkedList.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/11-DoublyLinkedList/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/11-DoublyLinkedList/DoublyLinkedList-flowcharts.drawio)

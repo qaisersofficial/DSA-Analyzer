@@ -1,72 +1,109 @@
-# Tree Implementations
+# Max Heap
 
-This folder contains implementations of different tree and heap data structures for educational purposes.
+**Files:** `src/nonlinear/tree/MaxHeap.h and MaxHeap.cpp`
 
-## Included Data Structures
-- **Binary Tree**: Simple tree with level-order insertion.
-- **Binary Search Tree (BST)**: Tree maintaining ordering property (left < root < right).
-- **AVL Tree**: A self-balancing Binary Search Tree where the height difference between left and right subtrees (balance factor) is at most 1.
-- **Min Heap**: A complete binary tree where each node is smaller than its children.
-- **Max Heap**: A complete binary tree where each node is larger than its children.
+## What this module does
 
----
+A max heap keeps the maximum value at the root. It is stored in an array, not in linked nodes. For a value at index i, its children are at 2i+1 and 2i+2. The array grows to double size when it becomes full.
 
-## Binary Tree
-- **Insertion**: Level-order (breadth-first) - fills tree top-to-bottom, left-to-right
-- **Traversals**: Inorder, Preorder, Postorder
-- **Search**: Recursive search (no ordering property)
-- **Operations**: Insert, Search, Traversals, Count Nodes, Random Generation
-- **Time Complexity**: O(n) for insert/search, O(n) traversals
-- **Space**: O(n) nodes, O(n) queue for insertion
+## Header file (.h)
 
----
+The header file is like a list of promises. It tells other files what
+this module can do, but it does not do the real work itself.
 
-## Binary Search Tree (BST)
-- **Property**: Left subtree < root < Right subtree
-- **Operations**: Insert, Delete, Search, Traversals (Inorder gives sorted output), Count Nodes, Random Generation
-- **Time Complexity**: O(h) where h is height (O(log n) average, O(n) worst)
-- **Duplicates**: Not allowed
+- Private members are the heap array, current size and capacity.
+- heapifyUp, heapifyDown and resize are private helper functions.
+- Public functions are insert, remove maximum, get maximum, display, count and random generation.
 
----
+![Max Heap header file flowchart](header-flowchart.png)
 
-## AVL Tree
-- **Self-Balancing**: Height difference (balance factor) ≤ 1
-- **Rotations**: LL (Right), RR (Left), LR (Left+Right), RL (Right+Left)
-- **Operations**: Insert, Delete, Search, Traversals, Count Nodes, Random Generation, Display Details (Node, Left, Right, Height, BF)
-- **Time Complexity**: O(log n) guaranteed for all operations
-- **Duplicates**: Not allowed
+## CPP file (.cpp)
 
----
+The cpp file has the real code. When a function is called, the work
+written here actually runs.
 
-## Min Heap
-- **Property**: Parent ≤ Children (minimum at root)
-- **Implementation**: Dynamic array with heapify up/down
-- **Operations**: Insert, Remove Min, Get Min, Display, Count, Random Generation
-- **Time Complexity**: O(log n) insert/remove, O(1) get min
-- **Auto-resize**: Capacity doubles when full
+- Insert puts the value at the end, then heapifyUp swaps it upward until the heap order is correct.
+- Remove takes the root out, puts the last value at the root, then heapifyDown fixes the order.
+- Resize makes a double-size array and copies values when the heap is full.
+- Random generation clears the old heap and inserts new values.
 
----
+### Step by step working
 
-## Max Heap
-- **Property**: Parent ≥ Children (maximum at root)
-- **Implementation**: Dynamic array with heapify up/down
-- **Operations**: Insert, Remove Max, Get Max, Display, Count, Random Generation
-- **Time Complexity**: O(log n) insert/remove, O(1) get max
-- **Auto-resize**: Capacity doubles when full
+1. User inserts a value
+2. Is the array full?
+3. Double the array size and copy values
+4. Put the value at the end
+5. Is it maximum than its parent?
+6. Swap with parent and move up
+7. For remove, take root and move last value to root
+8. Heapify down to fix the order
+9. Display heap and count when asked
 
----
+![Max Heap cpp file flowchart](cpp-flowchart.png)
 
-## Common Design Decisions
-- No STL containers (dynamic arrays/pointers only)
-- Manual memory management with proper destructors
-- Empty structure handling
-- Random generation using `rand()` seeded once at startup
-- Beginner-friendly C++ with clear pointer logic
+## How both files work together
 
----
+First, the menu or another file includes the header file. This gives it
+the class name and function names. When the user selects this module,
+the function is called and the code in the cpp file runs. After the
+work is done, the result and counters come back and are shown on the
+screen.
 
-## BST vs AVL Comparison
+![Max Heap combined flowchart](combined-flowchart.png)
 
-Main Menu → Algorithm Comparison → BST vs AVL Comparison inserts exactly the same values into separate BST and AVL instances (duplicates are skipped by both) and displays inserted nodes, tree height, insertion time, search result, search comparisons, search time, actual AVL rotation count, and theoretical complexities. Sorted input shows the difference clearly: the BST becomes skewed while the AVL tree stays balanced.
+All three flowcharts above are also in one draw.io file:
+`MaxHeap-flowcharts.drawio`. It has three pages - header file,
+cpp file and combined flow. The pictures in this README are exported
+from that same draw.io file, so both always match.
 
-Each tree/heap menu also has a time/space complexity option showing the current node count and height. AVL rotations are counted by actual instrumentation in the rotation functions; a double rotation counts as two single rotations.
+## Example
+
+```
+Inserted random values
+Heap: 88 63 42 5 47 37 8
+Maximum: 88
+```
+
+## Pseudocode
+
+The main working of this module in simple pseudocode:
+
+```
+Insert(value)
+    put value at the end of the array
+    i = last index
+    while i > 0 and array[parent(i)] < array[i]
+        swap array[i] and array[parent(i)]
+        i = parent(i)
+
+RemoveMax()
+    maximum = array[0]
+    move last value to array[0]
+    size = size - 1
+    heapify down from root
+    return maximum
+```
+
+## Complexity
+
+| Work | Complexity |
+|---|---|
+| Insert | O(log n) |
+| Remove maximum | O(log n) |
+| Get maximum | O(1) |
+| Display | O(n) |
+| Space | O(n) |
+
+## Points to remember
+
+- The root is always the maximum value. Reading it takes O(1) time.
+- Heap array is not fully sorted. Only parent-child order is fixed.
+
+## Code on GitHub
+
+See the real code of this module in our project repository:
+
+- [MaxHeap.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/MaxHeap.h)
+- [MaxHeap.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/MaxHeap.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/19-MaxHeap/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/19-MaxHeap/MaxHeap-flowcharts.drawio)
