@@ -80,7 +80,6 @@ int MinHeap::countElements() {
 void MinHeap::generateRandom(int count) {
     if (count <= 0) return;
     size = 0; // Replace existing
-    srand(time(0));
     for (int i = 0; i < count; ++i) {
         insert(rand() % 100);
     }

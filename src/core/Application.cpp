@@ -16,7 +16,8 @@
 using namespace std;
 
 Application::Application() {
-    // Constructor
+    // Seed random number generator once at startup
+    srand(time(0));
 }
 
 void Application::run() {
@@ -80,8 +81,8 @@ void Application::showDataManagementMenu() {
         cout << "1. Manual Input" << endl;
         cout << "2. Random Data Generation" << endl;
         cout << "3. Keep Original Data" << endl;
-        cout << "4. Generate Ascending Data" << endl;
-        cout << "5. Generate Descending Data" << endl;
+        cout << "4. Generate Ascending Sequence (0, 1, 2...)" << endl;
+        cout << "5. Generate Descending Sequence (N, N-1...)" << endl;
         cout << "6. Back to Main Menu" << endl;
         cout << "-----------------------" << endl;
         cout << "Enter your choice: ";
@@ -376,7 +377,67 @@ void Application::showLinkedListMenu() {
 }
 
 void Application::showDoublyLinkedListMenu() {
-    cout << "\nDoubly Linked List functionality is not yet implemented." << endl;
+    DoublyLinkedList list;
+    int choice, val;
+    while (true) {
+        cout << "\n--- Doubly Linked List Operations ---" << endl;
+        cout << "1. Insert at Beginning" << endl;
+        cout << "2. Insert at End" << endl;
+        cout << "3. Delete from Beginning" << endl;
+        cout << "4. Delete from End" << endl;
+        cout << "5. Search a Value" << endl;
+        cout << "6. Display Forward" << endl;
+        cout << "7. Display Backward" << endl;
+        cout << "8. Count Nodes" << endl;
+        cout << "9. Back" << endl;
+        cout << "-----------------------" << endl;
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "Invalid input. Please enter a number." << endl;
+            cin.clear();
+            cin.ignore(1000, '\n');
+            continue;
+        }
+
+        if (choice == 9) break;
+
+        switch (choice) {
+            case 1:
+                cout << "Enter value: ";
+                cin >> val;
+                list.insertAtBeginning(val);
+                break;
+            case 2:
+                cout << "Enter value: ";
+                cin >> val;
+                list.insertAtEnd(val);
+                break;
+            case 3:
+                list.deleteFromBeginning();
+                break;
+            case 4:
+                list.deleteFromEnd();
+                break;
+            case 5:
+                cout << "Enter value to search: ";
+                cin >> val;
+                if (list.search(val)) cout << "Value found." << endl;
+                else cout << "Value not found." << endl;
+                break;
+            case 6:
+                list.displayForward();
+                break;
+            case 7:
+                list.displayBackward();
+                break;
+            case 8:
+                cout << "Node count: " << list.countNodes() << endl;
+                break;
+            default:
+                cout << "Invalid." << endl;
+        }
+    }
 }
 
 void Application::showCircularLinkedListMenu() {

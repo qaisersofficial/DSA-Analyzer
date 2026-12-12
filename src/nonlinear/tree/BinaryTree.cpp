@@ -35,15 +35,13 @@ void BinaryTree::insert(int val) {
         BinaryNode* current = queue[front++];
         if (current->left == nullptr) {
             current->left = newNode;
-            delete[] queue;
-            return;
+            break;
         } else {
             queue[rear++] = current->left;
         }
         if (current->right == nullptr) {
             current->right = newNode;
-            delete[] queue;
-            return;
+            break;
         } else {
             queue[rear++] = current->right;
         }
@@ -115,11 +113,6 @@ void BinaryTree::generateRandom(int count) {
     // Replace existing tree
     deleteTree(root);
     root = nullptr;
-
-    // Seed rand() just once in the application context if possible,
-    // but per requirements, this is a reasonable place to ensure randomness.
-    // The requirement says "Avoid repeatedly calling srand(time(0)) for every generated value."
-    // Calling it once per generateRandom call is fine.
 
     cout << "Generating " << count << " random nodes..." << endl;
     for (int i = 0; i < count; ++i) {

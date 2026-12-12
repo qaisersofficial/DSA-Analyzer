@@ -1,41 +1,103 @@
 # DSA Analyzer
 
-A menu-driven C++ application for analyzing Data Structures and Algorithms.
+A comprehensive C++ educational project implementing fundamental Data Structures and Algorithms. Built for university-level learning with beginner-friendly OOP design and manual memory management.
 
-## Project Overview
+## Features
 
-This project is designed to implement and analyze various linear and non-linear data structures and algorithms using Object-Oriented Programming (OOP) principles.
+### Core Modules
+- **Data Management**: Input, random/sequence generation, backup
+- **Sorting Algorithms (7)**: Bubble, Selection, Insertion, Merge, Quick, Heap, Shell (asc/desc)
+- **Searching Algorithms**: Linear, Iterative Binary, Recursive Binary
+- **Linked Lists**: Singly, Doubly, Circular
+- **Trees**: Binary Tree, Binary Search Tree, AVL Tree
+- **Heaps**: Min Heap, Max Heap
+- **Graphs**: Adjacency Matrix, Adjacency List with BFS/DFS
 
-## Module Hierarchy
+### Design Principles
+- No STL containers (pure dynamic arrays/pointers)
+- Manual memory management with proper destructors
+- Beginner-friendly C++ OOP style
+- Separate header (.h) and implementation (.cpp) files
+- Input validation and error handling throughout
 
-### Core Module
-- Application
-- DataManager
-- PerformanceAnalyzer
-- Comparator
+## Project Structure
 
-### Linear Data Structures
-- **Arrays**
-  - Sorting: Bubble, Selection, Insertion, Merge, Quick, Heap, Shell
-  - Searching: Linear, Iterative Binary, Recursive Binary
-- **Linked Lists**
-  - Singly, Doubly, Circular
+```
+src/
+├── core/                    # Application & Data Manager
+├── linear/
+│   ├── array/
+│   │   ├── sorting/         # 7 sorting algorithms
+│   │   └── searching/       # 3 searching algorithms
+│   └── linkedlist/          # Singly, Doubly, Circular
+└── nonlinear/
+    ├── tree/                # Binary Tree, BST, AVL, Min/Max Heap
+    └── graph/               # Adjacency Matrix, Adjacency List
+```
 
-### Non-Linear Data Structures
-- **Trees**
-  - Binary Tree
-  - BST
-  - AVL Tree
-  - Min Heap and Max Heap
-- **Graphs**
-  - Adjacency Matrix
-  - Adjacency List
-  - Traversal: BFS, DFS (using custom ArrayQueue and ArrayStack)
+## Complexity Summary
 
-## Repository Structure
-- `src/core/`: Core application logic
-- `src/linear/`: Linear data structures (Arrays, Linked Lists)
-- `src/nonlinear/`: Non-linear data structures (Trees, Graphs)
-- `tests/`: Unit tests
-- `results/`: Analysis results and charts
-- `docs/`: Project documentation
+| Algorithm | Best | Average | Worst | Space | Stable |
+|-----------|------|---------|-------|-------|--------|
+| Bubble Sort | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Selection Sort | O(n²) | O(n²) | O(n²) | O(1) | No |
+| Insertion Sort | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Merge Sort | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes |
+| Quick Sort | O(n log n) | O(n log n) | O(n²) | O(log n) | No |
+| Heap Sort | O(n log n) | O(n log n) | O(n log n) | O(1) | No |
+| Shell Sort | O(n log n) | O(n log² n) | O(n²) | O(1) | No |
+| Linear Search | O(1) | O(n) | O(n) | O(1) | - |
+| Binary Search | O(1) | O(log n) | O(log n) | O(1) | - |
+
+| Data Structure | Insert | Delete | Search | Space |
+|----------------|--------|--------|--------|-------|
+| Singly LL | O(1)/O(n) | O(1)/O(n) | O(n) | O(n) |
+| Doubly LL | O(1) | O(1) | O(n) | O(n) |
+| Circular LL | O(1) | O(1)/O(n) | O(n) | O(n) |
+| Binary Tree | O(n) | - | O(n) | O(n) |
+| BST | O(h) | O(h) | O(h) | O(n) |
+| AVL Tree | O(log n) | O(log n) | O(log n) | O(n) |
+| Min/Max Heap | O(log n) | O(log n) | O(n) | O(n) |
+| Adj Matrix | O(1) | O(1) | O(1) | O(V²) |
+| Adj List | O(1) | O(deg) | O(deg) | O(V+E) |
+
+## Build & Run
+
+```bash
+# Clean and build
+make clean && make
+
+# Run the application
+./dsa_analyzer
+```
+
+## Requirements
+- C++17 compatible compiler (g++, clang++)
+- Make
+
+## Usage
+
+1. Run the executable
+2. Navigate menus using number inputs
+3. Follow prompts for each operation
+4. All operations include input validation
+
+## Sample Workflow
+
+```
+Main Menu → Data Management → Manual Input → Transformation → Merge Sort Ascending
+Main Menu → Tree Operations → AVL Tree → Insert → Display Tree Details (shows BF/Height)
+Main Menu → Graph Operations → Adjacency List → Add Edge → BFS Traversal
+```
+
+## Educational Value
+
+- Demonstrates pointer manipulation and dynamic memory
+- Shows algorithm implementations without STL abstractions
+- Covers fundamental CS curriculum data structures
+- Clean separation of concerns (header/implementation)
+- Menu-driven interface for interactive learning
+
+## License
+
+Educational project - University DSA coursework.

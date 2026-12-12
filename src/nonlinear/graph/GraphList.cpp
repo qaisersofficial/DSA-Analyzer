@@ -85,7 +85,6 @@ void GraphList::generateRandom(int edges) {
         edges = maxEdges;
     }
 
-    srand(time(0));
     int generated = 0;
     while (generated < edges) {
         int src = rand() % numVertices;

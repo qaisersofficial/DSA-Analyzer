@@ -18,8 +18,10 @@ public:
     ~DoublyLinkedList();
     void insertAtBeginning(int val);
     void insertAtEnd(int val);
+    void insertAtPosition(int val, int pos);
     void deleteFromBeginning();
     void deleteFromEnd();
+    void deleteFromPosition(int pos);
     bool search(int val);
     void displayForward();
     void displayBackward();

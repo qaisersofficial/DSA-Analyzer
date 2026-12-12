@@ -79,8 +79,6 @@ bool DataManager::generateRandom() {
     size = newSize;
     data = new int[size];
 
-    srand(time(0));
-
     cout << "Generating " << size << " random integers..." << endl;
     for (int i = 0; i < size; ++i) {
         data[i] = rand() % 100;

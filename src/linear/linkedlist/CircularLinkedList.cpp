@@ -60,19 +60,20 @@ void CircularLinkedList::deleteFromEnd() {
         cout << "List is empty." << endl;
         return;
     }
-    CircularNode* temp = head;
     if (head == tail) {
+        // Single node case
+        delete head;
         head = tail = nullptr;
-        delete temp;
-    } else {
-        while (temp->next != tail) {
-            temp = temp->next;
-        }
-        CircularNode* toDelete = tail;
-        tail = temp;
-        tail->next = head;
-        delete toDelete;
+        return;
     }
+    // Multiple nodes: find the node before tail
+    CircularNode* temp = head;
+    while (temp->next != tail) {
+        temp = temp->next;
+    }
+    delete tail;
+    tail = temp;
+    tail->next = head;
 }
 
 bool CircularLinkedList::search(int val) {
@@ -107,4 +108,54 @@ int CircularLinkedList::countNodes() {
         temp = temp->next;
     } while (temp != head);
     return count;
+}
+
+void CircularLinkedList::insertAtPosition(int val, int pos) {
+    int count = countNodes();
+    if (pos < 1 || pos > count + 1) {
+        cout << "Invalid position! Valid range: 1 to " << count + 1 << endl;
+        return;
+    }
+    if (pos == 1) {
+        insertAtBeginning(val);
+        return;
+    }
+    if (pos == count + 1) {
+        insertAtEnd(val);
+        return;
+    }
+    CircularNode* newNode = new CircularNode(val);
+    CircularNode* temp = head;
+    for (int i = 1; i < pos - 1; ++i) {
+        temp = temp->next;
+    }
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
+
+void CircularLinkedList::deleteFromPosition(int pos) {
+    int count = countNodes();
+    if (count == 0) {
+        cout << "List is empty." << endl;
+        return;
+    }
+    if (pos < 1 || pos > count) {
+        cout << "Invalid position! Valid range: 1 to " << count << endl;
+        return;
+    }
+    if (pos == 1) {
+        deleteFromBeginning();
+        return;
+    }
+    if (pos == count) {
+        deleteFromEnd();
+        return;
+    }
+    CircularNode* temp = head;
+    for (int i = 1; i < pos - 1; ++i) {
+        temp = temp->next;
+    }
+    CircularNode* toDelete = temp->next;
+    temp->next = toDelete->next;
+    delete toDelete;
 }
