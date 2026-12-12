@@ -113,142 +113,128 @@ bool DataManager::generateDescending() {
     return true;
 }
 
-void DataManager::sortAscending() {
+void DataManager::sortAscending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     BubbleSort::sortAscending(data, size, stats);
     cout << "Data sorted in ascending order using Bubble Sort." << endl;
 }
 
-void DataManager::sortDescending() {
+void DataManager::sortDescending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     BubbleSort::sortDescending(data, size, stats);
     cout << "Data sorted in descending order using Bubble Sort." << endl;
 }
 
-void DataManager::sortSelectionAscending() {
+void DataManager::sortSelectionAscending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     SelectionSort::sortAscending(data, size, stats);
     cout << "Data sorted in ascending order using Selection Sort." << endl;
 }
 
-void DataManager::sortSelectionDescending() {
+void DataManager::sortSelectionDescending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     SelectionSort::sortDescending(data, size, stats);
     cout << "Data sorted in descending order using Selection Sort." << endl;
 }
 
-void DataManager::sortInsertionAscending() {
+void DataManager::sortInsertionAscending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     InsertionSort::sortAscending(data, size, stats);
     cout << "Data sorted in ascending order using Insertion Sort." << endl;
 }
 
-void DataManager::sortInsertionDescending() {
+void DataManager::sortInsertionDescending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     InsertionSort::sortDescending(data, size, stats);
     cout << "Data sorted in descending order using Insertion Sort." << endl;
 }
 
-void DataManager::sortMergeAscending() {
+void DataManager::sortMergeAscending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     MergeSort::sortAscending(data, size, stats);
     cout << "Data sorted in ascending order using Merge Sort." << endl;
 }
 
-void DataManager::sortMergeDescending() {
+void DataManager::sortMergeDescending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     MergeSort::sortDescending(data, size, stats);
     cout << "Data sorted in descending order using Merge Sort." << endl;
 }
 
-void DataManager::sortQuickAscending() {
+void DataManager::sortQuickAscending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     QuickSort::sortAscending(data, size, stats);
     cout << "Data sorted in ascending order using Quick Sort." << endl;
 }
 
-void DataManager::sortQuickDescending() {
+void DataManager::sortQuickDescending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     QuickSort::sortDescending(data, size, stats);
     cout << "Data sorted in descending order using Quick Sort." << endl;
 }
 
-void DataManager::sortHeapAscending() {
+void DataManager::sortHeapAscending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     HeapSort::sortAscending(data, size, stats);
     cout << "Data sorted in ascending order using Heap Sort." << endl;
 }
 
-void DataManager::sortHeapDescending() {
+void DataManager::sortHeapDescending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     HeapSort::sortDescending(data, size, stats);
     cout << "Data sorted in descending order using Heap Sort." << endl;
 }
 
-void DataManager::sortShellAscending() {
+void DataManager::sortShellAscending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     ShellSort::sortAscending(data, size, stats);
     cout << "Data sorted in ascending order using Shell Sort." << endl;
 }
 
-void DataManager::sortShellDescending() {
+void DataManager::sortShellDescending(PerfStats& stats) {
     if (size <= 0) {
         cout << "No data available to sort. Please generate data first." << endl;
         return;
     }
-    PerfStats stats;
     ShellSort::sortDescending(data, size, stats);
     cout << "Data sorted in descending order using Shell Sort." << endl;
 }
