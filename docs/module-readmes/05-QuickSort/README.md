@@ -1,0 +1,106 @@
+# Quick Sort
+
+**Files:** `src/linear/array/sorting/QuickSort.h and QuickSort.cpp`
+
+## What this module does
+
+Quick sort picks the last value as pivot. It moves smaller values to the left side of the pivot and bigger values to the right side. After this partition step, the pivot is at its correct place. Then both sides are sorted in the same way.
+
+## Header file (.h)
+
+The header file is like a list of promises. It tells other files what
+this module can do, but it does not do the real work itself.
+
+- The header only declares the class and its functions. It has no sorting code.
+- Both functions are static, so we call them with the class name. No object is needed.
+- Each function receives the array, the size, and PerfStats for counting.
+- Declared function: sortAscending(arr, size, stats)
+- Declared function: sortDescending(arr, size, stats)
+- Declared function: Private quickSort and partition helper functions
+
+![Quick Sort header file flowchart](header-flowchart.png)
+
+## CPP file (.cpp)
+
+The cpp file has the real code. When a function is called, the work
+written here actually runs.
+
+- The cpp file has the real sorting work for both orders.
+- Counters are reset at the start, so old numbers never mix with a new run.
+- Every comparison, real swap and move is counted where it happens.
+- The array is sorted in place. The caller gives a fresh copy when the original data must stay safe.
+
+### Step by step working
+
+1. Reset comparisons, swaps and moves
+2. Take the last value as pivot
+3. Check each value against the pivot
+4. Is the value smaller than the pivot?
+5. Move it to the left side; count only a real swap
+6. Put the pivot at its correct index
+7. Sort the left side by recursion
+8. Sort the right side by recursion
+9. Array is sorted
+
+![Quick Sort cpp file flowchart](cpp-flowchart.png)
+
+## How both files work together
+
+First, the menu or another file includes the header file. This gives it
+the class name and function names. When the user selects this module,
+the function is called and the code in the cpp file runs. After the
+work is done, the result and counters come back and are shown on the
+screen.
+
+![Quick Sort combined flowchart](combined-flowchart.png)
+
+All three flowcharts above are also in one draw.io file:
+`QuickSort-flowcharts.drawio`. It has three pages - header file,
+cpp file and combined flow. The pictures in this README are exported
+from that same draw.io file, so both always match.
+
+## Example
+
+```
+Input:  [ 42, 17, 8, 99, 23 ]
+Working: Pivot 23: 42 17 8 99 23 -> 17 8 23 99 42 -> 8 17 23 42 99
+Output: [ 8, 17, 23, 42, 99 ]
+```
+
+## Pseudocode
+
+The main working of this module in simple pseudocode:
+
+```
+QuickSort(array, low, high)
+    if low >= high
+        return
+    pivotIndex = Partition(array, low, high)
+    QuickSort(array, low, pivotIndex - 1)
+    QuickSort(array, pivotIndex + 1, high)
+
+Partition(array, low, high)
+    pivot = array[high]
+    i = low - 1
+    for j = low to high - 1
+        if array[j] < pivot
+            i = i + 1
+            swap array[i] and array[j]
+    swap array[i + 1] and array[high]
+    return i + 1
+```
+
+## Complexity
+
+| Work | Complexity |
+|---|---|
+| Best time | O(n log n) |
+| Average time | O(n log n) |
+| Worst time | O(n^2) |
+| Extra space | Average O(log n), worst O(n) |
+
+## Points to remember
+
+- Sorted data is the worst case here because the pivot is always the last value.
+- Empty and one-element arrays need no work and return safely.
+- Negative and duplicate values sort in the same way as other values.
