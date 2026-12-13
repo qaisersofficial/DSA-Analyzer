@@ -465,7 +465,7 @@ table th{font-weight:800}
       data only, and “Keep Original Data” restores the backup.</p>
     <p class="stepLabel">Step 1 · Create your data</p>
     <div class="row">
-      <div class="field"><label>Array size (any positive number)</label>
+      <div class="field"><label>Array size (1–100,000)</label>
         <input type="number" id="dataSize" value="14" min="1" max="100000"></div>
       <button id="btnRandom">Random Data</button>
       <button id="btnAscSeq" class="secondary">Ascending Sequence (0,1,2…)</button>
@@ -661,9 +661,9 @@ table th{font-weight:800}
   <button class="secondary backHome" data-goto="home">← Home</button>
   <div class="card">
     <h2>Performance Analyzer</h2>
-    <p class="sub">Runs on a <strong>fresh copy</strong> — original backup
-      preferred, otherwise current data — so your data is never changed. Copying is not timed;
-      output is verified, exactly like the CLI.</p>
+    <p class="sub">Runs on a <strong>fresh copy</strong>, so your data is never changed. Sorting uses
+      the original backup (otherwise current data); searching uses current data. Copying is not
+      timed and sorted output is verified, exactly like the CLI.</p>
     <p class="stepLabel">Step 1 · Choose what to measure</p>
     <div class="row">
       <div class="field"><label>Kind</label><select id="perfKind">
@@ -782,14 +782,14 @@ const SORTS = {
   selection:{name:"Selection Sort", best:"O(n²)",      average:"O(n²)",        worst:"O(n²)",    space:"O(1)"},
   insertion:{name:"Insertion Sort", best:"O(n)",       average:"O(n²)",        worst:"O(n²)",    space:"O(1)"},
   merge:    {name:"Merge Sort",     best:"O(n log n)", average:"O(n log n)",   worst:"O(n log n)",space:"O(n)"},
-  quick:    {name:"Quick Sort",     best:"O(n log n)", average:"O(n log n)",   worst:"O(n²)",    space:"Avg O(log n), Worst O(n)"},
+  quick:    {name:"Quick Sort",     best:"O(n log n)", average:"O(n log n)",   worst:"O(n²)",    space:"O(log n)"},
   heap:     {name:"Heap Sort",      best:"O(n log n)", average:"O(n log n)",   worst:"O(n log n)",space:"O(1)"},
   shell:    {name:"Shell Sort",     best:"O(n log n)", average:"Gap-dependent",worst:"O(n²)",    space:"O(1)"}
 };
 const SEARCHES = {
   linear:    {name:"Linear Search",             best:"O(1)", average:"O(n)",     worst:"O(n)",     space:"O(1)"},
-  binaryIter:{name:"Iterative Binary Search",   best:"O(1)", average:"O(log n)", worst:"O(log n)", space:"O(1)"},
-  binaryRec: {name:"Recursive Binary Search",   best:"O(1)", average:"O(log n)", worst:"O(log n)", space:"O(log n)"}
+  binaryIter:{name:"Iterative Binary Search",   best:"O(log n)", average:"O(log n)", worst:"O(log n)", space:"O(1)"},
+  binaryRec: {name:"Recursive Binary Search",   best:"O(log n)", average:"O(log n)", worst:"O(log n)", space:"O(log n)"}
 };
 function newStats(){ return {comparisons:0, swaps:0, moves:0}; }
 function isSortedAsc(a){ for(let i=0;i<a.length-1;i++) if(a[i]>a[i+1]) return false; return true; }
@@ -841,7 +841,9 @@ function runSort(key, input, ascending, record){
       for(let j=lo;j<hi;j++){ st.comparisons++; snap([j,hi],"cmp");
         if(ascending?a[j]<pivot:a[j]>pivot){ i++; swap(i,j); } }
       swap(i+1,hi); return i+1; };
-    const qs=(lo,hi)=>{ if(lo<hi){ const p=part(lo,hi); qs(lo,p-1); qs(p+1,hi); } };
+    /* Recurse into the smaller side only: O(log n) stack on sorted input. */
+    const qs=(lo,hi)=>{ while(lo<hi){ const p=part(lo,hi);
+      if(p-lo<hi-p){ qs(lo,p-1); lo=p+1; } else { qs(p+1,hi); hi=p-1; } } };
     if(n>1) qs(0,n-1);
   } else if(key==="heap"){                       // HeapSort.cpp
     const heapify=(size,i)=>{ let top=i; const l=2*i+1, r=2*i+2;
@@ -1159,9 +1161,9 @@ function prepareDatasetCopy(){ /* Application::prepareDatasetCopy */
   if(originalData.length) return originalData.slice();
   if(currentData.length) return currentData.slice();
   return null; }
-/* CLI DataManager only requires size > 0, so the GUI accepts any positive
-   size too. 100,000 is only a generous browser-safety ceiling. */
-const MAX_ARRAY_SIZE=100000, MAX_BARS=200, MAX_FRAMES=500;
+/* Same array ceiling as the CLI (src/core/Limits.h). The tree ceiling is
+   lower because browsers have a smaller call stack. */
+const MAX_ARRAY_SIZE=100000, MAX_TREE_VALUES=5000, MAX_BARS=200, MAX_FRAMES=500;
 function previewValues(arr,limit){ limit=limit||50;
   if(arr.length<=limit) return arr.join(", ");
   return arr.slice(0,limit).join(", ")+" … and "+(arr.length-limit)+" more"; }
@@ -1268,8 +1270,8 @@ $("btnRandom").addEventListener("click",()=>{
   if(size===null||size<1)
     return setMsg("dataMsg","Invalid size. Please enter a positive integer.");
   if(size>MAX_ARRAY_SIZE)
-    return setMsg("dataMsg","Size "+size+" is above the browser safety limit of "+
-      MAX_ARRAY_SIZE.toLocaleString()+" elements (the CLI itself has no limit). "+
+    return setMsg("dataMsg","Size "+size+" is above the limit of "+
+      MAX_ARRAY_SIZE.toLocaleString()+" elements. "+
       "Please enter a size up to "+MAX_ARRAY_SIZE.toLocaleString()+".");
   setNewData(Array.from({length:size},()=>Math.floor(Math.random()*100)),true,
     "Generated "+size+" random integers. Saved as original backup.");
@@ -1281,8 +1283,7 @@ $("btnManual").addEventListener("click",()=>{
     return setMsg("dataMsg","Invalid input. Please enter integers separated by commas/spaces.");
   if(vals.length>MAX_ARRAY_SIZE)
     return setMsg("dataMsg","Manual input has "+vals.length+" elements, above the "+
-      "browser safety limit of "+MAX_ARRAY_SIZE.toLocaleString()+
-      " (the CLI itself has no limit).");
+      "limit of "+MAX_ARRAY_SIZE.toLocaleString()+".");
   setNewData(vals,true,"Manual data saved ("+vals.length+" elements) and kept as original backup.");
 });
 $("btnAscSeq").addEventListener("click",()=>{ /* uses current size, like C++ */
@@ -1649,7 +1650,7 @@ document.querySelectorAll("[data-tree]").forEach(btn=>btn.addEventListener("clic
     else{ treeState[t]=t==="avl"?new AVL():new BST();
       for(let i=0;i<count;i++)
         if(treeState[t].insert(Math.floor(Math.random()*100))) inserted++; }
-    setMsg("treeMsg","Generated "+inserted+" unique nodes, replacing the old structure.",true); }
+    setMsg("treeMsg","Generated "+inserted+(t==="bst"||t==="avl"?" unique":"")+" nodes, replacing the old structure.",true); }
   else if(op==="clear"){
     if(t==="bt") treeState.bt=new BinaryTree();
     else if(t==="bst") treeState.bst=new BST();
@@ -1850,10 +1851,13 @@ function fillPerfAlgos(){
 $("perfKind").addEventListener("change",()=>{ fillPerfAlgos();
   $("perfResult").innerHTML=""; setMsg("perfMsg","",true); });
 $("btnPerf").addEventListener("click",()=>{
-  const data=prepareDatasetCopy();
+  const kind=$("perfKind").value, key=$("perfAlgo").value;
+  /* Sorting measures the original backup; searching measures current data,
+     so sorting it first makes Binary Search available. */
+  const data=kind==="sort"?prepareDatasetCopy():
+    (currentData.length?currentData.slice():null);
   if(!data) return setMsg("perfMsg",
     "No data available. Please create data from Data Management first.");
-  const kind=$("perfKind").value, key=$("perfAlgo").value;
   if(kind==="sort"){
     const asc=$("perfOrder").value==="asc";
     const {result,us}=timeRun(()=>runSort(key,data,asc));
@@ -1870,8 +1874,7 @@ $("btnPerf").addEventListener("click",()=>{
     if(key!=="linear"&&!isSortedAsc(data)&&!isSortedDesc(data))
       return setMsg("perfMsg","Binary Search cannot run on unsorted data because it "+
         "decides which half to discard by comparing with the middle element. "+
-        "Please sort the data first or use Linear Search. "+
-        "(Performance copy comes from the original backup when available.)");
+        "Please sort the data first or use Linear Search.");
     const {result,us}=timeRun(()=>runSearch(key,data,target));
     const c=SEARCHES[key];
     $("perfResult").innerHTML=reportTable("Performance Report",[
@@ -1981,6 +1984,8 @@ $("btnCompare").addEventListener("click",()=>{
         return setMsg("cmpMsg","Invalid count (1–60 in GUI).");
       values=source==="sorted"?Array.from({length:count},(_,i)=>i+1):
         Array.from({length:count},()=>Math.floor(Math.random()*100)); }
+    if(values.length>MAX_TREE_VALUES)
+      return setMsg("cmpMsg","Tree comparison accepts at most "+MAX_TREE_VALUES+" values.");
     const target=readInt("cmpTarget")!==null?readInt("cmpTarget"):values[values.length-1];
     const bst=new BST(), avl=new AVL(); let bstIns=0,avlIns=0;
     const t1=timeRun(()=>{ const b=new BST(); let c=0;
@@ -1992,8 +1997,8 @@ $("btnCompare").addEventListener("click",()=>{
     const bs=bst.search(target), as=avl.search(target);
     const bstSearch=timeRun(()=>bst.search(target));
     const avlSearch=timeRun(()=>avl.search(target));
-    cmpRows=[{name:"BST height",time:t1.us,comparisons:bs.comparisons,swaps:0,moves:bst.getHeight()},
-             {name:"AVL height",time:t2.us,comparisons:as.comparisons,swaps:avl.rotationCount,moves:avl.getHeight()}];
+    cmpRows=[{name:"BST",time:t1.us,comparisons:bs.comparisons,swaps:0,moves:bst.getHeight()},
+             {name:"AVL",time:t2.us,comparisons:as.comparisons,swaps:avl.rotationCount,moves:avl.getHeight()}];
     $("cmpResult").innerHTML="<h3>BST vs AVL Comparison</h3>"+
       '<p class="sub">Input values: ['+previewValues(values)+"] · Search target: "+target+
       ". Duplicate values are skipped by both trees.</p>"+
