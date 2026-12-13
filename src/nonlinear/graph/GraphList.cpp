@@ -1,5 +1,6 @@
 #include "GraphList.h"
 #include <chrono>
+#include <climits>
 #include <cstdlib>
 #include <iostream>
 
@@ -199,11 +200,9 @@ void GraphList::BFS(int startVertex) {
     visited[startVertex] = true;
     queue[rear++] = startVertex;
 
-    cout << "BFS Traversal: ";
     while (front < rear) {
         int current = queue[front++];
         visitedCount++;
-        cout << current << " ";
 
         Node* temp = adjList[current];
         while (temp) {
@@ -217,6 +216,8 @@ void GraphList::BFS(int startVertex) {
     }
     auto end = chrono::steady_clock::now();
     double time = chrono::duration<double, micro>(end - start).count();
+    cout << "BFS Traversal: ";
+    for (int i = 0; i < rear; ++i) cout << queue[i] << " ";
     cout << endl;
     cout << "Vertices visited: " << visitedCount
          << ", Edges explored: " << edgesExplored
@@ -239,14 +240,16 @@ void GraphList::DFS(int startVertex) {
 
     bool* visited = new bool[numVertices];
     for (int i = 0; i < numVertices; ++i) visited[i] = false;
+    int* order = new int[numVertices];
     int visitedCount = 0;
     int edgesExplored = 0;
 
     auto start = chrono::steady_clock::now();
-    cout << "DFS Traversal: ";
-    DFSUtil(startVertex, visited, visitedCount, edgesExplored);
+    DFSUtil(startVertex, visited, order, visitedCount, edgesExplored);
     auto end = chrono::steady_clock::now();
     double time = chrono::duration<double, micro>(end - start).count();
+    cout << "DFS Traversal: ";
+    for (int i = 0; i < visitedCount; ++i) cout << order[i] << " ";
     cout << endl;
     cout << "Vertices visited: " << visitedCount
          << ", Edges explored: " << edgesExplored
@@ -254,19 +257,19 @@ void GraphList::DFS(int startVertex) {
     cout << "DFS Complexity (adjacency list): O(V + E)" << endl;
 
     delete[] visited;
+    delete[] order;
 }
 
-void GraphList::DFSUtil(int vertex, bool visited[],
+void GraphList::DFSUtil(int vertex, bool visited[], int order[],
                         int& visitedCount, int& edgesExplored) {
     visited[vertex] = true;
-    visitedCount++;
-    cout << vertex << " ";
+    order[visitedCount++] = vertex;
 
     Node* temp = adjList[vertex];
     while (temp) {
         edgesExplored++;
         if (!visited[temp->dest]) {
-            DFSUtil(temp->dest, visited, visitedCount, edgesExplored);
+            DFSUtil(temp->dest, visited, order, visitedCount, edgesExplored);
         }
         temp = temp->next;
     }
@@ -283,8 +286,9 @@ void GraphList::dijkstra(int source) {
         return;
     }
 
-    const int INF = 1000000000;
-    int* dist = new int[numVertices];
+    // long long: a path of large int weights must not overflow.
+    const long long INF = LLONG_MAX;
+    long long* dist = new long long[numVertices];
     int* parent = new int[numVertices];
     bool* done = new bool[numVertices];
     for (int i = 0; i < numVertices; ++i) {
