@@ -122,9 +122,9 @@ Dijkstra(source)
 | Work | Complexity |
 |---|---|
 | Add / remove / check edge | O(1) |
-| BFS / DFS | O(V^2) |
-| Dijkstra | O(V^2) |
-| Space | O(V^2) |
+| BFS / DFS | O(V²) |
+| Dijkstra | O(V²) |
+| Space | O(V²) |
 
 ## Points to remember
 
@@ -135,7 +135,7 @@ Dijkstra(source)
 
 See the real code of this module in our project repository:
 
-- [GraphMatrix.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphMatrix.h)
-- [GraphMatrix.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphMatrix.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/20-GraphMatrix/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/20-GraphMatrix/GraphMatrix-flowcharts.drawio)
+- [GraphMatrix.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/nonlinear/graph/GraphMatrix.h)
+- [GraphMatrix.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/nonlinear/graph/GraphMatrix.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/20-GraphMatrix/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/20-GraphMatrix/GraphMatrix-flowcharts.drawio)
