@@ -77,7 +77,7 @@ These screenshots are taken from our own project running in VS Code. They show t
 
 ![Sorting Algorithm Comparison](../../../../../docs/module-readmes/02-SelectionSort/12-sorting-algorithm-comparison.png)
 
-*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Selection Sort row shows 28 comparisons, 4 swaps and 12 moves, and the output is verified.*
+*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Selection Sort row shows 28 comparisons, 4 swaps and 12 moves, and the output is verified. This screenshot predates a fix: Quick Sort auxiliary space is now shown as O(log n).*
 
 ## Pseudocode
 
@@ -97,14 +97,14 @@ SelectionSort(array, size)
 
 | Work | Complexity |
 |---|---|
-| Best time | O(n^2) |
-| Average time | O(n^2) |
-| Worst time | O(n^2) |
+| Best time | O(n²) |
+| Average time | O(n²) |
+| Worst time | O(n²) |
 | Extra space | O(1) |
 
 ## Points to remember
 
-- It checks the full remaining part every time, so even sorted data takes O(n^2) comparisons.
+- It checks the full remaining part every time, so even sorted data takes O(n²) comparisons.
 - Empty and one-element arrays need no work and return safely.
 - Negative and duplicate values sort in the same way as other values.
 
@@ -112,7 +112,7 @@ SelectionSort(array, size)
 
 See the real code of this module in our project repository:
 
-- [SelectionSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/SelectionSort.h)
-- [SelectionSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/SelectionSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/02-SelectionSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/02-SelectionSort/SelectionSort-flowcharts.drawio)
+- [SelectionSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/SelectionSort.h)
+- [SelectionSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/SelectionSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/02-SelectionSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/02-SelectionSort/SelectionSort-flowcharts.drawio)
