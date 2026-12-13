@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - The Node struct stores dest, weight and next pointer.
 - adjList is an array of Node pointers, one list for each vertex.
 
-![Graph (Adjacency List) header file flowchart](../../../docs/module-readmes/15-BinaryTree/header-flowchart.png)
+![Graph (Adjacency List) header file flowchart](../../../../docs/module-readmes/21-GraphList/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -45,7 +45,7 @@ written here actually runs.
 10. Update distances using edge weights
 11. Print distance and path for every vertex
 
-![Graph (Adjacency List) cpp file flowchart](../../../docs/module-readmes/15-BinaryTree/cpp-flowchart.png)
+![Graph (Adjacency List) cpp file flowchart](../../../../docs/module-readmes/21-GraphList/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -55,7 +55,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Graph (Adjacency List) combined flowchart](../../../docs/module-readmes/23-PerfStats/combined-flowchart.png)
+![Graph (Adjacency List) combined flowchart](../../../../docs/module-readmes/21-GraphList/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `GraphList-flowcharts.drawio`. It has three pages - header file,
@@ -69,6 +69,22 @@ Undirected weighted graph
 0: 2 (weight 1) -> 1 (weight 10) -> NULL
 Vertex 3: Distance = 6, Path = 0 -> 2 -> 1 -> 3
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Adjacency List Menu](../../../../docs/module-readmes/21-GraphList/32-graph-list-menu.png)
+
+*Figure 32: Adjacency List Menu. The Adjacency List menu, with add edge, display, check edge, random graph, BFS, DFS, remove edge and Dijkstra options.*
+
+![Adjacency List Display, BFS and DFS](../../../../docs/module-readmes/21-GraphList/33-graph-list-display-bfs-dfs.png)
+
+*Figure 33: Adjacency List Display, BFS and DFS. The graph is displayed as an adjacency list, and BFS and DFS traversals are run on it.*
+
+![Adjacency List Edge Removal, Dijkstra and Complexity](../../../../docs/module-readmes/21-GraphList/34-graph-list-remove-dijkstra-complexity.png)
+
+*Figure 34: Adjacency List Edge Removal, Dijkstra and Complexity. An edge is removed, Dijkstra shortest paths are shown, and the time and space complexity is displayed.*
 
 ## Pseudocode
 
@@ -116,5 +132,5 @@ See the real code of this module in our project repository:
 
 - [GraphList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphList.h)
 - [GraphList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphList.cpp)
-- [Module notes and flowcharts](./21-GraphList/README.md)
-- [Flowcharts draw.io file](../../../docs/module-readmes/20-GraphMatrix/GraphList-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/21-GraphList/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/21-GraphList/GraphList-flowcharts.drawio)

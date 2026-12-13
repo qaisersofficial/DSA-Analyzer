@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortAscending(arr, size, stats)
 - Declared function: sortDescending(arr, size, stats)
 
-![Shell Sort header file flowchart](../../../../docs/module-readmes/15-BinaryTree/header-flowchart.png)
+![Shell Sort header file flowchart](../../../../../docs/module-readmes/07-ShellSort/header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -40,7 +40,7 @@ written here actually runs.
 7. Is the gap zero?
 8. Array is sorted
 
-![Shell Sort cpp file flowchart](../../../../docs/module-readmes/15-BinaryTree/cpp-flowchart.png)
+![Shell Sort cpp file flowchart](../../../../../docs/module-readmes/07-ShellSort/cpp-flowchart.png)
 
 ## How both files work together
 
@@ -50,7 +50,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Shell Sort combined flowchart](../../../../docs/module-readmes/23-PerfStats/combined-flowchart.png)
+![Shell Sort combined flowchart](../../../../../docs/module-readmes/07-ShellSort/combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `ShellSort-flowcharts.drawio`. It has three pages - header file,
@@ -64,6 +64,18 @@ Input:  [ 42, 17, 8, 99, 23 ]
 Working: Gap 2: 42 17 8 99 23 -> 8 17 42 99 23; Gap 1: -> 8 17 23 42 99
 Output: [ 8, 17, 23, 42, 99 ]
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Transformation Menu](../../../../../docs/module-readmes/07-ShellSort/03-transformation-menu.png)
+
+*Figure 3: Transformation Menu. The Transformation Menu of our project. Shell Sort is option 13 for ascending order and option 14 for descending order.*
+
+![Sorting Algorithm Comparison](../../../../../docs/module-readmes/07-ShellSort/12-sorting-algorithm-comparison.png)
+
+*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Shell Sort row shows 20 comparisons, 0 swaps and 42 moves, and the output is verified.*
 
 ## Pseudocode
 
@@ -104,5 +116,5 @@ See the real code of this module in our project repository:
 
 - [ShellSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/ShellSort.h)
 - [ShellSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/ShellSort.cpp)
-- [Module notes and flowcharts](./07-ShellSort/README.md)
-- [Flowcharts draw.io file](../../../docs/module-readmes/01-BubbleSort/ShellSort-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/07-ShellSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/07-ShellSort/ShellSort-flowcharts.drawio)
