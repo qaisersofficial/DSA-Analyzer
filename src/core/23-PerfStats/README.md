@@ -78,7 +78,7 @@ These screenshots are taken from our own project running in VS Code. They show t
 
 ![Searching Performance Report](../../../docs/module-readmes/23-PerfStats/10-searching-performance-report.png)
 
-*Figure 10: Searching Performance Report. A searching performance report. PerfStats counted 7 comparisons for Linear Search, and the report also shows the result, time and complexity.*
+*Figure 10: Searching Performance Report. A searching performance report. PerfStats counted 7 comparisons for Linear Search, and the report also shows the result, time and complexity. This screenshot predates a fix: the Binary Search best case is now shown as O(log n).*
 
 ## Pseudocode
 
@@ -113,6 +113,6 @@ Reset()
 
 See the real code of this module in our project repository:
 
-- [PerfStats.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/PerfStats.h)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/23-PerfStats/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/23-PerfStats/PerfStats-flowcharts.drawio)
+- [PerfStats.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/core/PerfStats.h)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/23-PerfStats/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/23-PerfStats/PerfStats-flowcharts.drawio)
