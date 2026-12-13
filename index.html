@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Analyzer — Web GUI</title>
+<!--
+  DSA Analyzer Web GUI (v2)
+  =========================
+  Single self-contained file: no CDN, fonts or images, so it works
+  offline by double-clicking AND on GitHub Pages (index.html at root).
+  GUI version of the C++17 CLI project; section -> original file map:
+    Data Management + Transformation -> src/core/DataManager.cpp,
+                                        src/core/Application.cpp
+    Sorting (7)   -> src/linear/array/sorting/*.cpp
+    Searching (3) -> src/linear/array/searching/*.cpp
+    Linked Lists  -> src/linear/linkedlist/*.cpp
+    Stack / Queue -> src/linear/stack/Stack.cpp, src/linear/queue/Queue.cpp
+    Trees / Heaps -> src/nonlinear/tree/*.cpp
+    Graphs        -> src/nonlinear/graph/GraphMatrix.cpp, GraphList.cpp
+    Performance / Comparison -> Application.cpp (PerfStats.h counting)
+-->
+<style>
+/* ===== DSA Analyzer — premium visual theme (dark default) ===== */
+:root{
+  --bg:#070b1a; --bg2:#0d1230; --card:rgba(23,28,58,.72); --card-solid:#151a3d;
+  --ink:#f2f4ff; --muted:#a7aede; --line:rgba(148,163,255,.22);
+  --accent:#8b5cf6; --accent2:#22d3ee; --coral:#fb7185; --pink:#ec4899;
+  --amber:#fbbf24; --green:#34d399; --soft:rgba(99,102,241,.16);
+  --soft2:rgba(236,72,153,.14); --field:rgba(10,14,38,.75);
+  --shadow:0 24px 60px rgba(2,4,20,.55),0 4px 18px rgba(80,60,220,.18);
+  --radius:22px; --grad:linear-gradient(120deg,#8b5cf6,#6366f1 45%,#22d3ee);
+  --grad-warm:linear-gradient(120deg,#f43f5e,#ec4899 55%,#f59e0b);
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#e9ecff; --bg2:#fdf4ff; --card:rgba(255,255,255,.78); --card-solid:#ffffff;
+  --ink:#1c2150; --muted:#565f96; --line:rgba(99,102,241,.25);
+  --soft:rgba(99,102,241,.10); --soft2:rgba(236,72,153,.10);
+  --field:rgba(255,255,255,.9);
+  --shadow:0 24px 50px rgba(80,70,200,.20),0 4px 16px rgba(80,70,200,.12);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);
+  color:var(--ink);line-height:1.55;font-size:16px;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(148,163,255,.16) 1px,transparent 1.4px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+          mask-image:linear-gradient(180deg,#000 0%,transparent 78%)}
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.aurora i:nth-child(1){width:560px;height:560px;left:-140px;top:-200px;
+  background:radial-gradient(circle,#7c3aed,transparent 65%);animation:drift1 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:520px;height:520px;right:-160px;top:-120px;
+  background:radial-gradient(circle,#0891b2,transparent 65%);animation:drift2 26s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:460px;height:460px;left:38%;top:52%;
+  background:radial-gradient(circle,#db2777,transparent 65%);opacity:.34;
+  animation:drift1 30s ease-in-out infinite alternate-reverse}
+[data-theme="light"] .aurora i{opacity:.38}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(120px,70px) scale(1.15)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-110px,90px) scale(.95)}}
+header.hero,nav.pills,main,footer{position:relative;z-index:1}
+::selection{background:#8b5cf6;color:#fff}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#8b5cf6,#22d3ee);
+  border-radius:99px;border:3px solid var(--bg)}
+
+/* ---------- Hero ---------- */
+header.hero{text-align:center;padding:54px 20px 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--accent2);
+  background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.4);
+  padding:7px 16px;border-radius:999px;backdrop-filter:blur(8px)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+header.hero h1{margin:18px 0 6px;font-size:clamp(46px,8.5vw,84px);font-weight:900;
+  letter-spacing:-.02em;line-height:1.02}
+header.hero h1 .gradText{background:linear-gradient(95deg,#c4b5fd 0%,#818cf8 30%,#22d3ee 62%,#f472b6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(124,58,237,.45))}
+header.hero p{margin:8px auto 0;max-width:720px;color:var(--muted);font-size:clamp(16px,2.4vw,19px)}
+.heroStats{margin:24px auto 4px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:900px}
+.heroStats .hstat{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:10px 18px;backdrop-filter:blur(14px);box-shadow:var(--shadow);text-align:center}
+.heroStats .hstat b{display:block;font-size:21px;line-height:1.15;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroStats .hstat small{color:var(--muted);font-weight:700;font-size:11.5px;
+  letter-spacing:.12em;text-transform:uppercase}
+#themeBtn{position:absolute;top:18px;right:18px;background:var(--card);color:var(--ink);
+  border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:var(--shadow);
+  border-radius:999px;padding:9px 18px}
+#themeBtn:hover{border-color:var(--accent2)}
+
+/* ---------- Nav ---------- */
+nav.pills{position:sticky;top:12px;z-index:30;margin:14px auto 4px;width:fit-content;max-width:96vw;
+  padding:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+nav.pills button{background:transparent;color:var(--muted);border:1px solid transparent;
+  border-radius:999px;padding:9px 17px;font-weight:700;cursor:pointer;box-shadow:none;
+  transition:all .22s}
+nav.pills button:hover{color:var(--ink);background:var(--soft);filter:none;transform:none}
+nav.pills button.active{background:var(--grad);color:#fff;
+  box-shadow:0 8px 24px rgba(99,102,241,.55)}
+main{max-width:1180px;margin:0 auto;padding:14px 16px 56px}
+section.panel{display:none}
+section.panel.active{display:block;animation:panelIn .45s cubic-bezier(.2,.8,.25,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- Cards ---------- */
+.card{position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;margin:18px 0;
+  backdrop-filter:blur(18px);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(167,139,250,.85),rgba(34,211,238,.85),transparent)}
+.card h2{margin:0 0 6px;font-size:clamp(24px,3.4vw,31px);font-weight:850;letter-spacing:-.01em}
+.card h3{margin:16px 0 8px;font-size:18px}
+.sub{color:var(--muted);margin:0 0 14px;max-width:880px}
+.help{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.stepLabel{display:flex;align-items:center;gap:10px;font-weight:850;color:var(--ink);
+  margin:24px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.14em}
+.stepLabel::before{content:"";width:26px;height:4px;border-radius:99px;background:var(--grad);
+  box-shadow:0 0 14px rgba(99,102,241,.8)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12.5px;font-weight:800;color:var(--muted);
+  letter-spacing:.08em;text-transform:uppercase}
+input,select,textarea{background:var(--field);color:var(--ink);border:1.5px solid var(--line);
+  border-radius:13px;padding:11px 13px;font:inherit;min-width:0;transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover,textarea:hover{border-color:rgba(139,92,246,.65)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent2);
+  box-shadow:0 0 0 4px rgba(34,211,238,.22);outline:none}
+input[type=number]{width:118px}
+input[type=range]{accent-color:#8b5cf6;padding:0;border:none;background:transparent;box-shadow:none}
+textarea{width:min(440px,90vw)}
+select option{background:var(--card-solid);color:var(--ink)}
+
+/* ---------- Buttons ---------- */
+button{background:var(--grad);color:#fff;border:none;border-radius:14px;
+  padding:11px 20px;font:inherit;font-weight:750;cursor:pointer;min-height:46px;
+  box-shadow:0 10px 26px rgba(99,102,241,.45),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .18s,box-shadow .18s,filter .18s}
+button:hover{filter:brightness(1.12);transform:translateY(-2px);
+  box-shadow:0 16px 34px rgba(99,102,241,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+button:active{transform:translateY(0) scale(.98)}
+button.secondary{background:var(--soft);color:var(--ink);border:1.5px solid var(--line);
+  box-shadow:none}
+button.secondary:hover{border-color:var(--accent);background:rgba(139,92,246,.22);
+  box-shadow:0 10px 24px rgba(99,102,241,.25)}
+button.coral{background:var(--grad-warm);box-shadow:0 10px 26px rgba(236,72,153,.45),
+  inset 0 1px 0 rgba(255,255,255,.35)}
+button.coral:hover{box-shadow:0 16px 34px rgba(236,72,153,.55)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--amber);outline-offset:2px}
+.backHome{margin:16px 0 0;border-radius:999px}
+
+/* ---------- Messages / chips / stats ---------- */
+.msg{font-weight:700;margin:12px 0;padding:0;border-radius:14px}
+.msg:empty{display:none}
+.msg.ok,.msg.err{padding:13px 17px;animation:panelIn .35s}
+.msg.ok{color:#a7f3d0;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.55);
+  box-shadow:0 8px 26px rgba(16,185,129,.16)}
+.msg.err{color:#fecdd3;background:rgba(244,63,94,.13);border:1px solid rgba(251,113,133,.55);
+  box-shadow:0 8px 26px rgba(244,63,94,.16)}
+[data-theme="light"] .msg.ok{color:#065f46}
+[data-theme="light"] .msg.err{color:#9f1239}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;
+  padding:4px 14px;font-weight:750;font-variant-numeric:tabular-nums}
+.chip.hot{background:var(--grad-warm);color:#fff;border-color:transparent;
+  box-shadow:0 6px 18px rgba(236,72,153,.5)}
+#currentBanner{display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+  border-color:rgba(34,211,238,.45)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.stat{background:linear-gradient(150deg,var(--soft),transparent);border:1px solid var(--line);
+  border-radius:18px;padding:14px 16px;text-align:center}
+.stat b{display:block;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:var(--muted);font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;font-size:11.5px}
+
+/* ---------- Bars (sorting / searching) ---------- */
+.bars{display:flex;align-items:flex-end;gap:3px;height:270px;
+  background:linear-gradient(180deg,rgba(99,102,241,.10),rgba(34,211,238,.05));
+  border:1px solid var(--line);border-radius:20px;padding:34px 14px 12px;overflow:hidden;
+  box-shadow:inset 0 -30px 50px rgba(99,102,241,.12)}
+.bar{flex:1 1 0;background:linear-gradient(180deg,#22d3ee,#6366f1 55%,#8b5cf6);
+  border-radius:7px 7px 3px 3px;min-width:3px;position:relative;
+  transition:height .14s ease,background .14s;box-shadow:0 0 14px rgba(99,102,241,.35)}
+.bar.cmp{background:linear-gradient(180deg,#fde68a,#f59e0b);
+  box-shadow:0 0 22px rgba(245,158,11,.85)}
+.bar.swp{background:linear-gradient(180deg,#fda4af,#e11d48);
+  box-shadow:0 0 24px rgba(244,63,94,.9)}
+.bar.done{background:linear-gradient(180deg,#6ee7b7,#059669);
+  box-shadow:0 0 18px rgba(16,185,129,.65)}
+.bar.dim{opacity:.22;box-shadow:none}
+.bar span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+  font-size:11.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- Tables & chart ---------- */
+.tableWrap{overflow-x:auto;border-radius:16px}
+table{border-collapse:separate;border-spacing:0;width:100%;margin:12px 0;font-size:14.5px;
+  background:rgba(10,14,38,.35);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+[data-theme="light"] table{background:rgba(255,255,255,.65)}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td,tr:last-child th{border-bottom:none}
+thead th,tr:first-child th{background:linear-gradient(120deg,rgba(139,92,246,.4),rgba(34,211,238,.3));
+  font-weight:850;letter-spacing:.04em}
+tbody tr:nth-child(even) td{background:rgba(99,102,241,.07)}
+tbody tr:hover td{background:rgba(34,211,238,.12)}
+tr.win td{background:rgba(16,185,129,.22)!important;color:#a7f3d0;font-weight:800}
+[data-theme="light"] tr.win td{color:#065f46}
+.chartRow{display:grid;grid-template-columns:180px 1fr 96px;gap:12px;align-items:center;margin:9px 0;
+  font-weight:650}
+.chartTrack{background:var(--soft);border:1px solid var(--line);border-radius:99px;height:26px;overflow:hidden}
+.chartFill{height:100%;min-width:4px;border-radius:99px;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899,#f59e0b);
+  box-shadow:0 0 18px rgba(236,72,153,.55);transition:width .6s cubic-bezier(.2,.8,.25,1)}
+
+/* ---------- Linked list nodes ---------- */
+.nodes{display:flex;gap:0;flex-wrap:wrap;align-items:center;margin:22px 0;row-gap:18px}
+.node{background:linear-gradient(140deg,#8b5cf6,#6366f1 55%,#0891b2);color:#fff;
+  border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:13px 17px;
+  font-weight:850;font-size:18px;text-align:center;min-width:64px;
+  box-shadow:0 12px 28px rgba(99,102,241,.5),inset 0 1px 0 rgba(255,255,255,.4);
+  animation:nodeIn .35s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes nodeIn{from{opacity:0;transform:scale(.7) translateY(8px)}to{opacity:1;transform:none}}
+.node small{display:block;font-weight:800;opacity:.85;font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase}
+.node.hot{background:var(--grad-warm);box-shadow:0 0 0 3px rgba(251,191,36,.8),
+  0 14px 34px rgba(236,72,153,.65)}
+.arrow{font-size:22px;color:var(--accent2);padding:0 5px;font-weight:900;
+  text-shadow:0 0 14px rgba(34,211,238,.8)}
+
+/* ---------- SVG diagrams (tree / heap / graph) ---------- */
+.diagramWrap{overflow-x:auto;border-radius:20px}
+svg.diagram{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);
+  background:radial-gradient(600px 300px at 50% 0%,rgba(139,92,246,.20),transparent),
+             linear-gradient(180deg,rgba(99,102,241,.10),rgba(34,211,238,.05))}
+svg .edge{stroke:#818cf8;stroke-width:2.5;opacity:.85}
+svg .edge.hot{stroke:#fb7185;stroke-width:4.5;filter:drop-shadow(0 0 6px rgba(251,113,133,.9))}
+svg .tnode{fill:#232a63;stroke:#22d3ee;stroke-width:2.5;
+  filter:drop-shadow(0 6px 14px rgba(34,211,238,.35))}
+[data-theme="light"] svg .tnode{fill:#eef2ff;stroke:#6366f1}
+svg .tnode.hot{fill:#e11d48;stroke:#fda4af;filter:drop-shadow(0 0 16px rgba(244,63,94,.9))}
+svg .tnode.done{fill:#059669;stroke:#6ee7b7;filter:drop-shadow(0 0 14px rgba(16,185,129,.8))}
+svg text{fill:var(--ink);font-weight:800;text-anchor:middle;font-family:inherit}
+svg text.onhot{fill:#fff}
+svg .wlabel{fill:#fda4af;font-size:13px;font-weight:900}
+[data-theme="light"] svg .wlabel{fill:#be123c}
+
+/* ---------- Stack / Queue slots ---------- */
+.stackWrap{display:flex;flex-direction:column-reverse;gap:8px;max-width:320px;margin:18px 0}
+.slot{border:2px dashed var(--line);border-radius:16px;padding:13px;text-align:center;
+  color:var(--muted);font-weight:750;min-height:54px;background:rgba(99,102,241,.05);
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.slot.full{background:linear-gradient(120deg,#8b5cf6,#6366f1 55%,#0891b2);color:#fff;
+  border:1px solid rgba(255,255,255,.35);font-size:18px;font-weight:850;
+  box-shadow:0 12px 28px rgba(99,102,241,.45);animation:nodeIn .35s}
+.slot.top{outline:3px solid var(--amber);outline-offset:2px;
+  box-shadow:0 0 26px rgba(245,158,11,.55)}
+.queueWrap{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.queueWrap .slot{min-width:82px;flex-direction:column;gap:2px}
+.slot.front{outline:3px solid var(--green);outline-offset:2px;
+  box-shadow:0 0 24px rgba(52,211,153,.5)}
+.slot.rear{outline:3px solid var(--amber);outline-offset:2px;
+  box-shadow:0 0 24px rgba(245,158,11,.5)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+footer{text-align:center;color:var(--muted);padding:28px 16px 36px;font-size:14px}
+code{background:var(--soft);padding:2px 8px;border-radius:7px}
+
+/* ---------- Home ---------- */
+.homeIntro{text-align:center;max-width:760px;margin:6px auto 8px}
+.homeIntro h2{font-size:clamp(28px,4.5vw,40px)}
+.homeGroup{display:flex;align-items:center;gap:14px;margin:34px 0 16px;
+  font-size:14px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.homeGroup::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,var(--accent),transparent)}
+.homeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:16px}
+.homeCard{position:relative;text-align:left;background:linear-gradient(160deg,
+  rgba(99,102,241,.16),rgba(34,211,238,.05) 60%,transparent),var(--card);
+  color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:24px;
+  box-shadow:var(--shadow);cursor:pointer;height:auto;overflow:hidden;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+  animation:panelIn .55s both}
+.homeGrid .homeCard:nth-child(2){animation-delay:.06s}
+.homeGrid .homeCard:nth-child(3){animation-delay:.12s}
+.homeGrid .homeCard:nth-child(4){animation-delay:.18s}
+.homeGrid .homeCard:nth-child(5){animation-delay:.24s}
+.homeCard::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+  right:-70px;top:-70px;background:radial-gradient(circle,var(--glow,rgba(139,92,246,.5)),transparent 68%);
+  opacity:.55;transition:opacity .25s;pointer-events:none}
+.homeCard:hover{transform:translateY(-6px);filter:none;border-color:var(--hue,#8b5cf6);
+  box-shadow:0 26px 50px rgba(2,4,20,.5),0 0 0 1px var(--hue,#8b5cf6),
+             0 14px 40px var(--glow,rgba(139,92,246,.45))}
+.homeCard:hover::after{opacity:1}
+.iconTile{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;
+  border-radius:18px;margin-bottom:16px;color:#fff;background:var(--tile,var(--grad));
+  box-shadow:0 14px 30px var(--glow,rgba(139,92,246,.5)),inset 0 1px 0 rgba(255,255,255,.45)}
+.iconTile svg{width:30px;height:30px}
+.homeCard b{display:block;font-size:20px;font-weight:850;margin-bottom:5px}
+.homeCard .cardDesc{display:block;color:var(--muted);font-weight:450;font-size:14.5px;line-height:1.5}
+.homeCard .cardGo{display:inline-flex;align-items:center;gap:6px;margin-top:16px;
+  font-weight:850;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--hue,#a78bfa)}
+.hue-violet{--hue:#a78bfa;--glow:rgba(139,92,246,.5);--tile:linear-gradient(140deg,#a78bfa,#6d28d9)}
+.hue-cyan{--hue:#22d3ee;--glow:rgba(34,211,238,.45);--tile:linear-gradient(140deg,#22d3ee,#0369a1)}
+.hue-pink{--hue:#f472b6;--glow:rgba(236,72,153,.45);--tile:linear-gradient(140deg,#f472b6,#be185d)}
+.hue-amber{--hue:#fbbf24;--glow:rgba(245,158,11,.45);--tile:linear-gradient(140deg,#fbbf24,#b45309)}
+.hue-emerald{--hue:#34d399;--glow:rgba(16,185,129,.45);--tile:linear-gradient(140deg,#34d399,#047857)}
+.hue-blue{--hue:#60a5fa;--glow:rgba(59,130,246,.5);--tile:linear-gradient(140deg,#60a5fa,#1d4ed8)}
+.hue-rose{--hue:#fb7185;--glow:rgba(244,63,94,.45);--tile:linear-gradient(140deg,#fb7185,#be123c)}
+.hue-indigo{--hue:#818cf8;--glow:rgba(99,102,241,.55);--tile:linear-gradient(140deg,#818cf8,#4338ca)}
+.hue-teal{--hue:#2dd4bf;--glow:rgba(20,184,166,.45);--tile:linear-gradient(140deg,#2dd4bf,#0f766e)}
+
+/* ---------- Complexity ---------- */
+.complexityBox{margin:26px 0 4px;border-top:1.5px dashed var(--line);padding-top:20px}
+.complexityBtn{background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(34,211,238,.16));
+  color:var(--ink);border:1.5px solid rgba(139,92,246,.7);font-size:16.5px;
+  padding:14px 24px;border-radius:16px;box-shadow:0 12px 30px rgba(99,102,241,.3)}
+.complexityBtn::before{content:"◈ ";color:var(--accent2)}
+.complexityBtn:hover{border-color:var(--accent2);filter:brightness(1.15)}
+.complexityPanel{margin-top:16px;border:1px solid rgba(34,211,238,.4);border-radius:20px;
+  padding:8px 20px 16px;animation:panelIn .4s;
+  background:linear-gradient(150deg,rgba(139,92,246,.18),rgba(34,211,238,.08) 60%,transparent)}
+.complexityPanel h3{margin:16px 0 6px;font-size:19px}
+.complexityPanel table{background:transparent;border:none;overflow:visible;
+  border-spacing:0 7px;margin:6px 0}
+.complexityPanel th{background:transparent!important;border:none;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.12em;font-size:12px;padding:2px 14px}
+.complexityPanel td{background:rgba(10,14,38,.5);border:none;padding:12px 14px;font-weight:650}
+[data-theme="light"] .complexityPanel td{background:rgba(255,255,255,.8)}
+.complexityPanel td:first-child{border-radius:13px 0 0 13px}
+.complexityPanel td:last-child{border-radius:0 13px 13px 0;font-weight:900;
+  font-size:16.5px;color:var(--accent2);white-space:nowrap;text-align:right;
+  font-variant-numeric:tabular-nums}
+[data-theme="light"] .complexityPanel td:last-child{color:#0369a1}
+.opGroup{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0;
+  background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px}
+.opGroup .opTitle{font-weight:850;width:100%;font-size:13px;color:var(--muted);
+  letter-spacing:.1em;text-transform:uppercase}
+
+
+[data-theme="light"] .eyebrow{color:#0369a1;background:rgba(34,211,238,.16)}
+table th{font-weight:800}
+#gRepr td,#gRepr th{text-align:center;font-variant-numeric:tabular-nums}
+[data-theme="light"] .heroStats .hstat b{background:linear-gradient(120deg,#6d28d9,#0369a1);
+  -webkit-background-clip:text;background-clip:text}
+
+@media(max-width:820px){
+  .grid2{grid-template-columns:1fr}
+  .chartRow{grid-template-columns:112px 1fr 72px}
+  .card{padding:20px}
+}
+@media(max-width:640px){
+  header.hero{padding:64px 16px 22px}
+  #themeBtn{top:14px;right:14px;padding:8px 14px}
+  nav.pills{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;
+    width:auto;border-radius:20px;scrollbar-width:none}
+  nav.pills::-webkit-scrollbar{display:none}
+  nav.pills button{white-space:nowrap}
+  input[type=number]{width:100px}
+  .bars{height:220px}
+  .complexityPanel td:last-child{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;
+    transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="hero">
+  <button id="themeBtn" type="button">☀ Light mode</button>
+  <h1>DSA <span class="gradText">Analyzer</span></h1>
+  <p>Watch every data structure and algorithm come alive — animated sorting,
+     searching, linked lists, trees, graphs and Dijkstra, step by step.</p>
+  <div class="heroStats">
+    <div class="hstat"><b>7</b><small>Sorting Algorithms</small></div>
+    <div class="hstat"><b>3</b><small>Searching</small></div>
+    <div class="hstat"><b>3</b><small>Linked Lists</small></div>
+    <div class="hstat"><b>5</b><small>Trees &amp; Heaps</small></div>
+    <div class="hstat"><b>BFS · DFS</b><small>Graph Traversal</small></div>
+    <div class="hstat"><b>Dijkstra</b><small>Shortest Path</small></div>
+  </div>
+</header>
+
+<nav class="pills" id="mainNav">
+  <button data-tab="home" class="active">Home</button>
+  <button data-tab="data">Data &amp; Sorting</button>
+  <button data-tab="search">Searching</button>
+  <button data-tab="linked">Linked List</button>
+  <button data-tab="tree">Trees &amp; Heaps</button>
+  <button data-tab="graph">Graph</button>
+  <button data-tab="perf">Performance</button>
+  <button data-tab="compare">Comparison</button>
+  <button data-tab="stack">Stack</button>
+  <button data-tab="queue">Queue</button>
+</nav>
+
+<main>
+<div class="card" id="currentBanner" style="display:none">
+  <strong>Your current data</strong>
+  <span class="help" style="margin:0">This is the data all array algorithms will use.
+    Change it in <strong>Data &amp; Sorting</strong>.</span>
+  <span id="currentDataView" class="chips"></span>
+  <span class="sub" id="currentMeta" style="margin:0"></span>
+</div>
+
+
+<!-- ===================== HOME ===================== -->
+<section class="panel active" id="tab-home">
+  <div class="card">
+    <div class="homeIntro">
+    <h2>What do you want to <span class="gradText" style="background:linear-gradient(95deg,#c4b5fd,#22d3ee,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent">explore?</span></h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Choose a topic. Every page works the same way:
+      <strong>Step 1</strong> set up your data, <strong>Step 2</strong> pick an operation,
+      then watch the picture and read the result. Sample data is already loaded everywhere,
+      so you can start clicking right away.</p>
+    </div>
+    <h3 class="homeGroup">Linear data structures</h3>
+    <div class="homeGrid">
+      <button class="homeCard hue-violet" data-goto="data"><span class="iconTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></span><b>Data &amp; Sorting</b><span class="cardDesc">Create an array, then watch 7 sorting algorithms arrange it.</span><span class="cardGo">Open module →</span></button>
+      <button class="homeCard hue-cyan" data-goto="search"><span class="iconTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span><b>Searching</b><span class="cardDesc">Find a value with Linear or Binary Search.</span><span class="cardGo">Open module →</span></button>
+      <button class="homeCard hue-pink" data-goto="linked"><span class="iconTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><path d="M8 12h5M11 9l3 3-3 3"/></svg></span><b>Linked List</b><span class="cardDesc">Singly, Doubly and Circular lists — insert, delete and search nodes.</span><span class="cardGo">Open module →</span></button>
+      <button class="homeCard hue-amber" data-goto="stack"><span class="iconTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 8l-9 5-9-5 9-5Z"/><path d="M3 13l9 5 9-5"/></svg></span><b>Stack</b><span class="cardDesc">Last-in, first-out: push, pop and peek.</span><span class="cardGo">Open module →</span></button>
+      <button class="homeCard hue-emerald" data-goto="queue"><span class="iconTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="5" height="7" rx="1.5"/><rect x="10" y="9" width="5" height="7" rx="1.5"/><path d="M17.5 12.5H21M19 10l2.5 2.5L19 15"/></svg></span><b>Queue</b><span class="cardDesc">First-in, first-out circular queue: enqueue and dequeue.</span><span class="cardGo">Open module →</span></button>
+    </div>
+    <h3 class="homeGroup">Non-linear data structures</h3>
+    <div class="homeGrid">
+      <button class="homeCard hue-blue" data-goto="tree"><span class="iconTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5.5" cy="18" r="3"/><circle cx="18.5" cy="18" r="3"/><path d="M10.5 7.5 7 15.5M13.5 7.5 17 15.5"/></svg></span><b>Trees &amp; Heaps</b><span class="cardDesc">Binary Tree, BST, AVL, Min Heap and Max Heap diagrams.</span><span class="cardGo">Open module →</span></button>
+      <button class="homeCard hue-rose" data-goto="graph"><span class="iconTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="10" cy="18" r="3"/><path d="M8.8 6.8 15 7.6M7.5 8.8l1.6 6.4M15.8 10.4l-3.6 5"/></svg></span><b>Graph</b><span class="cardDesc">Matrix or List graph with BFS, DFS and Dijkstra shortest path.</span><span class="cardGo">Open module →</span></button>
+    </div>
+    <h3 class="homeGroup">Analysis</h3>
+    <div class="homeGrid">
+      <button class="homeCard hue-indigo" data-goto="perf"><span class="iconTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19a9 9 0 1 1 16 0"/><path d="M12 15l4.5-5.5"/><circle cx="12" cy="15" r="1.6"/></svg></span><b>Performance</b><span class="cardDesc">Time, comparisons, swaps, moves and complexity of one algorithm.</span><span class="cardGo">Open module →</span></button>
+      <button class="homeCard hue-teal" data-goto="compare"><span class="iconTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v13M8 4 4.5 7.5M8 4l3.5 3.5M16 20V7M16 20l3.5-3.5M16 20l-3.5-3.5"/></svg></span><b>Comparison</b><span class="cardDesc">Race all sorts, all searches, or BST vs AVL on the same input.</span><span class="cardGo">Open module →</span></button>
+    </div>
+    <p class="help" style="margin-top:18px">Looking for complexity? Every module has a clear
+      <strong>“Show Time &amp; Space Complexity”</strong> button near the bottom of its page.</p>
+    <h3 class="homeGroup">Project team</h3>
+    <div style="border:1px solid rgba(139,92,246,.45);border-radius:20px;padding:18px 20px;background:linear-gradient(120deg,rgba(139,92,246,.16),rgba(34,211,238,.10),rgba(244,114,182,.12));text-align:center;line-height:1.9">
+      <div><strong>Group Leader:</strong> Syed Sammar Abbas Naqvi</div>
+      <div><strong>Group Members:</strong> Abdul Rafay · Muhammad Hurraira · Ayan Tanveer</div>
+      <div><strong>Instructor:</strong> Shahroz Majid</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DATA MANAGEMENT + TRANSFORMATION ===================== -->
+<section class="panel" id="tab-data">
+  <button class="secondary backHome" data-goto="home">← Home</button>
+  <div class="card">
+    <h2>Data Management</h2>
+    <p class="sub">Create the array that Searching, Performance and Comparison will also use.
+      Manual/Random data is saved as an <em>original</em> backup; sorting changes current
+      data only, and “Keep Original Data” restores the backup.</p>
+    <p class="stepLabel">Step 1 · Create your data</p>
+    <div class="row">
+      <div class="field"><label>Array size (any positive number)</label>
+        <input type="number" id="dataSize" value="14" min="1" max="100000"></div>
+      <button id="btnRandom">Random Data</button>
+      <button id="btnAscSeq" class="secondary">Ascending Sequence (0,1,2…)</button>
+      <button id="btnDescSeq" class="secondary">Descending Sequence</button>
+      <button id="btnKeepOriginal" class="coral">Keep Original Data</button>
+    </div>
+    <div class="row">
+      <div class="field"><label>Manual input (comma / space separated)</label>
+        <textarea id="manualInput" rows="2" placeholder="e.g. 42, 7, 19, 73, 5"></textarea></div>
+      <button id="btnManual">Use Manual Input</button>
+    </div>
+    <div class="msg" id="dataMsg"></div>
+    <div class="bars" id="dataBars"></div>
+  </div>
+  <div class="card">
+    <h2>Sorting</h2>
+    <p class="sub">All 7 sorts, ascending/descending, animated. Counting follows PerfStats.h:
+      self-swaps are not counted, one swap = 3 moves, counters reset every run.</p>
+    <p class="stepLabel">Step 2 · Choose a sorting algorithm and press Sort</p>
+    <div class="row">
+      <div class="field"><label>Algorithm</label><select id="sortAlgo"></select></div>
+      <div class="field"><label>Order</label><select id="sortOrder">
+        <option value="asc">Ascending</option><option value="desc">Descending</option></select></div>
+      <div class="field"><label>Speed</label>
+        <input type="range" id="sortSpeed" min="1" max="10" value="6"></div>
+      <button id="btnSortPlay">▶ Sort</button>
+      <button id="btnSortPause" class="secondary">Pause</button>
+      <button id="btnSortStep" class="secondary">Step</button>
+      <button id="btnSortSkip" class="secondary">Skip to End</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stCmp">0</b><small>Comparisons</small></div>
+      <div class="stat"><b id="stSwp">0</b><small>Swaps</small></div>
+      <div class="stat"><b id="stMov">0</b><small>Moves</small></div>
+      <div class="stat"><b id="stStep">–</b><small id="stStepLabel">Step</small></div>
+    </div>
+    <div id="sortComplexityInfo"></div>
+    <div class="msg" id="sortMsg"></div>
+    <div id="sortReport"></div>
+  </div>
+</section>
+
+<!-- ===================== SEARCHING ===================== -->
+<section class="panel" id="tab-search">
+  <button class="secondary backHome" data-goto="home">← Home</button>
+  <div class="card">
+    <h2>Searching Algorithms</h2>
+    <p class="sub">Searches <strong>your current data</strong> (shown above).
+      Binary Search returns the <strong>first occurrence</strong> of duplicates and is
+      <strong>rejected on unsorted data</strong> (sort first from Data &amp; Sorting, or use Linear Search).</p>
+    <p class="stepLabel">Step 1 · Choose how to search and enter the target</p>
+    <div class="row">
+      <div class="field"><label>Algorithm</label><select id="searchAlgo">
+        <option value="linear">Linear Search</option>
+        <option value="binaryIter">Iterative Binary Search</option>
+        <option value="binaryRec">Recursive Binary Search</option></select></div>
+      <div class="field"><label>Target value</label><input type="number" id="searchTarget" value="42"></div>
+      <button id="btnSearch">Search</button>
+    </div>
+    <div id="searchComplexityInfo"></div>
+    <div class="msg" id="searchMsg"></div>
+    <div class="bars" id="searchBars"></div>
+    <div id="searchReport"></div>
+  </div>
+</section>
+
+<!-- ===================== LINKED LIST ===================== -->
+<section class="panel" id="tab-linked">
+  <button class="secondary backHome" data-goto="home">← Home</button>
+  <div class="card">
+    <h2>Linked List Operations</h2>
+    <p class="sub">Positions start from 1. Search reports node visits / comparisons, position and time.</p>
+    <p class="stepLabel">Step 1 · Choose list type and enter a value</p>
+    <div class="row">
+      <div class="field"><label>List type</label><select id="llType">
+        <option value="singly">Singly Linked List</option>
+        <option value="doubly">Doubly Linked List</option>
+        <option value="circular">Circular Linked List</option></select></div>
+      <div class="field"><label>Value</label><input type="number" id="llValue" value="25"></div>
+      <div class="field"><label>Position (from 1)</label><input type="number" id="llPos" value="2" min="1"></div>
+      <div class="field"><label>Random count</label><input type="number" id="llRandCount" value="6" min="1" max="30"></div>
+    </div>
+    <p class="stepLabel">Step 2 · Choose an operation</p>
+    <div class="row">
+      <button data-ll="insBeg">Insert at Beginning</button>
+      <button data-ll="insEnd">Insert at End</button>
+      <button data-ll="insPos">Insert at Position</button>
+      <button data-ll="delBeg" class="secondary">Delete from Beginning</button>
+      <button data-ll="delEnd" class="secondary">Delete from End</button>
+      <button data-ll="delPos" class="secondary">Delete from Position</button>
+      <button data-ll="search" class="coral">Search</button>
+      <button data-ll="display" class="secondary">Display List</button>
+      <button data-ll="count" class="secondary">Count Nodes</button>
+      <button data-ll="random" class="secondary">Generate Random List</button>
+      <button data-ll="backward" class="secondary" id="llBackwardBtn">Display Backward</button>
+      <button data-ll="clear" class="secondary">Clear</button>
+    </div>
+    <div class="msg" id="llMsg"></div>
+    <div class="nodes" id="llView"></div>
+    <div id="llInfo"></div>
+    <div class="complexityBox"><button class="complexityBtn" data-complexity="ll" aria-expanded="false">Show Time &amp; Space Complexity</button><div id="llComplexity" class="complexityPanel" hidden></div></div>
+  </div>
+</section>
+
+<!-- ===================== TREES & HEAPS ===================== -->
+<section class="panel" id="tab-tree">
+  <button class="secondary backHome" data-goto="home">← Home</button>
+  <div class="card">
+    <h2>Tree Operations</h2>
+    <p class="sub">Binary Tree uses level-order insertion (no delete). BST/AVL reject duplicates.
+      AVL shows height, balance factor and rotations.</p>
+    <p class="stepLabel">Step 1 · Choose a structure and enter a value</p>
+    <div class="row">
+      <div class="field"><label>Structure</label><select id="treeType">
+        <option value="bt">Binary Tree</option><option value="bst">Binary Search Tree</option>
+        <option value="avl" selected>AVL Tree</option><option value="minheap">Min Heap</option>
+        <option value="maxheap">Max Heap</option></select></div>
+      <div class="field"><label>Value</label><input type="number" id="treeValue" value="30"></div>
+      <div class="field"><label>Random count</label><input type="number" id="treeRandCount" value="9" min="1" max="31"></div>
+    </div>
+    <p class="stepLabel">Step 2 · Choose an operation</p>
+    <div class="row">
+      <button data-tree="insert">Insert</button>
+      <button data-tree="delete" class="secondary" id="treeDeleteBtn">Delete</button>
+      <button data-tree="search" class="coral">Search</button>
+      <button data-tree="random" class="secondary">Generate Random</button>
+      <button data-tree="clear" class="secondary">Clear</button>
+      <button data-tree="inorder" class="secondary">Inorder</button>
+      <button data-tree="preorder" class="secondary">Preorder</button>
+      <button data-tree="postorder" class="secondary">Postorder</button>
+      <button data-tree="details" class="secondary" id="avlDetailsBtn">AVL Tree Details</button>
+      <button data-tree="count" class="secondary">Count</button>
+      <button data-tree="peek" class="secondary" id="heapPeekBtn">Get Minimum</button>
+    </div>
+    <div class="msg" id="treeMsg"></div>
+    <div id="treeView"></div>
+    <div id="treeInfo"></div>
+    <div class="complexityBox"><button class="complexityBtn" data-complexity="tree" aria-expanded="false">Show Time &amp; Space Complexity</button><div id="treeComplexity" class="complexityPanel" hidden></div></div>
+  </div>
+</section>
+
+<!-- ===================== GRAPH ===================== -->
+<section class="panel" id="tab-graph">
+  <button class="secondary backHome" data-goto="home">← Home</button>
+  <div class="card">
+    <h2>Graph Operations</h2>
+    <p class="sub">Adjacency Matrix / List, directed or undirected,
+      weighted or unweighted. Self-loops, duplicate edges and non-positive weights are rejected.
+      BFS, DFS and Dijkstra (O(V²), positive weights) included.</p>
+    <p class="stepLabel">Step 1 · Set up the graph, then press Create / Reset Graph</p>
+    <div class="row">
+      <div class="field"><label>Representation</label><select id="gMode">
+        <option value="matrix">Adjacency Matrix</option>
+        <option value="list">Adjacency List</option></select></div>
+      <div class="field"><label>Vertices (2–12)</label><input type="number" id="gVertices" value="6" min="2" max="12"></div>
+      <div class="field"><label>Direction</label><select id="gDirected">
+        <option value="undirected">Undirected</option><option value="directed">Directed</option></select></div>
+      <div class="field"><label>Weights</label><select id="gWeighted">
+        <option value="weighted">Weighted</option><option value="unweighted">Unweighted</option></select></div>
+      <button id="btnGraphCreate">Create / Reset Graph</button>
+    </div>
+    <p class="stepLabel">Step 2 · Add, remove or check an edge</p>
+    <div class="row">
+      <div class="field"><label>Source</label><input type="number" id="gSrc" value="0" min="0"></div>
+      <div class="field"><label>Destination</label><input type="number" id="gDest" value="1" min="0"></div>
+      <div class="field"><label>Weight</label><input type="number" id="gWeight" value="4" min="1"></div>
+      <button data-graph="add">Add Edge</button>
+      <button data-graph="remove" class="secondary">Remove Edge</button>
+      <button data-graph="check" class="secondary">Check Edge</button>
+      <div class="field"><label>Random edges</label><input type="number" id="gRandEdges" value="5" min="1"></div>
+      <button data-graph="random" class="secondary">Generate Random</button>
+    </div>
+    <p class="stepLabel">Step 3 · Run BFS, DFS or Dijkstra</p>
+    <div class="row">
+      <div class="field"><label>Start / Dijkstra source</label><input type="number" id="gStart" value="0" min="0"></div>
+      <div class="field"><label>Highlight path to</label><input type="number" id="gPathDest" value="5" min="0"></div>
+      <button data-graph="bfs" class="coral">BFS</button>
+      <button data-graph="dfs" class="coral">DFS</button>
+      <button data-graph="dijkstra" class="coral">Dijkstra Shortest Path</button>
+    </div>
+    <div class="msg" id="gMsg"></div>
+    <div class="grid2">
+      <div id="gView"></div>
+      <div><h3 id="gReprTitle">Adjacency Matrix</h3><div id="gRepr" class="tableWrap"></div>
+      <div id="gResult"></div></div>
+    </div>
+    <div class="complexityBox"><button class="complexityBtn" data-complexity="graph" aria-expanded="false">Show Time &amp; Space Complexity</button><div id="graphComplexity" class="complexityPanel" hidden></div></div>
+  </div>
+</section>
+
+<!-- ===================== PERFORMANCE ===================== -->
+<section class="panel" id="tab-perf">
+  <button class="secondary backHome" data-goto="home">← Home</button>
+  <div class="card">
+    <h2>Performance Analyzer</h2>
+    <p class="sub">Runs on a <strong>fresh copy</strong> — original backup
+      preferred, otherwise current data — so your data is never changed. Copying is not timed;
+      output is verified, exactly like the CLI.</p>
+    <p class="stepLabel">Step 1 · Choose what to measure</p>
+    <div class="row">
+      <div class="field"><label>Kind</label><select id="perfKind">
+        <option value="sort">Sorting Performance</option>
+        <option value="search">Searching Performance</option></select></div>
+      <div class="field"><label>Algorithm</label><select id="perfAlgo"></select></div>
+      <div class="field" id="perfOrderWrap"><label>Order</label><select id="perfOrder">
+        <option value="asc">Ascending</option><option value="desc">Descending</option></select></div>
+      <div class="field" id="perfTargetWrap" style="display:none"><label>Target</label>
+        <input type="number" id="perfTarget" value="42"></div>
+      <button id="btnPerf">Run Analysis</button>
+    </div>
+    <div class="msg" id="perfMsg"></div>
+    <div id="perfResult"></div>
+  </div>
+</section>
+
+<!-- ===================== COMPARISON ===================== -->
+<section class="panel" id="tab-compare">
+  <button class="secondary backHome" data-goto="home">← Home</button>
+  <div class="card">
+    <h2>Algorithm Comparison</h2>
+    <p class="sub">Every sorting algorithm gets a fresh copy of identical
+      input; all searches share one sorted copy (sorting it is preparation, not timed);
+      BST vs AVL receive exactly the same values.</p>
+    <p class="stepLabel">Step 1 · Choose a comparison and press Compare</p>
+    <div class="row">
+      <div class="field"><label>Comparison</label><select id="cmpKind">
+        <option value="sorts">Sorting Algorithm Comparison</option>
+        <option value="searches">Searching Algorithm Comparison</option>
+        <option value="trees">BST vs AVL Comparison</option></select></div>
+      <div class="field" id="cmpOrderWrap"><label>Order</label><select id="cmpOrder">
+        <option value="asc">Ascending</option><option value="desc">Descending</option></select></div>
+      <div class="field" id="cmpTargetWrap" style="display:none"><label>Search target (BST vs AVL: value searched in both trees)</label>
+        <input type="number" id="cmpTarget" value="42"></div>
+      <div class="field" id="cmpTreeWrap" style="display:none"><label>BST vs AVL input</label>
+        <select id="cmpTreeSource">
+          <option value="sorted">Sorted Sequence (1,2,3,…)</option>
+          <option value="current">Current Array Data</option>
+          <option value="random">Random Values</option>
+          <option value="manual">Manual Values</option></select></div>
+      <div class="field" id="cmpCountWrap" style="display:none"><label>Count / manual values</label>
+        <input type="text" id="cmpCount" value="15"></div>
+      <button id="btnCompare">Compare</button>
+      <div class="field"><label>Chart metric</label><select id="cmpMetric">
+        <option value="comparisons">Comparisons</option><option value="swaps">Swaps</option>
+        <option value="moves">Moves</option><option value="time">Time (µs)</option></select></div>
+    </div>
+    <div class="msg" id="cmpMsg"></div>
+    <div id="cmpResult" class="tableWrap"></div>
+    <div id="cmpChart"></div>
+  </div>
+</section>
+
+<!-- ===================== STACK ===================== -->
+<section class="panel" id="tab-stack">
+  <button class="secondary backHome" data-goto="home">← Home</button>
+  <div class="card">
+    <h2>Stack Operations</h2>
+    <p class="sub">Manual-array stack. Push/Pop/Peek are O(1);
+      overflow and underflow are reported, never crash.</p>
+    <p class="stepLabel">Step 1 · Set capacity · Step 2 · Push / Pop / Peek</p>
+    <div class="row">
+      <div class="field"><label>Capacity</label><input type="number" id="stackCap" value="6" min="1" max="15"></div>
+      <button id="btnStackCreate" class="secondary">Create Stack</button>
+      <div class="field"><label>Value</label><input type="number" id="stackValue" value="10"></div>
+      <button data-stack="push">Push</button>
+      <button data-stack="pop" class="secondary">Pop</button>
+      <button data-stack="peek" class="secondary">Peek</button>
+      <button data-stack="display" class="secondary">Display</button>
+      <button data-stack="count" class="secondary">Count</button>
+    </div>
+    <div class="msg" id="stackMsg"></div>
+    <div class="stackWrap" id="stackView"></div>
+    <div id="stackInfo"></div>
+    <div class="complexityBox"><button class="complexityBtn" data-complexity="stack" aria-expanded="false">Show Time &amp; Space Complexity</button><div id="stackComplexity" class="complexityPanel" hidden></div></div>
+  </div>
+</section>
+
+<!-- ===================== QUEUE ===================== -->
+<section class="panel" id="tab-queue">
+  <button class="secondary backHome" data-goto="home">← Home</button>
+  <div class="card">
+    <h2>Queue Operations</h2>
+    <p class="sub">Manual <strong>circular</strong> array queue.
+      Enqueue/Dequeue/Front are O(1); watch FRONT and REAR wrap around the slots.</p>
+    <p class="stepLabel">Step 1 · Set capacity · Step 2 · Enqueue / Dequeue / Front</p>
+    <div class="row">
+      <div class="field"><label>Capacity</label><input type="number" id="queueCap" value="6" min="1" max="15"></div>
+      <button id="btnQueueCreate" class="secondary">Create Queue</button>
+      <div class="field"><label>Value</label><input type="number" id="queueValue" value="10"></div>
+      <button data-queue="enqueue">Enqueue</button>
+      <button data-queue="dequeue" class="secondary">Dequeue</button>
+      <button data-queue="front" class="secondary">Front</button>
+      <button data-queue="display" class="secondary">Display</button>
+      <button data-queue="count" class="secondary">Count</button>
+    </div>
+    <div class="msg" id="queueMsg"></div>
+    <div class="queueWrap" id="queueView"></div>
+    <div id="queueInfo"></div>
+    <div class="complexityBox"><button class="complexityBtn" data-complexity="queue" aria-expanded="false">Show Time &amp; Space Complexity</button><div id="queueComplexity" class="complexityPanel" hidden></div></div>
+  </div>
+</section>
+</main>
+<footer>DSA Analyzer — C++17 CLI project with Web GUI · Works offline · Ready for GitHub Pages</footer>
+<script>
+"use strict";
+/* =====================================================================
+   PURE LOGIC (mirrors the C++ implementations; no DOM here so the same
+   code can be unit-tested in Node). Counting rules: PerfStats.h —
+   comparisons = element checks, swaps = exchanges of two different
+   positions (self-swaps NOT counted), moves = assignments (swap = 3).
+   ===================================================================== */
+const SORTS = {
+  bubble:   {name:"Bubble Sort",    best:"O(n)",       average:"O(n²)",        worst:"O(n²)",    space:"O(1)"},
+  selection:{name:"Selection Sort", best:"O(n²)",      average:"O(n²)",        worst:"O(n²)",    space:"O(1)"},
+  insertion:{name:"Insertion Sort", best:"O(n)",       average:"O(n²)",        worst:"O(n²)",    space:"O(1)"},
+  merge:    {name:"Merge Sort",     best:"O(n log n)", average:"O(n log n)",   worst:"O(n log n)",space:"O(n)"},
+  quick:    {name:"Quick Sort",     best:"O(n log n)", average:"O(n log n)",   worst:"O(n²)",    space:"Avg O(log n), Worst O(n)"},
+  heap:     {name:"Heap Sort",      best:"O(n log n)", average:"O(n log n)",   worst:"O(n log n)",space:"O(1)"},
+  shell:    {name:"Shell Sort",     best:"O(n log n)", average:"Gap-dependent",worst:"O(n²)",    space:"O(1)"}
+};
+const SEARCHES = {
+  linear:    {name:"Linear Search",             best:"O(1)", average:"O(n)",     worst:"O(n)",     space:"O(1)"},
+  binaryIter:{name:"Iterative Binary Search",   best:"O(1)", average:"O(log n)", worst:"O(log n)", space:"O(1)"},
+  binaryRec: {name:"Recursive Binary Search",   best:"O(1)", average:"O(log n)", worst:"O(log n)", space:"O(log n)"}
+};
+function newStats(){ return {comparisons:0, swaps:0, moves:0}; }
+function isSortedAsc(a){ for(let i=0;i<a.length-1;i++) if(a[i]>a[i+1]) return false; return true; }
+function isSortedDesc(a){ for(let i=0;i<a.length-1;i++) if(a[i]<a[i+1]) return false; return true; }
+
+/* Sorting: src/linear/array/sorting/*.cpp. Optional recorder(step) gets
+   {arr, hi:[indices], kind:'cmp'|'swp', stats} snapshots for animation. */
+function runSort(key, input, ascending, record){
+  const a = input.slice(), st = newStats(), n = a.length;
+  const snap=(hi,kind)=>{ if(!record) return;
+    /* Frame sampling for large n: recorder.sample() decides BEFORE the
+       array is copied, so discarded steps cost almost nothing. Stats and
+       the final result always come from the full, exact run. */
+    if(record.sample&&!record.sample()) return;
+    record({arr:a,hi:hi.slice(),kind, /* recorder copies/samples arr */
+    stats:{comparisons:st.comparisons,swaps:st.swaps,moves:st.moves}}); };
+  const swap=(i,j)=>{ if(i===j) return; const t=a[i];a[i]=a[j];a[j]=t;
+    st.swaps++; st.moves+=3; snap([i,j],"swp"); };
+  const before=(x,y)=> ascending ? x>y : x<y;   // x should come after y
+  if(key==="bubble"){                            // BubbleSort.cpp (early exit)
+    for(let i=0;i<n-1;i++){ let swapped=false;
+      for(let j=0;j<n-i-1;j++){ st.comparisons++; snap([j,j+1],"cmp");
+        if(before(a[j],a[j+1])){ swap(j,j+1); swapped=true; } }
+      if(!swapped) break; }
+  } else if(key==="selection"){                  // SelectionSort.cpp
+    for(let i=0;i<n-1;i++){ let m=i;
+      for(let j=i+1;j<n;j++){ st.comparisons++; snap([m,j],"cmp");
+        if(ascending ? a[j]<a[m] : a[j]>a[m]) m=j; }
+      swap(i,m); }
+  } else if(key==="insertion"){                  // InsertionSort.cpp
+    for(let i=1;i<n;i++){ const k=a[i]; st.moves++; let j=i-1;
+      while(j>=0){ st.comparisons++; snap([j,i],"cmp");
+        if(before(a[j],k)){ a[j+1]=a[j]; st.moves++; snap([j,j+1],"swp"); j--; }
+        else break; }
+      a[j+1]=k; st.moves++; snap([j+1],"swp"); }
+  } else if(key==="merge"){                      // MergeSort.cpp (stable)
+    const merge=(l,mid,r)=>{ const L=a.slice(l,mid+1), R=a.slice(mid+1,r+1);
+      st.moves+=L.length+R.length; let i=0,j=0,k=l;
+      while(i<L.length&&j<R.length){ st.comparisons++;
+        snap([l+i,mid+1+j],"cmp");
+        a[k]=(ascending?L[i]<=R[j]:L[i]>=R[j])?L[i++]:R[j++];
+        st.moves++; snap([k],"swp"); k++; }
+      while(i<L.length){ a[k]=L[i++]; st.moves++; snap([k],"swp"); k++; }
+      while(j<R.length){ a[k]=R[j++]; st.moves++; snap([k],"swp"); k++; } };
+    const ms=(l,r)=>{ if(l<r){ const m=l+((r-l)>>1); ms(l,m); ms(m+1,r); merge(l,m,r); } };
+    if(n>1) ms(0,n-1);
+  } else if(key==="quick"){                      // QuickSort.cpp (Lomuto, last pivot)
+    const part=(lo,hi)=>{ const pivot=a[hi]; let i=lo-1;
+      for(let j=lo;j<hi;j++){ st.comparisons++; snap([j,hi],"cmp");
+        if(ascending?a[j]<pivot:a[j]>pivot){ i++; swap(i,j); } }
+      swap(i+1,hi); return i+1; };
+    const qs=(lo,hi)=>{ if(lo<hi){ const p=part(lo,hi); qs(lo,p-1); qs(p+1,hi); } };
+    if(n>1) qs(0,n-1);
+  } else if(key==="heap"){                       // HeapSort.cpp
+    const heapify=(size,i)=>{ let top=i; const l=2*i+1, r=2*i+2;
+      if(l<size){ st.comparisons++; snap([l,top],"cmp");
+        if(ascending?a[l]>a[top]:a[l]<a[top]) top=l; }
+      if(r<size){ st.comparisons++; snap([r,top],"cmp");
+        if(ascending?a[r]>a[top]:a[r]<a[top]) top=r; }
+      if(top!==i){ swap(i,top); heapify(size,top); } };
+    if(n>1){ for(let i=(n>>1)-1;i>=0;i--) heapify(n,i);
+      for(let i=n-1;i>0;i--){ swap(0,i); heapify(i,0); } }
+  } else if(key==="shell"){                      // ShellSort.cpp (gap halving)
+    for(let gap=n>>1;gap>0;gap>>=1){
+      for(let i=gap;i<n;i++){ const t=a[i]; st.moves++; let j=i;
+        while(j>=gap){ st.comparisons++; snap([j-gap,i],"cmp");
+          if(before(a[j-gap],t)){ a[j]=a[j-gap]; st.moves++; snap([j-gap,j],"swp"); j-=gap; }
+          else break; }
+        a[j]=t; st.moves++; snap([j],"swp"); } }
+  }
+  return {arr:a, stats:st};
+}
+
+/* Searching: src/linear/array/searching/*.cpp. Binary returns FIRST
+   occurrence; caller must reject unsorted data (Application.cpp). */
+function runSearch(key, a, target, record){
+  const st=newStats();
+  const snap=(hi,kind,lo,hiRange)=>{ if(!record) return;
+    if(record.sample&&!record.sample()) return; /* see runSort sampling */
+    record({arr:a,hi,kind,lo,hiRange, /* recorder copies/samples arr */
+    stats:{comparisons:st.comparisons,swaps:0,moves:0}}); };
+  if(key==="linear"){
+    for(let i=0;i<a.length;i++){ st.comparisons++; snap([i],"cmp",0,a.length-1);
+      if(a[i]===target) return {index:i,stats:st}; }
+    return {index:-1,stats:st};
+  }
+  const asc=isSortedAsc(a);
+  if(key==="binaryIter"){
+    let lo=0,hi=a.length-1,result=-1;
+    while(lo<=hi){ const mid=lo+((hi-lo)>>1); st.comparisons++;
+      snap([mid],"cmp",lo,hi);
+      if(a[mid]===target){ result=mid; hi=mid-1; }
+      else if(asc?a[mid]<target:a[mid]>target) lo=mid+1; else hi=mid-1; }
+    return {index:result,stats:st};
+  }
+  const rec=(lo,hi)=>{ if(lo>hi) return -1;
+    const mid=lo+((hi-lo)>>1); st.comparisons++; snap([mid],"cmp",lo,hi);
+    if(a[mid]===target){ const left=rec(lo,mid-1); return left!==-1?left:mid; }
+    return (asc?a[mid]<target:a[mid]>target)?rec(mid+1,hi):rec(lo,mid-1); };
+  return {index:rec(0,a.length-1),stats:st};
+}
+
+/* Stack: src/linear/stack/Stack.cpp (manual array, top index). */
+class Stack{
+  constructor(capacity){ this.capacity=capacity>0?capacity:10;
+    this.data=new Array(this.capacity); this.top=-1; }
+  isEmpty(){ return this.top===-1; }
+  isFull(){ return this.top===this.capacity-1; }
+  count(){ return this.top+1; }
+  push(v){ if(this.isFull()) return {ok:false,msg:"Stack overflow! Cannot push "+v+"."};
+    this.data[++this.top]=v; return {ok:true,msg:v+" pushed."}; }
+  pop(){ if(this.isEmpty()) return {ok:false,msg:"Stack underflow! Stack is empty."};
+    return {ok:true,value:this.data[this.top--]}; }
+  peek(){ if(this.isEmpty()) return {ok:false,msg:"Stack is empty."};
+    return {ok:true,value:this.data[this.top]}; }
+  toArray(){ return this.data.slice(0,this.top+1); }
+}
+/* Queue: src/linear/queue/Queue.cpp (circular array). */
+class Queue{
+  constructor(capacity){ this.capacity=capacity>0?capacity:10;
+    this.data=new Array(this.capacity); this.front=0; this.rear=-1; this.countElements=0; }
+  isEmpty(){ return this.countElements===0; }
+  isFull(){ return this.countElements===this.capacity; }
+  count(){ return this.countElements; }
+  enqueue(v){ if(this.isFull()) return {ok:false,msg:"Queue overflow! Cannot enqueue "+v+"."};
+    this.rear=(this.rear+1)%this.capacity; this.data[this.rear]=v; this.countElements++;
+    return {ok:true,msg:v+" enqueued."}; }
+  dequeue(){ if(this.isEmpty()) return {ok:false,msg:"Queue underflow! Queue is empty."};
+    const v=this.data[this.front]; this.front=(this.front+1)%this.capacity;
+    this.countElements--; return {ok:true,value:v}; }
+  peekFront(){ if(this.isEmpty()) return {ok:false,msg:"Queue is empty."};
+    return {ok:true,value:this.data[this.front]}; }
+  toArray(){ const out=[]; for(let i=0;i<this.countElements;i++)
+    out.push(this.data[(this.front+i)%this.capacity]); return out; }
+}
+
+/* Trees: src/nonlinear/tree/*.cpp */
+function treeHeight(node){ return node?1+Math.max(treeHeight(node.left),treeHeight(node.right)):0; }
+function treeCount(node){ return node?1+treeCount(node.left)+treeCount(node.right):0; }
+function traversal(node,kind,out){ out=out||[]; if(!node) return out;
+  if(kind==="preorder") out.push(node.data);
+  traversal(node.left,kind,out);
+  if(kind==="inorder") out.push(node.data);
+  traversal(node.right,kind,out);
+  if(kind==="postorder") out.push(node.data);
+  return out; }
+class BinaryTree{ /* level-order insert, duplicates allowed, no delete */
+  constructor(){ this.root=null; }
+  insert(v){ const node={data:v,left:null,right:null};
+    if(!this.root){ this.root=node; return true; }
+    const q=[this.root];
+    while(q.length){ const cur=q.shift();
+      if(!cur.left){ cur.left=node; return true; } q.push(cur.left);
+      if(!cur.right){ cur.right=node; return true; } q.push(cur.right); }
+    return true; }
+  searchPath(v){ const path=[]; let found=false;
+    const walk=n=>{ if(!n||found) return; path.push(n.data);
+      if(n.data===v){ found=true; return; } walk(n.left); if(!found) walk(n.right); };
+    walk(this.root); return {found,path}; }
+}
+class BST{ /* duplicates rejected; delete via inorder successor */
+  constructor(){ this.root=null; }
+  insert(v){ let inserted=false;
+    const ins=n=>{ if(!n){ inserted=true; return {data:v,left:null,right:null}; }
+      if(v<n.data) n.left=ins(n.left); else if(v>n.data) n.right=ins(n.right);
+      return n; };
+    this.root=ins(this.root); return inserted; }
+  search(v){ let comparisons=0; const path=[]; let n=this.root;
+    while(n){ comparisons++; path.push(n.data);
+      if(v===n.data) return {found:true,comparisons,path};
+      n=v<n.data?n.left:n.right; }
+    return {found:false,comparisons,path}; }
+  delete(v){ let deleted=false;
+    const del=n=>{ if(!n) return null;
+      if(v<n.data) n.left=del(n.left);
+      else if(v>n.data) n.right=del(n.right);
+      else{ deleted=true;
+        if(!n.left) return n.right; if(!n.right) return n.left;
+        let s=n.right; while(s.left) s=s.left; n.data=s.data;
+        n.right=(()=>{ const d=(m,t)=>{ if(!m) return null;
+          if(t<m.data) m.left=d(m.left,t); else if(t>m.data) m.right=d(m.right,t);
+          else return m.right; return m; }; return d(n.right,s.data); })(); }
+      return n; };
+    this.root=del(this.root); return deleted; }
+  getHeight(){ return treeHeight(this.root); }
+}
+class AVL{ /* rotations counted like AVLTree.cpp rotationCount */
+  constructor(){ this.root=null; this.rotationCount=0; }
+  h(n){ return n?n.height:0; }
+  bal(n){ return n?this.h(n.left)-this.h(n.right):0; }
+  upd(n){ n.height=1+Math.max(this.h(n.left),this.h(n.right)); }
+  rotR(y){ const x=y.left,t=x.right; x.right=y; y.left=t;
+    this.upd(y); this.upd(x); this.rotationCount++; return x; }
+  rotL(x){ const y=x.right,t=y.left; y.left=x; x.right=t;
+    this.upd(x); this.upd(y); this.rotationCount++; return y; }
+  rebalance(n){ this.upd(n); const b=this.bal(n);
+    if(b>1){ if(this.bal(n.left)<0) n.left=this.rotL(n.left); return this.rotR(n); }
+    if(b<-1){ if(this.bal(n.right)>0) n.right=this.rotR(n.right); return this.rotL(n); }
+    return n; }
+  insert(v){ let inserted=false;
+    const ins=n=>{ if(!n){ inserted=true;
+        return {data:v,left:null,right:null,height:1}; }
+      if(v<n.data) n.left=ins(n.left);
+      else if(v>n.data) n.right=ins(n.right);
+      else return n;
+      return this.rebalance(n); };
+    this.root=ins(this.root); return inserted; }
+  search(v){ let comparisons=0; const path=[]; let n=this.root;
+    while(n){ comparisons++; path.push(n.data);
+      if(v===n.data) return {found:true,comparisons,path};
+      n=v<n.data?n.left:n.right; }
+    return {found:false,comparisons,path}; }
+  delete(v){ let deleted=false;
+    const del=(n,t)=>{ if(!n) return null;
+      if(t<n.data) n.left=del(n.left,t);
+      else if(t>n.data) n.right=del(n.right,t);
+      else{ deleted=true;
+        if(!n.left||!n.right) return n.left||n.right;
+        let s=n.right; while(s.left) s=s.left; n.data=s.data;
+        n.right=del(n.right,s.data); }
+      return this.rebalance(n); };
+    this.root=del(this.root,v); return deleted; }
+  getHeight(){ return this.h(this.root); }
+}
+class Heap{ /* MinHeap.cpp / MaxHeap.cpp, array representation */
+  constructor(isMin){ this.isMin=isMin; this.a=[]; }
+  better(x,y){ return this.isMin?x<y:x>y; }
+  insert(v){ this.a.push(v); let i=this.a.length-1;
+    while(i>0){ const p=(i-1)>>1;
+      if(this.better(this.a[i],this.a[p])){ [this.a[i],this.a[p]]=[this.a[p],this.a[i]]; i=p; }
+      else break; } }
+  peek(){ return this.a.length?this.a[0]:null; }
+  removeRoot(){ if(!this.a.length) return null;
+    const root=this.a[0], last=this.a.pop();
+    if(this.a.length){ this.a[0]=last; let i=0;
+      for(;;){ const l=2*i+1,r=l+1; let top=i;
+        if(l<this.a.length&&this.better(this.a[l],this.a[top])) top=l;
+        if(r<this.a.length&&this.better(this.a[r],this.a[top])) top=r;
+        if(top===i) break;
+        [this.a[i],this.a[top]]=[this.a[top],this.a[i]]; i=top; } }
+    return root; }
+  toTree(i){ i=i||0; if(i>=this.a.length) return null;
+    return {data:this.a[i],left:this.toTree(2*i+1),right:this.toTree(2*i+2)}; }
+}
+
+/* Graph: GraphMatrix.cpp / GraphList.cpp semantics.
+   Matrix neighbours iterate ascending; List neighbours iterate in
+   prepend (most-recent-first) order, like the C++ adjacency list. */
+class Graph{
+  constructor(vertices,directed,weighted,mode){
+    this.n=vertices; this.directed=directed; this.weighted=weighted;
+    this.mode=mode; this.edges=[]; /* {src,dest,weight} insertion order */
+  }
+  valid(v){ return Number.isInteger(v)&&v>=0&&v<this.n; }
+  checkEdge(s,d){ return this.edges.some(e=>e.src===s&&e.dest===d||
+    (!this.directed&&e.src===d&&e.dest===s)); }
+  weightOf(s,d){ const e=this.edges.find(e=>(e.src===s&&e.dest===d)||
+    (!this.directed&&e.src===d&&e.dest===s)); return e?e.weight:0; }
+  addEdge(s,d,w){ w=this.weighted?w:1;
+    if(!this.valid(s)||!this.valid(d)) return {ok:false,msg:"Invalid vertices!"};
+    if(s===d) return {ok:false,msg:"Self-loops are not allowed."};
+    if(!(w>0)) return {ok:false,msg:"Weight must be positive."};
+    if(this.checkEdge(s,d)) return {ok:false,msg:"Edge already exists."};
+    this.edges.push({src:s,dest:d,weight:w});
+    return {ok:true,msg:"Edge "+s+(this.directed?" → ":" — ")+d+
+      (this.weighted?" (weight "+w+")":"")+" added."}; }
+  removeEdge(s,d){
+    if(!this.valid(s)||!this.valid(d)) return {ok:false,msg:"Invalid vertices!"};
+    const i=this.edges.findIndex(e=>(e.src===s&&e.dest===d)||
+      (!this.directed&&e.src===d&&e.dest===s));
+    if(i<0) return {ok:false,msg:"Edge does not exist."};
+    this.edges.splice(i,1); return {ok:true,msg:"Edge removed."}; }
+  countEdges(){ return this.edges.length; }
+  maxEdges(){ return this.directed?this.n*(this.n-1):this.n*(this.n-1)/2; }
+  neighbours(v){ const list=[];
+    for(const e of this.edges){
+      if(e.src===v) list.push({to:e.dest,weight:e.weight});
+      else if(!this.directed&&e.dest===v) list.push({to:e.src,weight:e.weight}); }
+    if(this.mode==="matrix") list.sort((x,y)=>x.to-y.to);
+    else list.reverse(); /* adjacency list prepends: newest first */
+    return list; }
+  generateRandom(count,rng){ rng=rng||Math.random;
+    if(this.n<2) return {ok:false,msg:"Graph needs at least 2 vertices for edges."};
+    if(count<=0) return {ok:false,msg:"Invalid edge count."};
+    const remaining=this.maxEdges()-this.countEdges();
+    if(remaining<=0) return {ok:false,msg:"All possible edges already exist."};
+    let note="";
+    if(count>remaining){ note="Only "+remaining+" new edges are possible. "+
+      "Generating "+remaining+" edges. "; count=remaining; }
+    let made=0,guard=0;
+    while(made<count&&guard++<10000){
+      const s=Math.floor(rng()*this.n), d=Math.floor(rng()*this.n);
+      if(s!==d&&!this.checkEdge(s,d)){
+        this.addEdge(s,d,this.weighted?Math.floor(rng()*20)+1:1); made++; } }
+    return {ok:true,msg:note+"Generated "+made+" random edges."}; }
+  bfs(start){ const visited=new Array(this.n).fill(false), order=[];
+    let edgesExplored=0; const q=[start]; visited[start]=true;
+    while(q.length){ const cur=q.shift(); order.push(cur);
+      for(const nb of this.neighbours(cur)){ edgesExplored++;
+        if(!visited[nb.to]){ visited[nb.to]=true; q.push(nb.to); } } }
+    return {order,edgesExplored}; }
+  dfs(start){ const visited=new Array(this.n).fill(false), order=[];
+    let edgesExplored=0;
+    const util=v=>{ visited[v]=true; order.push(v);
+      for(const nb of this.neighbours(v)){ edgesExplored++;
+        if(!visited[nb.to]) util(nb.to); } };
+    util(start); return {order,edgesExplored}; }
+  dijkstra(source){ const INF=Infinity;
+    const dist=new Array(this.n).fill(INF), parent=new Array(this.n).fill(-1),
+      done=new Array(this.n).fill(false), settleOrder=[];
+    dist[source]=0;
+    for(let c=0;c<this.n;c++){ let u=-1;
+      for(let i=0;i<this.n;i++) if(!done[i]&&(u===-1||dist[i]<dist[u])) u=i;
+      if(u===-1||dist[u]===INF) break;
+      done[u]=true; settleOrder.push(u);
+      for(const nb of this.neighbours(u))
+        if(!done[nb.to]&&dist[u]+nb.weight<dist[nb.to]){
+          dist[nb.to]=dist[u]+nb.weight; parent[nb.to]=u; } }
+    const paths=dist.map((d,i)=>{ if(d===INF) return null;
+      const p=[]; for(let v=i;v!==-1;v=parent[v]) p.unshift(v); return p; });
+    return {dist,parent,paths,settleOrder}; }
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={SORTS,SEARCHES,runSort,runSearch,isSortedAsc,isSortedDesc,
+    Stack,Queue,BinaryTree,BST,AVL,Heap,Graph,treeHeight,treeCount,traversal};
+}
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   UI LAYER — Application.cpp menus as top pill navigation.
+   Shared state mirrors dataManager (current) + originalDataManager
+   (backup). Performance/Comparison use prepareDatasetCopy() logic:
+   fresh copy of original if present, else of current.
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function setMsg(id,text,ok){ const el=$(id); el.textContent=text||"";
+  el.className="msg "+(text?(ok?"ok":"err"):""); }
+function readInt(id){ const raw=String($(id).value).trim();
+  if(raw==="") return null;
+  const v=Number(raw);
+  return Number.isInteger(v)?v:null; }
+function fmtTime(us){ return us.toFixed(2)+" microseconds"; }
+function timeRun(fn){ /* repeat only tiny (<2ms) runs for a stable µs reading;
+   large runs execute exactly once, so n=10000 sorts are not multiplied */
+  let reps=1;
+  let t0=performance.now(); let result=fn(); let dt=performance.now()-t0;
+  while(dt<2&&reps<20000){ reps*=4; t0=performance.now();
+    for(let i=0;i<reps;i++) result=fn(); dt=performance.now()-t0; }
+  return {result,us:dt*1000/reps}; }
+
+let currentData=[], originalData=[];
+/* Timers for every animated module, so switching tabs / changing data
+   can stop them instead of letting stale animations overwrite new state. */
+let searchTimer=null, traversalTimer=null, graphTimer=null;
+function cancelAnimations(){
+  if(typeof stopAnim==="function") stopAnim();
+  if(searchTimer){ clearInterval(searchTimer); searchTimer=null; }
+  if(traversalTimer){ clearInterval(traversalTimer); traversalTimer=null; }
+  if(graphTimer){ clearInterval(graphTimer); graphTimer=null; }
+  const pb=$("btnSortPause");
+  if(pb) pb.textContent=(typeof anim!=="undefined"&&!anim.done&&anim.steps.length)
+    ?"Resume":"Pause";
+}
+function prepareDatasetCopy(){ /* Application::prepareDatasetCopy */
+  if(originalData.length) return originalData.slice();
+  if(currentData.length) return currentData.slice();
+  return null; }
+/* CLI DataManager only requires size > 0, so the GUI accepts any positive
+   size too. 100,000 is only a generous browser-safety ceiling. */
+const MAX_ARRAY_SIZE=100000, MAX_BARS=200, MAX_FRAMES=500;
+function previewValues(arr,limit){ limit=limit||50;
+  if(arr.length<=limit) return arr.join(", ");
+  return arr.slice(0,limit).join(", ")+" … and "+(arr.length-limit)+" more"; }
+/* Downsample a frame's array to at most MAX_BARS bars (evenly spaced
+   elements), mapping highlight/range indices into bar positions. */
+function downsampleStep(step,n){
+  if(n<=MAX_BARS) return {arr:step.arr.slice(),hi:(step.hi||[]).slice(),
+    kind:step.kind,stats:step.stats,lo:step.lo,hiRange:step.hiRange};
+  const idx=i=>Math.min(MAX_BARS-1,Math.floor(i*MAX_BARS/n));
+  const arr=[]; for(let b=0;b<MAX_BARS;b++) arr.push(step.arr[Math.floor(b*n/MAX_BARS)]);
+  const out={arr,hi:(step.hi||[]).map(idx),kind:step.kind,stats:step.stats};
+  if(step.lo!==undefined){ out.lo=idx(step.lo); out.hiRange=idx(step.hiRange); }
+  return out;
+}
+/* Animation recorder with adaptive frame sampling: keeps every step for
+   small inputs; for huge step counts it thins kept frames (dropping every
+   other) and doubles the stride, so at most MAX_FRAMES frames are stored
+   while stats/result stay exact. */
+function makeFrameRecorder(n){
+  const frames=[]; let stride=1,seen=0;
+  const rec=step=>{ frames.push(downsampleStep(step,n));
+    if(frames.length>MAX_FRAMES){
+      for(let i=frames.length-2;i>=0;i-=2) frames.splice(i,1);
+      stride*=2; } };
+  rec.sample=()=>{ const keep=(seen%stride===0); seen++; return keep; };
+  rec.frames=frames;
+  rec.sampled=()=>stride>1;
+  rec.totalSteps=()=>seen;
+  return rec;
+}
+function renderCurrent(){
+  $("currentDataView").innerHTML=currentData.length?
+    currentData.slice(0,50).map(v=>'<span class="chip">'+v+"</span>").join("")+
+    (currentData.length>50?'<span class="chip">… and '+(currentData.length-50)+
+      " more</span>":""):"(empty)";
+  $("currentMeta").textContent=currentData.length?
+    "size "+currentData.length+(isSortedAsc(currentData)?" · sorted ascending":
+    isSortedDesc(currentData)?" · sorted descending":" · unsorted")+
+    (originalData.length?" · original backup saved":""):"";
+  drawBars($("dataBars"),currentData,[],"");
+  drawBars($("searchBars"),currentData,[],"");
+}
+function drawBars(el,arr,hi,kind,lo,hiRange){
+  if(!arr.length){ el.innerHTML='<span class="sub">No data yet — generate data first.</span>'; return; }
+  if(arr.length>MAX_BARS){ /* one bar per element would freeze the page */
+    const step=downsampleStep({arr,hi:hi||[],kind,lo,hiRange},arr.length);
+    return drawBars(el,step.arr,step.hi,kind,step.lo,step.hiRange); }
+  let max=1; for(const v of arr) max=Math.max(max,Math.abs(v));
+  const showVal=arr.length<=30;
+  el.innerHTML=arr.map((v,i)=>{
+    let cls="bar";
+    if(hi&&hi.includes(i)) cls+=" "+(kind==="swp"?"swp":"cmp");
+    else if(kind==="done") cls+=" done";
+    else if(lo!==undefined&&(i<lo||i>hiRange)) cls+=" dim";
+    const h=Math.max(4,Math.abs(v)/max*185);
+    return '<div class="'+cls+'" style="height:'+h+'px" title="['+i+'] = '+v+'">'+
+      (showVal?"<span>"+v+"</span>":"")+"</div>"; }).join("");
+}
+
+/* ---- tabs + theme ---- */
+const DATA_TABS=["data","search","perf","compare"];
+function showTab(tab){
+  cancelAnimations();
+  document.querySelectorAll("#mainNav button").forEach(b=>
+    b.classList.toggle("active",b.dataset.tab===tab));
+  document.querySelectorAll("section.panel").forEach(sec=>
+    sec.classList.toggle("active",sec.id==="tab-"+tab));
+  $("currentBanner").style.display=DATA_TABS.includes(tab)?"":"none";
+  window.scrollTo(0,0);
+}
+$("mainNav").addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-tab]"); if(!btn) return;
+  showTab(btn.dataset.tab);
+});
+document.querySelector("main").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-goto]"); if(!btn) return;
+  showTab(btn.dataset.goto);
+});
+$("themeBtn").addEventListener("click",()=>{
+  const html=document.documentElement;
+  const dark=html.dataset.theme!=="dark";
+  html.dataset.theme=dark?"dark":"light";
+  $("themeBtn").textContent=dark?"Light mode":"Dark mode";
+});
+
+/* ---- Data Management (DataManager.cpp) ---- */
+function clearStaleReports(){
+  ["sortReport","searchReport","perfResult","cmpResult","cmpChart"].forEach(id=>{
+    const el=$(id); if(el) el.innerHTML=""; });
+  if(typeof cmpRows!=="undefined") cmpRows=[];
+  setMsg("sortMsg","",true); setMsg("searchMsg","",true);
+  setMsg("perfMsg","",true); setMsg("cmpMsg","",true);
+  ["stCmp","stSwp","stMov"].forEach(id=>{ $(id).textContent="0"; });
+  $("stStep").textContent="–";
+}
+function setNewData(arr,saveOriginal,msg){
+  cancelAnimations();
+  currentData=arr.slice();
+  if(saveOriginal) originalData=arr.slice();
+  renderCurrent(); clearStaleReports(); setMsg("dataMsg",msg,true);
+}
+$("btnRandom").addEventListener("click",()=>{
+  const size=readInt("dataSize");
+  if(size===null||size<1)
+    return setMsg("dataMsg","Invalid size. Please enter a positive integer.");
+  if(size>MAX_ARRAY_SIZE)
+    return setMsg("dataMsg","Size "+size+" is above the browser safety limit of "+
+      MAX_ARRAY_SIZE.toLocaleString()+" elements (the CLI itself has no limit). "+
+      "Please enter a size up to "+MAX_ARRAY_SIZE.toLocaleString()+".");
+  setNewData(Array.from({length:size},()=>Math.floor(Math.random()*100)),true,
+    "Generated "+size+" random integers. Saved as original backup.");
+});
+$("btnManual").addEventListener("click",()=>{
+  const parts=$("manualInput").value.split(/[\s,]+/).filter(s=>s!=="");
+  const vals=parts.map(Number);
+  if(!vals.length||vals.some(v=>!Number.isInteger(v)))
+    return setMsg("dataMsg","Invalid input. Please enter integers separated by commas/spaces.");
+  if(vals.length>MAX_ARRAY_SIZE)
+    return setMsg("dataMsg","Manual input has "+vals.length+" elements, above the "+
+      "browser safety limit of "+MAX_ARRAY_SIZE.toLocaleString()+
+      " (the CLI itself has no limit).");
+  setNewData(vals,true,"Manual data saved ("+vals.length+" elements) and kept as original backup.");
+});
+$("btnAscSeq").addEventListener("click",()=>{ /* uses current size, like C++ */
+  if(!currentData.length)
+    return setMsg("dataMsg","No data available. Please generate data first (sequence uses current size).");
+  setNewData(currentData.map((_,i)=>i),false,
+    "Ascending sequence generated based on current size ("+currentData.length+").");
+});
+$("btnDescSeq").addEventListener("click",()=>{
+  if(!currentData.length)
+    return setMsg("dataMsg","No data available. Please generate data first (sequence uses current size).");
+  const n=currentData.length;
+  setNewData(currentData.map((_,i)=>n-i-1),false,
+    "Descending sequence generated based on current size ("+n+").");
+});
+$("btnKeepOriginal").addEventListener("click",()=>{
+  if(!originalData.length) return setMsg("dataMsg","No original data available.");
+  cancelAnimations();
+  currentData=originalData.slice(); renderCurrent(); clearStaleReports();
+  setMsg("dataMsg","Original data restored.",true);
+});
+
+/* ---- Transformation sorting animation ---- */
+Object.keys(SORTS).forEach(k=>{
+  $("sortAlgo").insertAdjacentHTML("beforeend",
+    '<option value="'+k+'">'+SORTS[k].name+"</option>"); });
+function complexitySummary(name,c){
+  return '<div class="complexityPanel" style="margin:10px 0"><h3>'+esc(name)+
+    ' — Time &amp; Space Complexity</h3><div class="tableWrap"><table>'+
+    "<tr><th>Best</th><th>Average</th><th>Worst</th><th>Auxiliary Space</th></tr>"+
+    "<tr><td>"+c.best+"</td><td>"+c.average+"</td><td>"+c.worst+"</td><td>"+c.space+
+    "</td></tr></table></div></div>";
+}
+function renderSortComplexity(){
+  $("sortComplexityInfo").innerHTML=
+    complexitySummary(SORTS[$("sortAlgo").value].name,SORTS[$("sortAlgo").value]);
+}
+function renderSearchComplexity(){
+  $("searchComplexityInfo").innerHTML=
+    complexitySummary(SEARCHES[$("searchAlgo").value].name,SEARCHES[$("searchAlgo").value]);
+}
+$("sortAlgo").addEventListener("change",renderSortComplexity);
+$("searchAlgo").addEventListener("change",renderSearchComplexity);
+let anim={steps:[],i:0,timer:null,onDone:null,playing:false,done:true,finalArr:[],sampled:false};
+function stopAnim(){ if(anim.timer) clearInterval(anim.timer);
+  anim.timer=null; anim.playing=false; }
+function showStep(){
+  const s=anim.steps[Math.min(anim.i,anim.steps.length-1)];
+  if(!s) return;
+  drawBars($("dataBars"),s.arr,s.hi,s.kind);
+  $("stCmp").textContent=s.stats.comparisons;
+  $("stSwp").textContent=s.stats.swaps;
+  $("stMov").textContent=s.stats.moves;
+  $("stStep").textContent=(anim.i+1)+" / "+anim.steps.length;
+  $("stStepLabel").textContent=anim.sampled?"Frame (sampled)":"Step";
+}
+function finishAnim(finalArr){
+  if(anim.done) return; /* Skip/Step after finishing must not re-run onDone */
+  anim.done=true;
+  stopAnim();
+  $("btnSortPause").textContent="Pause";
+  drawBars($("dataBars"),finalArr,[],"done");
+  $("stStep").textContent=anim.steps.length+" / "+anim.steps.length;
+  $("stStepLabel").textContent=anim.sampled?"Frame (sampled)":"Step";
+  const cb=anim.onDone; anim.onDone=null;
+  if(cb) cb();
+}
+function playAnim(finalArr){
+  stopAnim(); anim.playing=true;
+  /* Sampled (large-n) animations finish in a few seconds regardless of
+     frame count; small animations keep the original per-step pacing. */
+  const speed=Number($("sortSpeed").value);
+  const delay=anim.sampled?
+    Math.max(16,(14000-speed*1100)/Math.max(1,anim.steps.length)):
+    420-speed*38;
+  anim.timer=setInterval(()=>{
+    if(anim.i>=anim.steps.length-1){ finishAnim(finalArr); return; }
+    anim.i++; showStep();
+  },Math.max(25,delay));
+}
+function reportTable(title,rows){
+  return "<h3>"+esc(title)+'</h3><div class="tableWrap"><table>'+
+    rows.map(r=>"<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>").join("")+
+    "</table></div>";
+}
+function sortReportHTML(key,us,stats,size,verified){
+  const c=SORTS[key];
+  return reportTable("Performance Report",[
+    ["Algorithm",c.name],["Array Size",size],
+    ["Execution Time",fmtTime(us)],
+    ["Comparisons",stats.comparisons],["Swaps",stats.swaps],["Moves",stats.moves],
+    ["Best Time Complexity",c.best],["Average Time Complexity",c.average],
+    ["Worst Time Complexity",c.worst],["Auxiliary Space",c.space],
+    ["Output Verified",verified?"Yes":"No"]]);
+}
+$("btnSortPlay").addEventListener("click",()=>{
+  if(!currentData.length)
+    return setMsg("dataMsg","No data available to sort. Please generate data first.");
+  const key=$("sortAlgo").value, asc=$("sortOrder").value==="asc";
+  const {result,us}=timeRun(()=>runSort(key,currentData,asc));
+  const recorder=makeFrameRecorder(currentData.length);
+  runSort(key,currentData,asc,recorder);
+  const steps=recorder.frames, sampled=recorder.sampled();
+  anim={steps,i:0,timer:null,playing:false,done:false,finalArr:result.arr,sampled,onDone:()=>{
+    currentData=result.arr.slice(); /* transformation sorts current data */
+    renderCurrent(); drawBars($("dataBars"),currentData,[],"done");
+    $("sortReport").innerHTML=sortReportHTML(key,us,result.stats,
+      currentData.length,asc?isSortedAsc(currentData):isSortedDesc(currentData));
+    setMsg("sortMsg","Data sorted in "+(asc?"ascending":"descending")+
+      " order using "+SORTS[key].name+". Original backup unchanged.",true);
+  }};
+  $("sortReport").innerHTML="";
+  setMsg("sortMsg",sampled?
+    "Sorting "+currentData.length.toLocaleString()+" elements — animation shows "+
+    steps.length+" sampled frames of "+recorder.totalSteps().toLocaleString()+
+    " steps; comparisons/swaps/moves and the result are exact.":
+    "Sorting…",true);
+  $("btnSortPause").textContent="Pause";
+  ["stCmp","stSwp","stMov"].forEach(id=>{ $(id).textContent="0"; });
+  $("stStep").textContent=steps.length?("1 / "+steps.length):"0 / 0";
+  if(steps.length){ showStep(); playAnim(result.arr); }
+  else finishAnim(result.arr);
+});
+$("btnSortPause").addEventListener("click",()=>{
+  if(anim.done||!anim.steps.length)
+    return setMsg("sortMsg","Press Sort first, then Pause / Step / Skip control the animation.");
+  if(anim.playing){ stopAnim(); $("btnSortPause").textContent="Resume"; }
+  else if(anim.i<anim.steps.length-1){
+    $("btnSortPause").textContent="Pause"; playAnim(anim.finalArr); }
+  else finishAnim(anim.finalArr);
+});
+$("btnSortStep").addEventListener("click",()=>{
+  if(anim.done||!anim.steps.length)
+    return setMsg("sortMsg","Press Sort first, then Pause / Step / Skip control the animation.");
+  stopAnim(); $("btnSortPause").textContent="Resume";
+  if(anim.i<anim.steps.length-1){ anim.i++; showStep(); }
+  else finishAnim(anim.finalArr);
+});
+$("btnSortSkip").addEventListener("click",()=>{
+  if(anim.done||!anim.steps.length)
+    return setMsg("sortMsg","Press Sort first, then Pause / Step / Skip control the animation.");
+  finishAnim(anim.finalArr);
+});
+$("sortSpeed").addEventListener("input",()=>{
+  if(anim.playing) playAnim(anim.finalArr); /* speed applies immediately */
+});
+
+/* ---- Searching (on current data; binary rejected if unsorted) ---- */
+$("btnSearch").addEventListener("click",()=>{
+  const key=$("searchAlgo").value, target=readInt("searchTarget");
+  if(!currentData.length)
+    return setMsg("searchMsg","Array is empty. Please generate data first.");
+  if(target===null) return setMsg("searchMsg","Invalid input. Please enter an integer.");
+  if(key!=="linear"&&!isSortedAsc(currentData)&&!isSortedDesc(currentData)){
+    drawBars($("searchBars"),currentData,[],"");
+    return setMsg("searchMsg","Binary Search cannot run on unsorted data because it "+
+      "decides which half to discard by comparing with the middle element. "+
+      "Please sort the data first (Data & Sorting tab) or use Linear Search.");
+  }
+  const data=currentData.slice(); /* snapshot: animation can't be corrupted */
+  const {result,us}=timeRun(()=>runSearch(key,data,target));
+  const recorder=makeFrameRecorder(data.length);
+  runSearch(key,data,target,recorder);
+  const steps=recorder.frames;
+  if(searchTimer) clearInterval(searchTimer);
+  $("searchReport").innerHTML="";
+  setMsg("searchMsg",recorder.sampled()?
+    "Searching "+data.length.toLocaleString()+" elements — animation shows "+
+    steps.length+" sampled frames; comparisons and result are exact.":
+    "Searching…",true);
+  let i=0;
+  const draw=()=>{ const s=steps[i];
+    if(s) drawBars($("searchBars"),s.arr,s.hi,"cmp",s.lo,s.hiRange); };
+  draw();
+  searchTimer=setInterval(()=>{ i++;
+    if(i>=steps.length){ clearInterval(searchTimer); searchTimer=null;
+      drawBars($("searchBars"),data,
+        result.index>=0?[result.index]:[],result.index>=0?"done":"");
+      const c=SEARCHES[key];
+      $("searchReport").innerHTML=reportTable("Performance Report",[
+        ["Algorithm",c.name],
+        ["Result",result.index>=0?"Value "+target+" found at index "+result.index+
+          (key!=="linear"?" (first occurrence)":""):"Value "+target+" not found"],
+        ["Execution Time",fmtTime(us)],
+        ["Comparisons",result.stats.comparisons],
+        ["Best Time Complexity",c.best],["Average Time Complexity",c.average],
+        ["Worst Time Complexity",c.worst],["Auxiliary Space",c.space]]);
+      setMsg("searchMsg",result.index>=0?
+        "Found "+target+" at index "+result.index+".":
+        target+" not found in current data.",result.index>=0);
+      return; }
+    draw();
+  },steps.length>60?Math.max(16,6000/steps.length):
+      Math.max(120,700-steps.length*40));
+});
+</script>
+<script>
+"use strict";
+/* ---- Linked Lists (src/linear/linkedlist/*.cpp) ---- */
+let ll={type:"singly",hot:-1,lists:{
+  singly:[12,45,7,89,23],doubly:[12,45,7,89,23],circular:[12,45,7,89,23]}};
+function llItems(){ return ll.lists[ll.type]; }
+function renderLL(){
+  const arrow=ll.type==="doubly"?"⇄":"→";
+  $("llBackwardBtn").style.display=ll.type==="doubly"?"":"none";
+  if(!llItems().length){ $("llView").innerHTML='<span class="sub">List is empty.</span>'; }
+  else $("llView").innerHTML=llItems().map((v,i)=>
+    '<div class="node'+(i===ll.hot?" hot":"")+'">'+v+"<small>"+
+    (i===0?"HEAD":i===llItems().length-1?"TAIL":"pos "+(i+1))+"</small></div>"+
+    (i<llItems().length-1?'<span class="arrow">'+arrow+"</span>":
+      ll.type==="circular"?'<span class="arrow">↩ HEAD</span>':
+      '<span class="arrow">→ NULL</span>')).join("");
+  $("llInfo").innerHTML='<p class="sub">Node count: <strong>'+llItems().length+
+    "</strong></p>";
+  if(!$("llComplexity").hidden) renderLLComplexity();
+}
+$("llType").addEventListener("change",()=>{ ll.type=$("llType").value; ll.hot=-1;
+  renderLL(); setMsg("llMsg","Switched to "+$("llType").selectedOptions[0].text+".",true); });
+document.querySelectorAll("[data-ll]").forEach(btn=>btn.addEventListener("click",()=>{
+  const op=btn.dataset.ll, val=readInt("llValue"), pos=readInt("llPos"), n=llItems().length;
+  ll.hot=-1;
+  const needVal=["insBeg","insEnd","insPos","search"].includes(op);
+  if(needVal&&val===null) return setMsg("llMsg","Invalid input. Please enter an integer value.");
+  if(op==="insBeg"){ llItems().unshift(val); setMsg("llMsg",val+" inserted at beginning.",true); }
+  else if(op==="insEnd"){ llItems().push(val); setMsg("llMsg",val+" inserted at end.",true); }
+  else if(op==="insPos"){
+    if(pos===null||pos<1||pos>n+1)
+      return setMsg("llMsg","Invalid position! Valid range: 1 to "+(n+1));
+    llItems().splice(pos-1,0,val); setMsg("llMsg",val+" inserted at position "+pos+".",true); }
+  else if(op==="delBeg"){ if(!n) return setMsg("llMsg","List is empty. Nothing to delete.");
+    setMsg("llMsg","Deleted "+llItems().shift()+" from beginning.",true); }
+  else if(op==="delEnd"){ if(!n) return setMsg("llMsg","List is empty. Nothing to delete.");
+    setMsg("llMsg","Deleted "+llItems().pop()+" from end.",true); }
+  else if(op==="delPos"){
+    if(pos===null||pos<1||pos>n)
+      return setMsg("llMsg","Invalid position! Valid range: 1 to "+n);
+    setMsg("llMsg","Deleted "+llItems().splice(pos-1,1)[0]+" from position "+pos+".",true); }
+  else if(op==="search"){
+    const t0=performance.now(); let visits=0,foundAt=-1;
+    for(let i=0;i<n;i++){ visits++; if(llItems()[i]===val){ foundAt=i; break; } }
+    const us=(performance.now()-t0)*1000; ll.hot=foundAt;
+    setMsg("llMsg",(foundAt>=0?"Value found at position "+(foundAt+1)+".":"Value not found.")+
+      " Node visits / comparisons: "+visits+", Time: "+us.toFixed(2)+
+      " microseconds, Complexity: O(n)",foundAt>=0); }
+  else if(op==="random"){ const count=readInt("llRandCount");
+    if(count===null||count<1||count>30) return setMsg("llMsg","Invalid count.");
+    ll.lists[ll.type]=Array.from({length:count},()=>Math.floor(Math.random()*100));
+    setMsg("llMsg","Random list generated ("+count+" values), replacing the old list.",true); }
+  else if(op==="display"){
+    if(!n) setMsg("llMsg","List is empty.");
+    else setMsg("llMsg",llItems().join(ll.type==="doubly"?" ⇄ ":" → ")+
+      (ll.type==="circular"?" → (head)":" → NULL"),true); }
+  else if(op==="count"){ setMsg("llMsg","Node count: "+n,true); }
+  else if(op==="backward"){
+    if(!n) setMsg("llMsg","List is empty.");
+    else setMsg("llMsg","Backward: "+llItems().slice().reverse().join(" ⇄ ")+" ⇄ NULL",true); }
+  else if(op==="clear"){ ll.lists[ll.type]=[]; setMsg("llMsg","List cleared.",true); }
+  renderLL();
+}));
+
+/* ---- Trees & Heaps (src/nonlinear/tree/*.cpp) ---- */
+let treeState={type:"avl",bt:new BinaryTree(),bst:new BST(),avl:new AVL(),
+  minheap:new Heap(true),maxheap:new Heap(false),hot:[]};
+[50,30,70,20,40,60,80].forEach(v=>{ treeState.bt.insert(v);
+  treeState.bst.insert(v); treeState.avl.insert(v);
+  treeState.minheap.insert(v); treeState.maxheap.insert(v); });
+function treeSVG(root,hot,avlLabels){
+  if(!root) return '<p class="sub">Empty — insert a value or generate random.</p>';
+  const pos=new Map(); let x=0;
+  (function layout(n,d){ if(!n) return; layout(n.left,d+1);
+    pos.set(n,{x:x++,y:d}); layout(n.right,d+1); })(root,0);
+  const W=Math.max(560,(x)*64), H=(treeHeight(root))*86+30;
+  let edges="",nodes="";
+  (function draw(n){ if(!n) return; const p=pos.get(n);
+    const cx=40+p.x*64, cy=42+p.y*86;
+    [n.left,n.right].forEach(c=>{ if(c){ const q=pos.get(c);
+      edges+='<line class="edge" x1="'+cx+'" y1="'+cy+'" x2="'+(40+q.x*64)+
+        '" y2="'+(42+q.y*86)+'"/>'; } });
+    const isHot=hot.includes(n.data);
+    nodes+='<circle class="tnode'+(isHot?" hot":"")+'" cx="'+cx+'" cy="'+cy+'" r="24"/>'+
+      '<text class="'+(isHot?"onhot":"")+'" x="'+cx+'" y="'+(cy+5)+'" font-size="15">'+n.data+"</text>"+
+      (avlLabels?'<text x="'+cx+'" y="'+(cy+40)+'" font-size="11">h='+n.height+
+        " bf="+(treeState.avl.bal(n))+"</text>":"");
+    draw(n.left); draw(n.right); })(root);
+  return '<div class="diagramWrap"><svg class="diagram" viewBox="0 0 '+W+" "+H+
+    '" style="width:'+W+'px;max-width:none" role="img">'+edges+nodes+"</svg></div>";
+}
+function currentTreeRoot(){
+  const t=treeState.type;
+  if(t==="minheap"||t==="maxheap") return treeState[t].toTree();
+  return treeState[t].root;
+}
+function renderTree(){
+  const t=treeState.type, root=currentTreeRoot();
+  $("treeDeleteBtn").style.display=(t==="bst"||t==="avl")?"":"none";
+  $("treeDeleteBtn").textContent=t==="minheap"?"Remove Minimum":
+    t==="maxheap"?"Remove Maximum":"Delete";
+  if(t==="minheap"||t==="maxheap") $("treeDeleteBtn").style.display="";
+  $("avlDetailsBtn").style.display=t==="avl"?"":"none";
+  $("heapPeekBtn").style.display=(t==="minheap"||t==="maxheap")?"":"none";
+  $("heapPeekBtn").textContent=t==="maxheap"?"Get Maximum":"Get Minimum";
+  document.querySelectorAll("[data-tree]").forEach(b=>{
+    if(["inorder","preorder","postorder"].includes(b.dataset.tree))
+      b.style.display=(t==="minheap"||t==="maxheap")?"none":""; });
+  let html=treeSVG(root,treeState.hot,t==="avl");
+  if(t==="minheap"||t==="maxheap"){
+    const a=treeState[t].a;
+    html+='<h3>Array representation</h3><div class="chips">'+
+      (a.length?a.map((v,i)=>'<span class="chip'+(i===0?" hot":"")+'">['+i+"] "+v+"</span>").join("")
+        :"(empty)")+"</div>";
+  }
+  $("treeView").innerHTML=html;
+  const count=(t==="minheap"||t==="maxheap")?treeState[t].a.length:treeCount(root);
+  const height=treeHeight(root);
+  $("treeInfo").innerHTML='<p class="sub">Current nodes: <strong>'+count+
+    "</strong> · Current height: <strong>"+height+"</strong></p>";
+  if(!$("treeComplexity").hidden) renderTreeComplexity();
+}
+$("treeType").addEventListener("change",()=>{ treeState.type=$("treeType").value;
+  if(traversalTimer){ clearInterval(traversalTimer); traversalTimer=null; }
+  treeState.hot=[]; renderTree(); setMsg("treeMsg","",true); });
+document.querySelectorAll("[data-tree]").forEach(btn=>btn.addEventListener("click",()=>{
+  const op=btn.dataset.tree, t=treeState.type, val=readInt("treeValue");
+  if(traversalTimer){ clearInterval(traversalTimer); traversalTimer=null; }
+  treeState.hot=[];
+  const isHeap=t==="minheap"||t==="maxheap";
+  if(["insert","search","delete"].includes(op)&&!isHeap&&val===null)
+    return setMsg("treeMsg","Invalid input. Please enter an integer value.");
+  if(op==="insert"){
+    if(val===null) return setMsg("treeMsg","Invalid input. Please enter an integer value.");
+    if(isHeap){ treeState[t].insert(val); treeState.hot=[val];
+      setMsg("treeMsg",val+" inserted; heap property restored by bubble-up.",true); }
+    else if(t==="bt"){ treeState.bt.insert(val); treeState.hot=[val];
+      setMsg("treeMsg",val+" inserted (level order).",true); }
+    else{ const ok=treeState[t].insert(val); treeState.hot=ok?[val]:[];
+      setMsg("treeMsg",ok?"Inserted.":"Duplicate — value already exists.",ok); } }
+  else if(op==="delete"){
+    if(isHeap){ const removed=treeState[t].removeRoot();
+      setMsg("treeMsg",removed===null?"Heap is empty.":
+        (t==="minheap"?"Minimum":"Maximum")+" "+removed+" removed.",removed!==null); }
+    else{ const ok=treeState[t].delete(val);
+      setMsg("treeMsg",ok?"Deleted.":"Not found.",ok); } }
+  else if(op==="search"){
+    if(val===null) return setMsg("treeMsg","Invalid input. Please enter an integer value.");
+    if(isHeap){ if(!treeState[t].a.length)
+        return setMsg("treeMsg","Heap is empty.");
+      const found=treeState[t].a.includes(val);
+      treeState.hot=found?[val]:[];
+      setMsg("treeMsg",(found?"Found.":"Not found.")+" Heap search is O(n); root ("+
+        (t==="minheap"?"minimum":"maximum")+") is "+treeState[t].peek()+".",found); }
+    else if(t==="bt"){ const r=treeState.bt.searchPath(val); treeState.hot=r.path;
+      setMsg("treeMsg",(r.found?"Value found in tree.":"Value not found in tree.")+
+        " Visited: "+r.path.join(" → "),r.found); }
+    else{ const r=treeState[t].search(val); treeState.hot=r.path;
+      setMsg("treeMsg",(r.found?"Found.":"Not found.")+" Comparisons: "+r.comparisons+
+        " · Path: "+r.path.join(" → "),r.found); } }
+  else if(op==="random"){ const count=readInt("treeRandCount");
+    if(count===null||count<1||count>31) return setMsg("treeMsg","Invalid count (1–31 in GUI).");
+    let inserted=0;
+    if(t==="bt"){ treeState.bt=new BinaryTree();
+      for(let i=0;i<count;i++){ treeState.bt.insert(Math.floor(Math.random()*100)); inserted++; } }
+    else if(isHeap){ treeState[t]=new Heap(t==="minheap");
+      for(let i=0;i<count;i++){ treeState[t].insert(Math.floor(Math.random()*100)); inserted++; } }
+    else{ treeState[t]=t==="avl"?new AVL():new BST();
+      for(let i=0;i<count;i++)
+        if(treeState[t].insert(Math.floor(Math.random()*100))) inserted++; }
+    setMsg("treeMsg","Generated "+inserted+" unique nodes, replacing the old structure.",true); }
+  else if(op==="clear"){
+    if(t==="bt") treeState.bt=new BinaryTree();
+    else if(t==="bst") treeState.bst=new BST();
+    else if(t==="avl") treeState.avl=new AVL();
+    else treeState[t]=new Heap(t==="minheap");
+    setMsg("treeMsg","Cleared.",true); }
+  else if(["inorder","preorder","postorder"].includes(op)){
+    const root=currentTreeRoot();
+    if(!root) return setMsg("treeMsg","Tree is empty. Please insert a node first.");
+    const seq=traversal(root,op); treeState.hot=[];
+    renderTree();
+    let i=0; setMsg("treeMsg",op[0].toUpperCase()+op.slice(1)+": ",true);
+    traversalTimer=setInterval(()=>{ treeState.hot=seq.slice(0,i+1); renderTree();
+      setMsg("treeMsg",op[0].toUpperCase()+op.slice(1)+": "+seq.slice(0,i+1).join(" → "),true);
+      i++; if(i>=seq.length){ clearInterval(traversalTimer); traversalTimer=null; } },450);
+    return; }
+  else if(op==="count"){
+    const c=isHeap?treeState[t].a.length:treeCount(currentTreeRoot());
+    setMsg("treeMsg",(t==="bst"?"Total nodes in BST: ":
+      t==="avl"?"Count: ":isHeap?"Elements: ":"Total nodes in tree: ")+c,true); }
+  else if(op==="peek"){
+    const v=treeState[t].peek();
+    setMsg("treeMsg",v===null?"Heap is empty.":
+      (t==="minheap"?"Minimum: ":"Maximum: ")+v,v!==null);
+    if(v!==null) treeState.hot=[v]; }
+  else if(op==="details"){
+    if(!treeState.avl.root){ renderTree();
+      return setMsg("treeMsg","AVL Tree is empty."); }
+    const rows=[];
+    (function walk(n){ if(!n) return; walk(n.left);
+      rows.push([n.data,n.left?n.left.data:"NULL",n.right?n.right.data:"NULL",
+        n.height,treeState.avl.bal(n)]); walk(n.right); })(treeState.avl.root);
+    renderTree();
+    $("treeInfo").innerHTML+="<h3>AVL Tree Details (inorder)</h3>"+
+      '<div class="tableWrap"><table><tr><th>Node</th><th>Left</th><th>Right</th>'+
+      "<th>Height</th><th>Balance Factor</th></tr>"+
+      rows.map(r=>"<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+
+      "</table></div>";
+    return; }
+  renderTree();
+}));
+
+/* ---- Graph (GraphMatrix.cpp / GraphList.cpp) ---- */
+let graph=null, graphHot=[], graphHotEdges=[];
+function createGraph(sample){
+  const n=readInt("gVertices");
+  if(n===null||n<2||n>12){ setMsg("gMsg","Invalid number of vertices (2–12 in GUI)."); return false; }
+  graph=new Graph(n,$("gDirected").value==="directed",
+    $("gWeighted").value==="weighted",$("gMode").value);
+  graphHot=[]; graphHotEdges=[];
+  if(sample){ [[0,1,4],[0,2,2],[1,2,1],[1,3,5],[2,3,8],[2,4,10],[3,4,2],[3,5,6],[4,5,3]]
+    .forEach(e=>{ if(e[0]<n&&e[1]<n) graph.addEdge(e[0],e[1],e[2]); }); }
+  renderGraph(); return true;
+}
+function graphSVG(){
+  const n=graph.n,cx=260,cy=230,R=175,pos=[];
+  for(let i=0;i<n;i++){ const a=-Math.PI/2+i*2*Math.PI/n;
+    pos.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]); }
+  let edges="";
+  for(const e of graph.edges){
+    const [x1,y1]=pos[e.src],[x2,y2]=pos[e.dest];
+    const hot=graphHotEdges.some(h=>(h[0]===e.src&&h[1]===e.dest)||
+      (!graph.directed&&h[0]===e.dest&&h[1]===e.src));
+    let ex=x2,ey=y2;
+    if(graph.directed){ const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1;
+      ex=x2-dx/len*30; ey=y2-dy/len*30; }
+    edges+='<line class="edge'+(hot?" hot":"")+'" x1="'+x1+'" y1="'+y1+
+      '" x2="'+ex+'" y2="'+ey+'"'+(graph.directed?' marker-end="url(#arrowHead)"':"")+"/>";
+    if(graph.weighted)
+      edges+='<text class="wlabel" x="'+((x1+x2)/2)+'" y="'+((y1+y2)/2-6)+'">'+e.weight+"</text>";
+  }
+  const nodes=pos.map((p,i)=>{
+    const hot=graphHot.includes(i);
+    return '<circle class="tnode'+(hot?" hot":"")+'" cx="'+p[0]+'" cy="'+p[1]+'" r="26"/>'+
+      '<text class="'+(hot?"onhot":"")+'" x="'+p[0]+'" y="'+(p[1]+6)+'" font-size="17">'+i+"</text>";
+  }).join("");
+  return '<svg class="diagram" viewBox="0 0 520 460" role="img">'+
+    '<defs><marker id="arrowHead" markerWidth="9" markerHeight="9" refX="7" refY="3" '+
+    'orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#5b6690"/></marker></defs>'+
+    edges+nodes+"</svg>"+
+    '<p class="sub">'+(graph.directed?"Directed":"Undirected")+" · "+
+    (graph.weighted?"Weighted":"Unweighted")+" · Vertices: "+graph.n+
+    " · Edges: "+graph.countEdges()+"</p>";
+}
+function renderGraph(){
+  if(!graph) return;
+  if(!$("graphComplexity").hidden) renderGraphComplexity();
+  $("gView").innerHTML=graphSVG();
+  if(graph.mode==="matrix"){
+    $("gReprTitle").textContent="Adjacency Matrix";
+    let html="<table><tr><th></th>"+
+      Array.from({length:graph.n},(_,j)=>"<th>"+j+"</th>").join("")+"</tr>";
+    for(let i=0;i<graph.n;i++){ html+="<tr><th>"+i+"</th>";
+      for(let j=0;j<graph.n;j++) html+="<td>"+graph.weightOf(i,j)+"</td>";
+      html+="</tr>"; }
+    $("gRepr").innerHTML=html+"</table>"+
+      '<p class="sub">0 = no edge.</p>';
+  } else {
+    $("gReprTitle").textContent="Adjacency List";
+    $("gRepr").innerHTML="<table>"+
+      Array.from({length:graph.n},(_,i)=>{
+        const nb=graph.neighbours(i);
+        return "<tr><th>"+i+"</th><td>"+
+          (nb.length?nb.map(x=>x.to+(graph.weighted?" (weight "+x.weight+")":"")).join(" → ")+" → NULL":"NULL")+
+          "</td></tr>"; }).join("")+"</table>"+
+      '<p class="sub">Newest neighbour first (prepend, like C++).</p>';
+  }
+}
+$("btnGraphCreate").addEventListener("click",()=>{
+  if(graphTimer){ clearInterval(graphTimer); graphTimer=null; }
+  if(createGraph(false)){ $("gResult").innerHTML="";
+    setMsg("gMsg","New empty graph created. Add edges or generate random edges.",true); } });
+["gDirected","gWeighted","gVertices"].forEach(id=>{
+  $(id).addEventListener("change",()=>{
+    $("gWeight").disabled=$("gWeighted").value!=="weighted";
+    setMsg("gMsg","Graph settings changed — press Create / Reset Graph to apply them. "+
+      "The graph below is still the old one.",true);
+  }); });
+$("gMode").addEventListener("change",()=>{ if(graph){ graph.mode=$("gMode").value;
+  if(graphTimer){ clearInterval(graphTimer); graphTimer=null; }
+  renderGraph();
+  setMsg("gMsg","Representation switched to "+$("gMode").selectedOptions[0].text+
+    " (same graph kept in GUI; neighbour order follows the representation).",true); } });
+document.querySelectorAll("[data-graph]").forEach(btn=>btn.addEventListener("click",()=>{
+  if(!graph) return;
+  const op=btn.dataset.graph, s=readInt("gSrc"), d=readInt("gDest"),
+    w=readInt("gWeight"), start=readInt("gStart");
+  if(graphTimer){ clearInterval(graphTimer); graphTimer=null; }
+  graphHot=[]; graphHotEdges=[];
+  if(["add","remove","random"].includes(op)) $("gResult").innerHTML="";
+  if(["add","remove","check"].includes(op)&&(s===null||d===null))
+    return setMsg("gMsg","Invalid vertices!");
+  if(op==="add"){ const r=graph.addEdge(s,d,w===null?0:w);
+    setMsg("gMsg",r.msg,r.ok); }
+  else if(op==="remove"){ const r=graph.removeEdge(s,d); setMsg("gMsg",r.msg,r.ok); }
+  else if(op==="check"){
+    if(!graph.valid(s)||!graph.valid(d)) return setMsg("gMsg","Invalid vertices!");
+    const exists=graph.checkEdge(s,d);
+    if(exists){ graphHot=[s,d]; graphHotEdges=[[s,d]]; }
+    setMsg("gMsg",exists?"Edge exists"+(graph.weighted?" (weight "+graph.weightOf(s,d)+")":"")+".":
+      "Edge does not exist.",exists); }
+  else if(op==="random"){ const count=readInt("gRandEdges");
+    const r=graph.generateRandom(count===null?0:count); setMsg("gMsg",r.msg,r.ok); }
+  else if(["bfs","dfs"].includes(op)){
+    if(start===null||!graph.valid(start))
+      return setMsg("gMsg","Invalid starting vertex!");
+    const t0=performance.now();
+    const r=op==="bfs"?graph.bfs(start):graph.dfs(start);
+    const us=(performance.now()-t0)*1000;
+    renderGraph();
+    let i=0;
+    graphTimer=setInterval(()=>{ graphHot=r.order.slice(0,i+1); renderGraph();
+      i++; if(i>=r.order.length){ clearInterval(graphTimer); graphTimer=null; } },550);
+    $("gResult").innerHTML="<h3>"+op.toUpperCase()+" Traversal</h3>"+
+      '<div class="chips">'+r.order.map(v=>'<span class="chip">'+v+"</span>").join(" → ")+"</div>"+
+      '<p class="sub">Vertices visited: '+r.order.length+", Edges explored: "+
+      r.edgesExplored+", Time: "+us.toFixed(2)+" microseconds · "+
+      op.toUpperCase()+" Complexity ("+(graph.mode==="matrix"?"adjacency matrix":"adjacency list")+
+      "): "+(graph.mode==="matrix"?"O(V²)":"O(V + E)")+"</p>";
+    setMsg("gMsg",op.toUpperCase()+" from vertex "+start+" complete.",true);
+    return; }
+  else if(op==="dijkstra"){
+    if(start===null||!graph.valid(start))
+      return setMsg("gMsg","Invalid source vertex!");
+    const dest=readInt("gPathDest");
+    if(dest===null||!graph.valid(dest))
+      return setMsg("gMsg","Invalid destination vertex for path highlight (0 to "+
+        (graph.n-1)+").");
+    const r=graph.dijkstra(start);
+    graphHot=r.settleOrder.slice();
+    if(dest!==null&&graph.valid(dest)&&r.paths[dest]){
+      graphHot=r.paths[dest].slice();
+      graphHotEdges=[]; for(let i=0;i<r.paths[dest].length-1;i++)
+        graphHotEdges.push([r.paths[dest][i],r.paths[dest][i+1]]); }
+    $("gResult").innerHTML="<h3>Shortest paths from vertex "+start+"</h3>"+
+      '<div class="tableWrap"><table><tr><th>Vertex</th><th>Distance</th><th>Path</th></tr>'+
+      r.dist.map((dist,i)=>"<tr"+(i===dest?' class="win"':"")+"><td>"+i+"</td><td>"+
+        (dist===Infinity?"Unreachable":dist)+"</td><td>"+
+        (r.paths[i]?r.paths[i].join(" → "):"—")+"</td></tr>").join("")+
+      '</table></div><p class="sub">Dijkstra Complexity: O(V²) · '+
+      (!r.paths[dest]?"Vertex "+dest+" is unreachable from vertex "+start+".":
+       graph.weighted?"Highlighted route is the shortest path to vertex "+dest+".":
+        "Unweighted graph: every edge weight is 1, so distance = fewest edges.")+"</p>";
+    setMsg("gMsg","Dijkstra from vertex "+start+" complete.",true); }
+  renderGraph();
+}));
+</script>
+<script>
+"use strict";
+/* ---- Performance Analyzer (fresh copy; original preferred) ---- */
+function fillPerfAlgos(){
+  const kind=$("perfKind").value;
+  $("perfAlgo").innerHTML=Object.keys(kind==="sort"?SORTS:SEARCHES)
+    .map(k=>'<option value="'+k+'">'+(kind==="sort"?SORTS:SEARCHES)[k].name+"</option>").join("");
+  $("perfOrderWrap").style.display=kind==="sort"?"":"none";
+  $("perfTargetWrap").style.display=kind==="search"?"":"none";
+}
+$("perfKind").addEventListener("change",()=>{ fillPerfAlgos();
+  $("perfResult").innerHTML=""; setMsg("perfMsg","",true); });
+$("btnPerf").addEventListener("click",()=>{
+  const data=prepareDatasetCopy();
+  if(!data) return setMsg("perfMsg",
+    "No data available. Please create data from Data Management first.");
+  const kind=$("perfKind").value, key=$("perfAlgo").value;
+  if(kind==="sort"){
+    const asc=$("perfOrder").value==="asc";
+    const {result,us}=timeRun(()=>runSort(key,data,asc));
+    const verified=asc?isSortedAsc(result.arr):isSortedDesc(result.arr);
+    $("perfResult").innerHTML=
+      '<p class="sub">Running '+SORTS[key].name+" on a fresh copy of "+data.length+
+      " elements. Original data: ["+previewValues(data)+"]<br>Sorted data: ["+
+      previewValues(result.arr)+"] · Output verified: "+(verified?"Yes":"No")+"</p>"+
+      sortReportHTML(key,us,result.stats,data.length,verified);
+    setMsg("perfMsg","Analysis complete — your current/original data was not changed.",true);
+  } else {
+    const target=readInt("perfTarget");
+    if(target===null) return setMsg("perfMsg","Invalid input. Please enter an integer.");
+    if(key!=="linear"&&!isSortedAsc(data)&&!isSortedDesc(data))
+      return setMsg("perfMsg","Binary Search cannot run on unsorted data because it "+
+        "decides which half to discard by comparing with the middle element. "+
+        "Please sort the data first or use Linear Search. "+
+        "(Performance copy comes from the original backup when available.)");
+    const {result,us}=timeRun(()=>runSearch(key,data,target));
+    const c=SEARCHES[key];
+    $("perfResult").innerHTML=reportTable("Performance Report",[
+      ["Algorithm",c.name],
+      ["Result",result.index>=0?"Value "+target+" found at index "+result.index:
+        "Value "+target+" not found"],
+      ["Execution Time",fmtTime(us)],["Comparisons",result.stats.comparisons],
+      ["Best Time Complexity",c.best],["Average Time Complexity",c.average],
+      ["Worst Time Complexity",c.worst],["Auxiliary Space",c.space]]);
+    setMsg("perfMsg","Analysis complete.",true);
+  }
+});
+
+/* ---- Algorithm Comparison ---- */
+let cmpRows=[];
+function renderCmpChart(){
+  if(!cmpRows.length){ $("cmpChart").innerHTML=""; return; }
+  const metric=$("cmpMetric").value;
+  const max=Math.max(...cmpRows.map(r=>r[metric]),1);
+  $("cmpChart").innerHTML="<h3>Chart — "+esc($("cmpMetric").selectedOptions[0].text)+
+    " (lower is better)</h3>"+cmpRows.map(r=>
+    '<div class="chartRow"><span>'+esc(r.name)+'</span><div class="chartTrack">'+
+    '<div class="chartFill" style="width:'+Math.max(2,r[metric]/max*100)+'%"></div></div>'+
+    "<span>"+(metric==="time"?r.time.toFixed(2):r[metric])+"</span></div>").join("");
+}
+$("cmpMetric").addEventListener("change",renderCmpChart);
+$("cmpKind").addEventListener("change",()=>{
+  const k=$("cmpKind").value;
+  $("cmpResult").innerHTML=""; $("cmpChart").innerHTML=""; cmpRows=[];
+  setMsg("cmpMsg","",true);
+  const metricLabels=k==="trees"
+    ?{comparisons:"Search comparisons",swaps:"Rotations",moves:"Tree height",time:"Insertion time (µs)"}
+    :{comparisons:"Comparisons",swaps:"Swaps",moves:"Moves",time:"Time (µs)"};
+  Array.from($("cmpMetric").options).forEach(o=>{ o.textContent=metricLabels[o.value]; });
+  $("cmpOrderWrap").style.display=k==="sorts"?"":"none";
+  $("cmpTargetWrap").style.display=(k==="searches"||k==="trees")?"":"none";
+  $("cmpTreeWrap").style.display=k==="trees"?"":"none";
+  $("cmpCountWrap").style.display=k==="trees"?"":"none";
+});
+$("btnCompare").addEventListener("click",()=>{
+  const kind=$("cmpKind").value; cmpRows=[];
+  if(kind==="sorts"){
+    const data=prepareDatasetCopy();
+    if(!data) return setMsg("cmpMsg",
+      "No data available. Please create data from Data Management first.");
+    const asc=$("cmpOrder").value==="asc";
+    const rows=Object.keys(SORTS).map(key=>{
+      const {result,us}=timeRun(()=>runSort(key,data,asc)); /* fresh identical copy */
+      const verified=asc?isSortedAsc(result.arr):isSortedDesc(result.arr);
+      cmpRows.push({name:SORTS[key].name,time:us,
+        comparisons:result.stats.comparisons,swaps:result.stats.swaps,
+        moves:result.stats.moves});
+      return {key,us,stats:result.stats,verified}; });
+    const best=Math.min(...rows.map(r=>r.stats.comparisons));
+    $("cmpResult").innerHTML="<h3>Sorting Algorithm Comparison ("+
+      (asc?"ascending":"descending")+")</h3>"+
+      '<p class="sub">Every algorithm received a fresh copy of the same '+data.length+
+      " elements. Copying is not timed.</p><table><tr><th>Algorithm</th><th>Time (µs)</th>"+
+      "<th>Comparisons</th><th>Swaps</th><th>Moves</th><th>Best</th><th>Average</th>"+
+      "<th>Worst</th><th>Auxiliary Space</th><th>Verified</th></tr>"+
+      rows.map(r=>{ const c=SORTS[r.key];
+        return '<tr'+(r.stats.comparisons===best?' class="win"':"")+"><td>"+c.name+
+        "</td><td>"+r.us.toFixed(2)+"</td><td>"+r.stats.comparisons+"</td><td>"+
+        r.stats.swaps+"</td><td>"+r.stats.moves+"</td><td>"+c.best+"</td><td>"+
+        c.average+"</td><td>"+c.worst+"</td><td>"+c.space+"</td><td>"+
+        (r.verified?"Yes":"No")+"</td></tr>"; }).join("")+"</table>";
+    setMsg("cmpMsg","Comparison complete. Fewest comparisons highlighted.",true);
+  } else if(kind==="searches"){
+    const target=readInt("cmpTarget");
+    if(target===null) return setMsg("cmpMsg","Invalid input. Please enter an integer.");
+    const copy=prepareDatasetCopy();
+    if(!copy) return setMsg("cmpMsg",
+      "No data available. Please create data from Data Management first.");
+    /* One sorted copy prepared before timing, shared by all searches. */
+    const sorted=runSort("merge",copy,true).arr;
+    const rows=Object.keys(SEARCHES).map(key=>{
+      const {result,us}=timeRun(()=>runSearch(key,sorted,target));
+      cmpRows.push({name:SEARCHES[key].name,time:us,
+        comparisons:result.stats.comparisons,swaps:0,moves:0});
+      return {key,us,result}; });
+    const best=Math.min(...rows.map(r=>r.result.stats.comparisons));
+    $("cmpResult").innerHTML="<h3>Searching Algorithm Comparison</h3>"+
+      '<p class="sub">All searches used the same sorted copy (sorting it was preparation, '+
+      "excluded from search times). Sorted data: ["+previewValues(sorted)+
+      "] · Index -1 means not found.</p>"+
+      "<table><tr><th>Algorithm</th><th>Time (µs)</th><th>Comparisons</th><th>Index</th>"+
+      "<th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr>"+
+      rows.map(r=>{ const c=SEARCHES[r.key];
+        return '<tr'+(r.result.stats.comparisons===best?' class="win"':"")+"><td>"+c.name+
+        "</td><td>"+r.us.toFixed(2)+"</td><td>"+r.result.stats.comparisons+"</td><td>"+
+        r.result.index+"</td><td>"+c.best+"</td><td>"+c.average+"</td><td>"+c.worst+
+        "</td><td>"+c.space+"</td></tr>"; }).join("")+"</table>";
+    setMsg("cmpMsg","Comparison complete.",true);
+  } else { /* BST vs AVL on identical input */
+    const source=$("cmpTreeSource").value;
+    let values=[];
+    if(source==="current"){ const data=prepareDatasetCopy();
+      if(!data) return setMsg("cmpMsg",
+        "No data available. Please create data from Data Management first.");
+      values=data; }
+    else if(source==="manual"){
+      values=$("cmpCount").value.split(/[\s,]+/).filter(s=>s!=="").map(Number);
+      if(!values.length||values.some(v=>!Number.isInteger(v)))
+        return setMsg("cmpMsg","Enter manual values like: 10, 20, 30, 40"); }
+    else { const count=$("cmpCount").value.trim()===""?NaN:Number($("cmpCount").value);
+      if(!Number.isInteger(count)||count<1||count>60)
+        return setMsg("cmpMsg","Invalid count (1–60 in GUI).");
+      values=source==="sorted"?Array.from({length:count},(_,i)=>i+1):
+        Array.from({length:count},()=>Math.floor(Math.random()*100)); }
+    const target=readInt("cmpTarget")!==null?readInt("cmpTarget"):values[values.length-1];
+    const bst=new BST(), avl=new AVL(); let bstIns=0,avlIns=0;
+    const t1=timeRun(()=>{ const b=new BST(); let c=0;
+      values.forEach(v=>{ if(b.insert(v)) c++; }); return c; });
+    values.forEach(v=>{ if(bst.insert(v)) bstIns++; });
+    const t2=timeRun(()=>{ const a=new AVL(); let c=0;
+      values.forEach(v=>{ if(a.insert(v)) c++; }); return c; });
+    values.forEach(v=>{ if(avl.insert(v)) avlIns++; });
+    const bs=bst.search(target), as=avl.search(target);
+    const bstSearch=timeRun(()=>bst.search(target));
+    const avlSearch=timeRun(()=>avl.search(target));
+    cmpRows=[{name:"BST height",time:t1.us,comparisons:bs.comparisons,swaps:0,moves:bst.getHeight()},
+             {name:"AVL height",time:t2.us,comparisons:as.comparisons,swaps:avl.rotationCount,moves:avl.getHeight()}];
+    $("cmpResult").innerHTML="<h3>BST vs AVL Comparison</h3>"+
+      '<p class="sub">Input values: ['+previewValues(values)+"] · Search target: "+target+
+      ". Duplicate values are skipped by both trees.</p>"+
+      "<table><tr><th>Measure</th><th>BST</th><th>AVL</th></tr>"+
+      [["Inserted nodes",bstIns,avlIns],["Tree height",bst.getHeight(),avl.getHeight()],
+       ["Insertion time (µs)",t1.us.toFixed(2),t2.us.toFixed(2)],
+       ["Search result",bs.found?"Found":"Not found",as.found?"Found":"Not found"],
+       ["Search comparisons",bs.comparisons,as.comparisons],
+       ["Search time (µs)",bstSearch.us.toFixed(2),avlSearch.us.toFixed(2)],
+       ["Rotations","N/A",avl.rotationCount],
+       ["Insert/Search/Delete","Avg O(log n)","O(log n)"],
+       ["Worst case","O(n) if skewed","O(log n)"]]
+      .map(r=>"<tr><th>"+r[0]+"</th><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>").join("")+
+      '</table><p class="sub">AVL stays balanced through rotations, so its height and '+
+      "search comparisons stay small even for sorted input.</p>"+
+      (values.length<=60?
+        '<div class="grid2"><div><h3>BST</h3>'+treeSVG(bst.root,bs.path,false)+
+        "</div><div><h3>AVL</h3>"+treeSVG(avl.root,as.path,true)+"</div></div>":
+        '<p class="sub">Tree diagrams are hidden for '+values.length.toLocaleString()+
+        " values (table above is exact).</p>");
+    setMsg("cmpMsg","BST vs AVL comparison complete — try Sorted Sequence to see BST skew.",true);
+  }
+  renderCmpChart();
+});
+
+/* ---- Stack (Stack.cpp) ---- */
+let stack=new Stack(6); [10,20,30].forEach(v=>stack.push(v));
+function renderStack(){
+  let html="";
+  for(let i=0;i<stack.capacity;i++){
+    const filled=i<=stack.top;
+    html+='<div class="slot'+(filled?" full":"")+(i===stack.top?" top":"")+'">'+
+      (filled?stack.data[i]+(i===stack.top?" ← TOP":""):"empty slot "+i)+"</div>"; }
+  $("stackView").innerHTML=html;
+  $("stackInfo").innerHTML='<p class="sub">Elements: <strong>'+stack.count()+
+    "</strong> / capacity "+stack.capacity+" · isEmpty: "+stack.isEmpty()+
+    " · isFull: "+stack.isFull()+"</p>";
+  if(!$("stackComplexity").hidden) renderStackComplexity();
+}
+$("stackCap").addEventListener("change",()=>
+  setMsg("stackMsg","Capacity changed — press Create Stack to apply it (this clears the stack).",true));
+$("queueCap").addEventListener("change",()=>
+  setMsg("queueMsg","Capacity changed — press Create Queue to apply it (this clears the queue).",true));
+$("btnStackCreate").addEventListener("click",()=>{
+  const cap=readInt("stackCap");
+  if(cap===null||cap<1||cap>15) return setMsg("stackMsg","Invalid capacity (1–15 in GUI).");
+  stack=new Stack(cap); renderStack();
+  setMsg("stackMsg","New stack created with capacity "+cap+".",true); });
+document.querySelectorAll("[data-stack]").forEach(btn=>btn.addEventListener("click",()=>{
+  const op=btn.dataset.stack;
+  if(op==="push"){ const v=readInt("stackValue");
+    if(v===null) return setMsg("stackMsg","Invalid input. Please enter an integer.");
+    const r=stack.push(v); setMsg("stackMsg",r.msg,r.ok); }
+  else if(op==="pop"){ const r=stack.pop();
+    setMsg("stackMsg",r.ok?"Popped: "+r.value:r.msg,r.ok); }
+  else if(op==="peek"){ const r=stack.peek();
+    setMsg("stackMsg",r.ok?"Top element: "+r.value:r.msg,r.ok); }
+  else if(op==="display")
+    setMsg("stackMsg",stack.isEmpty()?"Stack is empty.":
+      "Stack (bottom to top): [ "+stack.toArray().join(", ")+" ] ← top",true);
+  else setMsg("stackMsg","Elements in stack: "+stack.count(),true);
+  renderStack();
+}));
+
+/* ---- Queue (Queue.cpp, circular array) ---- */
+let queue=new Queue(6); [10,20,30].forEach(v=>queue.enqueue(v));
+function renderQueue(){
+  let html="";
+  for(let i=0;i<queue.capacity;i++){
+    const occupied=queue.countElements>0&&
+      ((i-queue.front+queue.capacity)%queue.capacity)<queue.countElements;
+    const isFront=occupied&&i===queue.front, isRear=occupied&&i===queue.rear;
+    html+='<div class="slot'+(occupied?" full":"")+(isFront?" front":"")+
+      (isRear&&!isFront?" rear":"")+'">'+
+      (occupied?queue.data[i]:"empty")+"<br><small>index "+i+
+      (isFront?" · FRONT":"")+(isRear?" · REAR":"")+"</small></div>"; }
+  $("queueView").innerHTML=html;
+  $("queueInfo").innerHTML='<p class="sub">Queue (front to rear): ['+
+    queue.toArray().join(", ")+"] · Elements: <strong>"+queue.count()+
+    "</strong> / capacity "+queue.capacity+" · isEmpty: "+queue.isEmpty()+
+    " · isFull: "+queue.isFull()+"</p>";
+  if(!$("queueComplexity").hidden) renderQueueComplexity();
+}
+$("btnQueueCreate").addEventListener("click",()=>{
+  const cap=readInt("queueCap");
+  if(cap===null||cap<1||cap>15) return setMsg("queueMsg","Invalid capacity (1–15 in GUI).");
+  queue=new Queue(cap); renderQueue();
+  setMsg("queueMsg","New circular queue created with capacity "+cap+".",true); });
+document.querySelectorAll("[data-queue]").forEach(btn=>btn.addEventListener("click",()=>{
+  const op=btn.dataset.queue;
+  if(op==="enqueue"){ const v=readInt("queueValue");
+    if(v===null) return setMsg("queueMsg","Invalid input. Please enter an integer.");
+    const r=queue.enqueue(v); setMsg("queueMsg",r.msg,r.ok); }
+  else if(op==="dequeue"){ const r=queue.dequeue();
+    setMsg("queueMsg",r.ok?"Dequeued: "+r.value:r.msg,r.ok); }
+  else if(op==="front"){ const r=queue.peekFront();
+    setMsg("queueMsg",r.ok?"Front element: "+r.value:r.msg,r.ok); }
+  else if(op==="display")
+    setMsg("queueMsg",queue.isEmpty()?"Queue is empty.":
+      "Queue (front to rear): [ "+queue.toArray().join(", ")+" ]",true);
+  else setMsg("queueMsg","Elements in queue: "+queue.count(),true);
+  renderQueue();
+}));
+
+
+/* ---- "Show Time & Space Complexity" panels (exact CLI text) ---- */
+function complexityTable(title,rows,note){
+  return "<h3>"+esc(title)+'</h3><div class="tableWrap"><table>'+
+    "<tr><th>Operation</th><th>Complexity</th></tr>"+
+    rows.map(r=>"<tr><td>"+esc(r[0])+"</td><td>"+esc(r[1])+"</td></tr>").join("")+
+    "</table></div>"+(note?'<p class="help">'+esc(note)+"</p>":"");
+}
+const LL_COMPLEXITY_ROWS={
+  singly:[["Insert at Beginning","O(1)"],["Insert at End","O(n) (no tail pointer)"],
+    ["Insert at Position","O(n)"],["Delete from Beginning","O(1)"],
+    ["Delete from End","O(n)"],["Delete from Position","O(n)"],
+    ["Search","O(n)"],["Space Complexity","O(n) for n nodes"]],
+  doubly:[["Insert at Beginning","O(1) (head pointer)"],
+    ["Insert at End","O(1) (tail pointer)"],["Insert at Position","O(n)"],
+    ["Delete from Beginning","O(1)"],["Delete from End","O(1) (tail pointer)"],
+    ["Delete from Position","O(n)"],["Search","O(n)"],
+    ["Space Complexity","O(n) for n nodes"]],
+  circular:[["Insert at Beginning","O(1) (head and tail pointers)"],
+    ["Insert at End","O(1) (tail pointer)"],["Insert at Position","O(n)"],
+    ["Delete from Beginning","O(1)"],
+    ["Delete from End","O(n) (node before tail is found)"],
+    ["Delete from Position","O(n)"],["Search","O(n)"],
+    ["Space Complexity","O(n) for n nodes"]]};
+const LL_NAMES={singly:"Singly Linked List",doubly:"Doubly Linked List",
+  circular:"Circular Linked List"};
+function renderLLComplexity(){
+  $("llComplexity").innerHTML=complexityTable(
+    LL_NAMES[ll.type]+" Complexity",LL_COMPLEXITY_ROWS[ll.type],
+    "Current nodes: "+llItems().length);
+}
+function renderTreeComplexity(){
+  const t=treeState.type, root=currentTreeRoot();
+  const count=(t==="minheap"||t==="maxheap")?treeState[t].a.length:treeCount(root);
+  const height=treeHeight(root);
+  const data={
+    bt:["Binary Tree Complexity",[["Insert (level order)","O(n)"],["Search","O(n)"],
+      ["Traversals","O(n)"],["Space Complexity","O(n) for n nodes"]]],
+    bst:["Binary Search Tree Complexity",
+      [["Insert / Search / Delete","Average O(log n), Worst O(n)"],
+       ["Traversals","O(n)"],["Space Complexity","O(n) for n nodes"]]],
+    avl:["AVL Tree Complexity",
+      [["Insert / Search / Delete","O(log n) guaranteed"],["Traversals","O(n)"],
+       ["Space Complexity","O(n) for n nodes"],
+       ["Rotations so far",String(treeState.avl.rotationCount)]]],
+    minheap:["Min Heap Complexity",[["Insert","O(log n)"],
+      ["Remove Minimum","O(log n)"],["Get Minimum","O(1)"],
+      ["Space Complexity","O(n) for n elements"]]],
+    maxheap:["Max Heap Complexity",[["Insert","O(log n)"],
+      ["Remove Maximum","O(log n)"],["Get Maximum","O(1)"],
+      ["Space Complexity","O(n) for n elements"]]]}[t];
+  $("treeComplexity").innerHTML=complexityTable(data[0],data[1],
+    "Current nodes: "+count+" · Current height: "+height);
+}
+function renderGraphComplexity(){
+  if(!graph) return;
+  const matrix=graph.mode==="matrix";
+  $("graphComplexity").innerHTML=complexityTable(
+    (matrix?"Adjacency Matrix":"Adjacency List")+" Complexity",
+    matrix?[["Add / Remove / Check Edge","O(1)"],["BFS / DFS","O(V²)"],
+      ["Dijkstra","O(V²)"],["Space Complexity","O(V²) for V vertices"]]
+    :[["Add Edge","O(degree) (duplicate check)"],["Remove / Check Edge","O(degree)"],
+      ["BFS / DFS","O(V + E)"],["Dijkstra","O(V²) with simple arrays"],
+      ["Space Complexity","O(V + E)"]],
+    "V = vertices ("+graph.n+"), E = edges ("+graph.countEdges()+")");
+}
+function renderStackComplexity(){
+  $("stackComplexity").innerHTML=complexityTable("Stack Complexity",
+    [["Push / Pop / Peek","O(1)"],["Display","O(n)"],
+     ["Space Complexity","O(n) for capacity n"]],
+    "Current elements: "+stack.count()+" / capacity "+stack.capacity);
+}
+function renderQueueComplexity(){
+  $("queueComplexity").innerHTML=complexityTable("Queue Complexity",
+    [["Enqueue / Dequeue / Front","O(1) (circular array)"],["Display","O(n)"],
+     ["Space Complexity","O(n) for capacity n"]],
+    "Current elements: "+queue.count()+" / capacity "+queue.capacity);
+}
+const COMPLEXITY_RENDERERS={ll:renderLLComplexity,tree:renderTreeComplexity,
+  graph:renderGraphComplexity,stack:renderStackComplexity,queue:renderQueueComplexity};
+document.querySelector("main").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-complexity]"); if(!btn) return;
+  const panel=btn.parentElement.querySelector(".complexityPanel");
+  const show=panel.hidden;
+  if(show) COMPLEXITY_RENDERERS[btn.dataset.complexity]();
+  panel.hidden=!show;
+  btn.setAttribute("aria-expanded",String(show));
+  btn.textContent=(show?"Hide":"Show")+" Time & Space Complexity";
+});
+
+/* ---- init with sample data so the demo starts instantly ---- */
+currentData=[42,7,19,73,5,88,31,56,12,64,27,91,3,48];
+originalData=currentData.slice();
+fillPerfAlgos();
+renderSortComplexity(); renderSearchComplexity();
+renderCurrent(); renderLL(); renderTree();
+createGraph(true);
+renderStack(); renderQueue();
+setMsg("dataMsg","Sample data loaded and saved as original backup. "+
+  "Pick a sorting algorithm below, or generate your own data.",true);
+</script>
+</body>
+</html>
