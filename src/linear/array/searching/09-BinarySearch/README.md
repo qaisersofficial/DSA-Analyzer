@@ -75,7 +75,7 @@ These screenshots are taken from our own project running in VS Code. They show t
 
 ![Searching Algorithm Comparison](../../../../../docs/module-readmes/09-BinarySearch/13-searching-algorithm-comparison.png)
 
-*Figure 13: Searching Algorithm Comparison. All three searches look for 56 in the same sorted data. Both Binary Searches find it at index 6 in only 3 comparisons, because they check the middle value and throw away half of the data each time.*
+*Figure 13: Searching Algorithm Comparison. All three searches look for 56 in the same sorted data. Both Binary Searches find it at index 6 in only 3 comparisons, because they check the middle value and throw away half of the data each time. This screenshot predates a fix: the Binary Search best case is now shown as O(log n).*
 
 ## Pseudocode
 
@@ -102,7 +102,7 @@ BinarySearch(array, size, target)   // array must be sorted
 
 | Work | Complexity |
 |---|---|
-| Best time | O(1) |
+| Best time | O(log n) |
 | Average time | O(log n) |
 | Worst time | O(log n) |
 | Extra space | Iterative O(1), recursive O(log n) |
@@ -111,12 +111,13 @@ BinarySearch(array, size, target)   // array must be sorted
 
 - Unsorted data is rejected with a clear message in the menu.
 - Duplicates return the first index and still take O(log n) time.
+- The search continues after a match to find the first copy, so even the best case is O(log n).
 
 ## Code on GitHub
 
 See the real code of this module in our project repository:
 
-- [BinarySearch.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/BinarySearch.h)
-- [BinarySearch.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/BinarySearch.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/09-BinarySearch/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/09-BinarySearch/BinarySearch-flowcharts.drawio)
+- [BinarySearch.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/searching/BinarySearch.h)
+- [BinarySearch.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/searching/BinarySearch.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/09-BinarySearch/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/09-BinarySearch/BinarySearch-flowcharts.drawio)

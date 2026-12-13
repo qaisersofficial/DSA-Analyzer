@@ -11,7 +11,7 @@ struct BSTNode {
 class BinarySearchTree {
 private:
     BSTNode* root;
-    BSTNode* insert(BSTNode* node, int val);
+    BSTNode* insert(BSTNode* node, int val, bool& inserted);
     bool search(BSTNode* node, int val);
     BSTNode* deleteNode(BSTNode* node, int val);
     BSTNode* findMin(BSTNode* node);

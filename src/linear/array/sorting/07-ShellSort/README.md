@@ -75,7 +75,7 @@ These screenshots are taken from our own project running in VS Code. They show t
 
 ![Sorting Algorithm Comparison](../../../../../docs/module-readmes/07-ShellSort/12-sorting-algorithm-comparison.png)
 
-*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Shell Sort row shows 20 comparisons, 0 swaps and 42 moves, and the output is verified.*
+*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Shell Sort row shows 20 comparisons, 0 swaps and 42 moves, and the output is verified. This screenshot predates a fix: Quick Sort auxiliary space is now shown as O(log n).*
 
 ## Pseudocode
 
@@ -101,7 +101,7 @@ ShellSort(array, size)
 |---|---|
 | Best time | O(n log n) |
 | Average time | Depends on gap |
-| Worst time | O(n^2) |
+| Worst time | O(n²) |
 | Extra space | O(1) |
 
 ## Points to remember
@@ -114,7 +114,7 @@ ShellSort(array, size)
 
 See the real code of this module in our project repository:
 
-- [ShellSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/ShellSort.h)
-- [ShellSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/ShellSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/07-ShellSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/07-ShellSort/ShellSort-flowcharts.drawio)
+- [ShellSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/ShellSort.h)
+- [ShellSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/ShellSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/07-ShellSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/07-ShellSort/ShellSort-flowcharts.drawio)

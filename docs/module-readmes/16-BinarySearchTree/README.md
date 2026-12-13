@@ -118,7 +118,7 @@ Search(node, value)
 
 See the real code of this module in our project repository:
 
-- [BinarySearchTree.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/BinarySearchTree.h)
-- [BinarySearchTree.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/BinarySearchTree.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/16-BinarySearchTree/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/16-BinarySearchTree/BinarySearchTree-flowcharts.drawio)
+- [BinarySearchTree.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/nonlinear/tree/BinarySearchTree.h)
+- [BinarySearchTree.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/nonlinear/tree/BinarySearchTree.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/16-BinarySearchTree/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/16-BinarySearchTree/BinarySearchTree-flowcharts.drawio)

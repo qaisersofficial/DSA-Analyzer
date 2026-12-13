@@ -1,5 +1,6 @@
 #include "Application.h"
 #include "PerfStats.h"
+#include "Limits.h"
 #include "../linear/array/sorting/BubbleSort.h"
 #include "../linear/array/sorting/SelectionSort.h"
 #include "../linear/array/sorting/InsertionSort.h"
@@ -35,8 +36,10 @@ namespace {
 // Index 0 is unused so menu choice 1 can be used directly as the index.
 // Complexities below match the actual implementations in this project:
 // - Bubble Sort has early exit, so its best case is O(n).
-// - Quick Sort uses the last element as pivot, so its recursion space
-//   is O(log n) on average and O(n) in the worst case.
+// - Quick Sort recurses only into the smaller partition, so its stack
+//   space is O(log n) even when the running time is O(n^2).
+// - Binary Search keeps going after a match to find the first
+//   occurrence, so its best case is O(log n), not O(1).
 // - Shell Sort halves the gap (n/2, n/4, ...). Its average case has no
 //   single fixed bound for this gap sequence, so it is shown honestly
 //   as gap-dependent instead of an unsupported value.
@@ -58,7 +61,7 @@ const Complexity SORT_COMPLEXITY[8] = {
     {"O(n^2)", "O(n^2)", "O(n^2)", "O(1)"},
     {"O(n)", "O(n^2)", "O(n^2)", "O(1)"},
     {"O(n log n)", "O(n log n)", "O(n log n)", "O(n)"},
-    {"O(n log n)", "O(n log n)", "O(n^2)", "Avg O(log n), Worst O(n)"},
+    {"O(n log n)", "O(n log n)", "O(n^2)", "O(log n)"},
     {"O(n log n)", "O(n log n)", "O(n log n)", "O(1)"},
     {"O(n log n)", "Gap-dependent", "O(n^2)", "O(1)"}
 };
@@ -70,8 +73,8 @@ const char* SEARCH_NAMES[4] = {
 const Complexity SEARCH_COMPLEXITY[4] = {
     {"", "", "", ""},
     {"O(1)", "O(n)", "O(n)", "O(1)"},
-    {"O(1)", "O(log n)", "O(log n)", "O(1)"},
-    {"O(1)", "O(log n)", "O(log n)", "O(log n)"}
+    {"O(log n)", "O(log n)", "O(log n)", "O(1)"},
+    {"O(log n)", "O(log n)", "O(log n)", "O(log n)"}
 };
 
 bool isSortedOrder(int* data, int size, bool ascending) {
@@ -176,7 +179,7 @@ void Application::showDataManagementMenu() {
         cout << "2. Random Data Generation" << endl;
         cout << "3. Keep Original Data" << endl;
         cout << "4. Generate Ascending Sequence (0, 1, 2...)" << endl;
-        cout << "5. Generate Descending Sequence (N, N-1...)" << endl;
+        cout << "5. Generate Descending Sequence (N-1, N-2 ... 0)" << endl;
         cout << "6. Back to Main Menu" << endl;
         cout << "-----------------------" << endl;
         cout << "Enter your choice: ";
@@ -296,11 +299,14 @@ void Application::showTransformationMenu() {
         double executionTime =
             chrono::duration<double, micro>(end - start).count();
 
-        dataManager.display();
         int sortChoice = (choice + 1) / 2;
         // Convert menu order to SORT_NAMES order (Merge before Quick).
         if (sortChoice == 4) sortChoice = 5;
         else if (sortChoice == 5) sortChoice = 4;
+
+        cout << "Data sorted in " << (choice % 2 == 1 ? "ascending" : "descending")
+             << " order using " << SORT_NAMES[sortChoice] << "." << endl;
+        dataManager.display();
         printSortingReport(sortChoice, executionTime, stats,
                            dataManager.getSize());
     }
@@ -423,11 +429,11 @@ void Application::showLinkedListMenu() {
                         if (!(cin >> sChoice)) { if (cin.eof()) return; cin.clear(); cin.ignore(1000, '\n'); continue; }
                         if (sChoice == 12) break;
                         switch (sChoice) {
-                            case 1: cout << "Enter value: "; cin >> val; list.insertAtBeginning(val); break;
-                            case 2: cout << "Enter value: "; cin >> val; list.insertAtEnd(val); break;
+                            case 1: val = readInteger("Enter value: "); list.insertAtBeginning(val); break;
+                            case 2: val = readInteger("Enter value: "); list.insertAtEnd(val); break;
                             case 3: list.deleteFromBeginning(); break;
                             case 4: list.deleteFromEnd(); break;
-                            case 5: cout << "Enter value to search: "; cin >> val;
+                            case 5: val = readInteger("Enter value to search: ");
                                     {
                                         int nodeVisits = 0;
                                         auto searchStart = chrono::steady_clock::now();
@@ -443,12 +449,12 @@ void Application::showLinkedListMenu() {
                                     break;
                             case 6: list.display(); break;
                             case 7: cout << "Node count: " << list.countNodes() << endl; break;
-                            case 8: cout << "Enter value: "; cin >> val;
-                                    cout << "Enter position (starting from 1): "; cin >> pos;
+                            case 8: val = readInteger("Enter value: ");
+                                    pos = readInteger("Enter position (starting from 1): ");
                                     list.insertAtPosition(val, pos); break;
-                            case 9: cout << "Enter position (starting from 1): "; cin >> pos;
+                            case 9: pos = readInteger("Enter position (starting from 1): ");
                                     list.deleteFromPosition(pos); break;
-                            case 10: cout << "Enter number of random values: "; cin >> count;
+                            case 10: count = readCount("Enter number of random values: ", MAX_ARRAY_SIZE);
                                     list.generateRandom(count);
                                     cout << "Random list generated:" << endl;
                                     list.display(); break;
@@ -502,13 +508,11 @@ void Application::showDoublyLinkedListMenu() {
 
         switch (choice) {
             case 1:
-                cout << "Enter value: ";
-                cin >> val;
+                val = readInteger("Enter value: ");
                 list.insertAtBeginning(val);
                 break;
             case 2:
-                cout << "Enter value: ";
-                cin >> val;
+                val = readInteger("Enter value: ");
                 list.insertAtEnd(val);
                 break;
             case 3:
@@ -518,8 +522,7 @@ void Application::showDoublyLinkedListMenu() {
                 list.deleteFromEnd();
                 break;
             case 5: {
-                cout << "Enter value to search: ";
-                cin >> val;
+                val = readInteger("Enter value to search: ");
                 int nodeVisits = 0;
                 auto searchStart = chrono::steady_clock::now();
                 bool found = list.search(val, nodeVisits);
@@ -542,20 +545,16 @@ void Application::showDoublyLinkedListMenu() {
                 cout << "Node count: " << list.countNodes() << endl;
                 break;
             case 9:
-                cout << "Enter value: ";
-                cin >> val;
-                cout << "Enter position (starting from 1): ";
-                cin >> pos;
+                val = readInteger("Enter value: ");
+                pos = readInteger("Enter position (starting from 1): ");
                 list.insertAtPosition(val, pos);
                 break;
             case 10:
-                cout << "Enter position (starting from 1): ";
-                cin >> pos;
+                pos = readInteger("Enter position (starting from 1): ");
                 list.deleteFromPosition(pos);
                 break;
             case 11:
-                cout << "Enter number of random values: ";
-                cin >> count;
+                count = readCount("Enter number of random values: ", MAX_ARRAY_SIZE);
                 list.generateRandom(count);
                 cout << "Random list generated:" << endl;
                 list.displayForward();
@@ -600,13 +599,11 @@ void Application::showCircularLinkedListMenu() {
 
         switch (choice) {
             case 1:
-                cout << "Enter value: ";
-                cin >> val;
+                val = readInteger("Enter value: ");
                 list.insertAtBeginning(val);
                 break;
             case 2:
-                cout << "Enter value: ";
-                cin >> val;
+                val = readInteger("Enter value: ");
                 list.insertAtEnd(val);
                 break;
             case 3:
@@ -616,8 +613,7 @@ void Application::showCircularLinkedListMenu() {
                 list.deleteFromEnd();
                 break;
             case 5: {
-                cout << "Enter value to search: ";
-                cin >> val;
+                val = readInteger("Enter value to search: ");
                 int nodeVisits = 0;
                 auto searchStart = chrono::steady_clock::now();
                 bool found = list.search(val, nodeVisits);
@@ -637,20 +633,16 @@ void Application::showCircularLinkedListMenu() {
                 cout << "Node count: " << list.countNodes() << endl;
                 break;
             case 8:
-                cout << "Enter value: ";
-                cin >> val;
-                cout << "Enter position (starting from 1): ";
-                cin >> pos;
+                val = readInteger("Enter value: ");
+                pos = readInteger("Enter position (starting from 1): ");
                 list.insertAtPosition(val, pos);
                 break;
             case 9:
-                cout << "Enter position (starting from 1): ";
-                cin >> pos;
+                pos = readInteger("Enter position (starting from 1): ");
                 list.deleteFromPosition(pos);
                 break;
             case 10:
-                cout << "Enter number of random values: ";
-                cin >> count;
+                count = readCount("Enter number of random values: ", MAX_ARRAY_SIZE);
                 list.generateRandom(count);
                 cout << "Random list generated:" << endl;
                 list.display();
@@ -742,8 +734,7 @@ void Application::showMinHeapMenu() {
 
         switch (choice) {
             case 1:
-                cout << "Enter value: ";
-                cin >> val;
+                val = readInteger("Enter value: ");
                 heap.insert(val);
                 break;
             case 2:
@@ -760,8 +751,7 @@ void Application::showMinHeapMenu() {
                 cout << "Elements: " << heap.countElements() << endl;
                 break;
             case 6:
-                cout << "Count: ";
-                cin >> count;
+                count = readCount("Count: ", MAX_TREE_VALUES);
                 heap.generateRandom(count);
                 break;
             case 7:
@@ -806,8 +796,7 @@ void Application::showMaxHeapMenu() {
 
         switch (choice) {
             case 1:
-                cout << "Enter value: ";
-                cin >> val;
+                val = readInteger("Enter value: ");
                 heap.insert(val);
                 break;
             case 2:
@@ -824,8 +813,7 @@ void Application::showMaxHeapMenu() {
                 cout << "Elements: " << heap.countElements() << endl;
                 break;
             case 6:
-                cout << "Count: ";
-                cin >> count;
+                count = readCount("Count: ", MAX_TREE_VALUES);
                 heap.generateRandom(count);
                 break;
             case 7:
@@ -873,25 +861,21 @@ void Application::showAVLTreeMenu() {
 
         switch (choice) {
             case 1:
-                cout << "Enter value: ";
-                cin >> val;
+                val = readInteger("Enter value: ");
                 if (avl.insert(val)) cout << "Inserted." << endl;
                 else cout << "Duplicate." << endl;
                 break;
             case 2:
-                cout << "Count: ";
-                cin >> count;
+                count = readCount("Count: ", MAX_TREE_VALUES);
                 avl.generateRandom(count);
                 break;
             case 3:
-                cout << "Value: ";
-                cin >> val;
+                val = readInteger("Value: ");
                 if (avl.search(val)) cout << "Found." << endl;
                 else cout << "Not found." << endl;
                 break;
             case 4:
-                cout << "Value: ";
-                cin >> val;
+                val = readInteger("Value: ");
                 if (avl.search(val)) {
                     avl.deleteNode(val);
                     cout << "Deleted." << endl;
@@ -956,25 +940,21 @@ void Application::showBinarySearchTreeMenu() {
 
         switch (choice) {
             case 1:
-                cout << "Enter value to insert: ";
-                cin >> val;
+                val = readInteger("Enter value to insert: ");
                 if (bst.insert(val)) cout << "Value inserted successfully." << endl;
                 else cout << "Value already exists or could not be inserted." << endl;
                 break;
             case 2:
-                cout << "Enter number of nodes to generate: ";
-                cin >> count;
+                count = readCount("Enter number of nodes to generate: ", MAX_TREE_VALUES);
                 bst.generateRandom(count);
                 break;
             case 3:
-                cout << "Enter value to search: ";
-                cin >> val;
+                val = readInteger("Enter value to search: ");
                 if (bst.search(val)) cout << "Value found in BST." << endl;
                 else cout << "Value not found in BST." << endl;
                 break;
             case 4:
-                cout << "Enter value to delete: ";
-                cin >> val;
+                val = readInteger("Enter value to delete: ");
                 if (bst.search(val)) {
                     bst.deleteNode(val);
                     cout << "Value deleted." << endl;
@@ -1040,18 +1020,15 @@ void Application::showBinaryTreeMenu() {
 
         switch (choice) {
             case 1:
-                cout << "Enter value to insert: ";
-                cin >> val;
+                val = readInteger("Enter value to insert: ");
                 tree.insert(val);
                 break;
             case 2:
-                cout << "Enter number of nodes to generate: ";
-                cin >> count;
+                count = readCount("Enter number of nodes to generate: ", MAX_TREE_VALUES);
                 tree.generateRandom(count);
                 break;
             case 3:
-                cout << "Enter value to search: ";
-                cin >> val;
+                val = readInteger("Enter value to search: ");
                 if (tree.search(val)) cout << "Value found in tree." << endl;
                 else cout << "Value not found in tree." << endl;
                 break;
@@ -1113,12 +1090,8 @@ void Application::showGraphOperationsMenu() {
 
 void Application::showGraphMatrixMenu() {
     int vertices, choice, src, dest, edges, startVertex, weight;
-    cout << "Enter number of vertices: ";
-    cin >> vertices;
-    if (vertices <= 0) {
-        cout << "Invalid number of vertices." << endl;
-        return;
-    }
+    vertices = readCount("Enter number of vertices: ", MAX_VERTICES);
+    if (vertices <= 0) return; // Input ended.
 
     cout << "\nSelect graph type:" << endl;
     cout << "1. Undirected Graph" << endl;
@@ -1157,10 +1130,8 @@ void Application::showGraphMatrixMenu() {
 
         switch (choice) {
             case 1:
-                cout << "Enter source vertex (0 to " << vertices-1 << "): ";
-                cin >> src;
-                cout << "Enter destination vertex (0 to " << vertices-1 << "): ";
-                cin >> dest;
+                src = readInteger("Enter source vertex (0 to " + to_string(vertices-1) + "): ");
+                dest = readInteger("Enter destination vertex (0 to " + to_string(vertices-1) + "): ");
                 if (graph.isWeighted()) {
                     weight = readInteger("Enter positive edge weight: ");
                     graph.addEdge(src, dest, weight);
@@ -1172,38 +1143,30 @@ void Application::showGraphMatrixMenu() {
                 graph.display();
                 break;
             case 3:
-                cout << "Enter source vertex: ";
-                cin >> src;
-                cout << "Enter destination vertex: ";
-                cin >> dest;
+                src = readInteger("Enter source vertex: ");
+                dest = readInteger("Enter destination vertex: ");
                 if (graph.checkEdge(src, dest)) cout << "Edge exists." << endl;
                 else cout << "Edge does not exist." << endl;
                 break;
             case 4:
-                cout << "Enter number of random edges to generate: ";
-                cin >> edges;
+                edges = readInteger("Enter number of random edges to generate: ");
                 graph.generateRandom(edges);
                 break;
             case 5:
-                cout << "Enter starting vertex (0 to " << vertices-1 << "): ";
-                cin >> startVertex;
+                startVertex = readInteger("Enter starting vertex (0 to " + to_string(vertices-1) + "): ");
                 graph.BFS(startVertex);
                 break;
             case 6:
-                cout << "Enter starting vertex (0 to " << vertices-1 << "): ";
-                cin >> startVertex;
+                startVertex = readInteger("Enter starting vertex (0 to " + to_string(vertices-1) + "): ");
                 graph.DFS(startVertex);
                 break;
             case 7:
-                cout << "Enter source vertex: ";
-                cin >> src;
-                cout << "Enter destination vertex: ";
-                cin >> dest;
+                src = readInteger("Enter source vertex: ");
+                dest = readInteger("Enter destination vertex: ");
                 graph.removeEdge(src, dest);
                 break;
             case 8:
-                cout << "Enter source vertex (0 to " << vertices-1 << "): ";
-                cin >> startVertex;
+                startVertex = readInteger("Enter source vertex (0 to " + to_string(vertices-1) + "): ");
                 graph.dijkstra(startVertex);
                 break;
             case 9:
@@ -1217,12 +1180,8 @@ void Application::showGraphMatrixMenu() {
 
 void Application::showGraphListMenu() {
     int vertices, choice, src, dest, edges, startVertex, weight;
-    cout << "Enter number of vertices: ";
-    cin >> vertices;
-    if (vertices <= 0) {
-        cout << "Invalid number of vertices." << endl;
-        return;
-    }
+    vertices = readCount("Enter number of vertices: ", MAX_VERTICES);
+    if (vertices <= 0) return; // Input ended.
 
     cout << "\nSelect graph type:" << endl;
     cout << "1. Undirected Graph" << endl;
@@ -1261,10 +1220,8 @@ void Application::showGraphListMenu() {
 
         switch (choice) {
             case 1:
-                cout << "Enter source vertex (0 to " << vertices-1 << "): ";
-                cin >> src;
-                cout << "Enter destination vertex (0 to " << vertices-1 << "): ";
-                cin >> dest;
+                src = readInteger("Enter source vertex (0 to " + to_string(vertices-1) + "): ");
+                dest = readInteger("Enter destination vertex (0 to " + to_string(vertices-1) + "): ");
                 if (graph.isWeighted()) {
                     weight = readInteger("Enter positive edge weight: ");
                     graph.addEdge(src, dest, weight);
@@ -1276,38 +1233,30 @@ void Application::showGraphListMenu() {
                 graph.display();
                 break;
             case 3:
-                cout << "Enter source vertex: ";
-                cin >> src;
-                cout << "Enter destination vertex: ";
-                cin >> dest;
+                src = readInteger("Enter source vertex: ");
+                dest = readInteger("Enter destination vertex: ");
                 if (graph.checkEdge(src, dest)) cout << "Edge exists." << endl;
                 else cout << "Edge does not exist." << endl;
                 break;
             case 4:
-                cout << "Enter number of random edges to generate: ";
-                cin >> edges;
+                edges = readInteger("Enter number of random edges to generate: ");
                 graph.generateRandom(edges);
                 break;
             case 5:
-                cout << "Enter starting vertex (0 to " << vertices-1 << "): ";
-                cin >> startVertex;
+                startVertex = readInteger("Enter starting vertex (0 to " + to_string(vertices-1) + "): ");
                 graph.BFS(startVertex);
                 break;
             case 6:
-                cout << "Enter starting vertex (0 to " << vertices-1 << "): ";
-                cin >> startVertex;
+                startVertex = readInteger("Enter starting vertex (0 to " + to_string(vertices-1) + "): ");
                 graph.DFS(startVertex);
                 break;
             case 7:
-                cout << "Enter source vertex: ";
-                cin >> src;
-                cout << "Enter destination vertex: ";
-                cin >> dest;
+                src = readInteger("Enter source vertex: ");
+                dest = readInteger("Enter destination vertex: ");
                 graph.removeEdge(src, dest);
                 break;
             case 8:
-                cout << "Enter source vertex (0 to " << vertices-1 << "): ";
-                cin >> startVertex;
+                startVertex = readInteger("Enter source vertex (0 to " + to_string(vertices-1) + "): ");
                 graph.dijkstra(startVertex);
                 break;
             case 9:
@@ -1347,6 +1296,16 @@ int Application::readInteger(const string& prompt) {
         cout << "Invalid input. Please enter an integer." << endl;
         cin.clear();
         cin.ignore(1000, '\n');
+    }
+}
+
+// Read a size or count in [1, maxValue]. Returns 0 only if input ends.
+int Application::readCount(const string& prompt, int maxValue) {
+    while (true) {
+        int value = readInteger(prompt);
+        if (value >= 1 && value <= maxValue) return value;
+        if (cin.eof()) return 0;
+        cout << "Please enter a number from 1 to " << maxValue << "." << endl;
     }
 }
 
@@ -1496,7 +1455,13 @@ void Application::runSearchingPerformance() {
     if (choice == 4) return;
 
     int target = readInteger("Enter target value to search: ");
-    if (!prepareDatasetCopy()) return;
+    // Searching measures the current data, so that sorting it first makes
+    // Binary Search available.
+    if (dataManager.getSize() <= 0) {
+        cout << "Array is empty. Please generate data first." << endl;
+        return;
+    }
+    workingDataManager.copyFrom(dataManager);
 
     int* data = workingDataManager.getData();
     int size = workingDataManager.getSize();
@@ -1562,18 +1527,18 @@ void Application::compareSortingAlgorithms() {
     cout << "\n--- Sorting Algorithm Comparison ---" << endl;
     cout << "Every algorithm receives a fresh copy of the same "
          << size << " elements. Copying is not timed." << endl;
-    cout << string(132, '-') << endl;
+    cout << string(140, '-') << endl;
     cout << left << setw(16) << "Algorithm"
          << right << setw(12) << "Time (us)"
          << setw(13) << "Comparisons"
-         << setw(8) << "Swaps"
-         << setw(8) << "Moves"
+         << setw(12) << "Swaps"
+         << setw(12) << "Moves"
          << "  " << left << setw(13) << "Best"
          << setw(15) << "Average"
          << setw(13) << "Worst"
          << setw(24) << "Auxiliary Space"
          << setw(9) << "Verified" << endl;
-    cout << string(132, '-') << endl;
+    cout << string(140, '-') << endl;
 
     for (int choice = 1; choice <= 7; ++choice) {
         prepareDatasetCopy(); // Fresh identical copy, outside timing.
@@ -1590,15 +1555,15 @@ void Application::compareSortingAlgorithms() {
         cout << left << setw(16) << SORT_NAMES[choice]
              << right << setw(12) << fixed << setprecision(2) << executionTime
              << setw(13) << stats.comparisons
-             << setw(8) << stats.swaps
-             << setw(8) << stats.moves
+             << setw(12) << stats.swaps
+             << setw(12) << stats.moves
              << "  " << left << setw(13) << SORT_COMPLEXITY[choice].best
              << setw(15) << SORT_COMPLEXITY[choice].average
              << setw(13) << SORT_COMPLEXITY[choice].worst
              << setw(24) << SORT_COMPLEXITY[choice].space
              << setw(9) << (verified ? "Yes" : "No") << endl;
     }
-    cout << string(132, '-') << endl;
+    cout << string(140, '-') << endl;
 }
 
 void Application::compareSearchingAlgorithms() {
@@ -1677,16 +1642,18 @@ void Application::compareBSTAndAVL() {
     if (choice == 1) {
         if (!prepareDatasetCopy()) return;
         count = workingDataManager.getSize();
+        if (count > MAX_TREE_VALUES) {
+            cout << "Tree comparison accepts at most " << MAX_TREE_VALUES
+                 << " values." << endl;
+            return;
+        }
         values = new int[count];
         for (int i = 0; i < count; ++i) {
             values[i] = workingDataManager.getData()[i];
         }
     } else {
-        count = readInteger("Enter number of values: ");
-        if (count <= 0) {
-            cout << "Invalid count." << endl;
-            return;
-        }
+        count = readCount("Enter number of values: ", MAX_TREE_VALUES);
+        if (count <= 0) return; // Input ended.
         values = new int[count];
         for (int i = 0; i < count; ++i) {
             if (choice == 2) {
@@ -1777,11 +1744,8 @@ void Application::compareBSTAndAVL() {
 }
 
 void Application::showStackMenu() {
-    int capacity = readInteger("Enter stack capacity: ");
-    if (capacity <= 0) {
-        cout << "Invalid capacity." << endl;
-        return;
-    }
+    int capacity = readCount("Enter stack capacity: ", MAX_ARRAY_SIZE);
+    if (capacity <= 0) return; // Input ended.
     Stack stack(capacity);
 
     while (true) {
@@ -1820,11 +1784,8 @@ void Application::showStackMenu() {
 }
 
 void Application::showQueueMenu() {
-    int capacity = readInteger("Enter queue capacity: ");
-    if (capacity <= 0) {
-        cout << "Invalid capacity." << endl;
-        return;
-    }
+    int capacity = readCount("Enter queue capacity: ", MAX_ARRAY_SIZE);
+    if (capacity <= 0) return; // Input ended.
     Queue queue(capacity);
 
     while (true) {

@@ -118,7 +118,7 @@ Dijkstra(source)
 | Add edge | O(degree) |
 | Remove / check edge | O(degree) |
 | BFS / DFS | O(V + E) |
-| Dijkstra | O(V^2) with simple arrays |
+| Dijkstra | O(V²) with simple arrays |
 | Space | O(V + E) |
 
 ## Points to remember
@@ -130,7 +130,7 @@ Dijkstra(source)
 
 See the real code of this module in our project repository:
 
-- [GraphList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphList.h)
-- [GraphList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphList.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/21-GraphList/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/21-GraphList/GraphList-flowcharts.drawio)
+- [GraphList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/nonlinear/graph/GraphList.h)
+- [GraphList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/nonlinear/graph/GraphList.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/21-GraphList/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/21-GraphList/GraphList-flowcharts.drawio)

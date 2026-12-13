@@ -109,12 +109,14 @@ CopyFrom(other)
 
 - Original data is kept separate. Sorting the active data does not spoil the original.
 - Keep Original Data option copies the original back into active data.
+- Array size is limited to 100,000 elements.
+- Only manual input and random generation replace the original data. Ascending and descending sequences change the active data only.
 
 ## Code on GitHub
 
 See the real code of this module in our project repository:
 
-- [DataManager.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/DataManager.h)
-- [DataManager.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/DataManager.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/22-DataManager/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/22-DataManager/DataManager-flowcharts.drawio)
+- [DataManager.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/core/DataManager.h)
+- [DataManager.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/core/DataManager.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/22-DataManager/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/22-DataManager/DataManager-flowcharts.drawio)

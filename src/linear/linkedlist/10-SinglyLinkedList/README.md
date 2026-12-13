@@ -123,7 +123,7 @@ DeleteFromPosition(pos)
 
 See the real code of this module in our project repository:
 
-- [SinglyLinkedList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/SinglyLinkedList.h)
-- [SinglyLinkedList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/SinglyLinkedList.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/10-SinglyLinkedList/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/10-SinglyLinkedList/SinglyLinkedList-flowcharts.drawio)
+- [SinglyLinkedList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/linkedlist/SinglyLinkedList.h)
+- [SinglyLinkedList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/linkedlist/SinglyLinkedList.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/10-SinglyLinkedList/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/10-SinglyLinkedList/SinglyLinkedList-flowcharts.drawio)

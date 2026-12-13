@@ -19,16 +19,18 @@ void BinarySearchTree::deleteTree(BSTNode* node) {
 }
 
 bool BinarySearchTree::insert(int val) {
-    int before = countNodes();
-    root = insert(root, val);
-    int after = countNodes();
-    return after > before;
+    bool inserted = false;
+    root = insert(root, val, inserted);
+    return inserted;
 }
 
-BSTNode* BinarySearchTree::insert(BSTNode* node, int val) {
-    if (node == nullptr) return new BSTNode(val);
-    if (val < node->data) node->left = insert(node->left, val);
-    else if (val > node->data) node->right = insert(node->right, val);
+BSTNode* BinarySearchTree::insert(BSTNode* node, int val, bool& inserted) {
+    if (node == nullptr) {
+        inserted = true;
+        return new BSTNode(val);
+    }
+    if (val < node->data) node->left = insert(node->left, val, inserted);
+    else if (val > node->data) node->right = insert(node->right, val, inserted);
     return node;
 }
 

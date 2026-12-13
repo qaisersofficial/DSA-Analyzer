@@ -26,6 +26,7 @@ written here actually runs.
 - run() shows the main menu in a loop until Exit is selected.
 - Wrong input is cleared and the user is asked again. End of input also exits safely.
 - Performance and comparison always run on a fresh copy, so original data stays safe.
+- Sorting analysis uses the original data. Searching Performance uses the current data, so sorting it first enables Binary Search.
 - Time is measured with chrono steady_clock. Copying data is done before timing starts.
 - Sorting comparison checks every output and marks it verified or not.
 - BST vs AVL comparison inserts the same values into both trees.
@@ -80,10 +81,6 @@ from that same draw.io file, so both always match.
 
 These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
 
-![Main Menu](01-main-menu.png)
-
-*Figure 1: Main Menu. The Main Menu of our project. The Application class shows this menu and opens the right module for every choice.*
-
 ![Algorithm Comparison Menu](11-algorithm-comparison-menu.png)
 
 *Figure 11: Algorithm Comparison Menu. The Algorithm Comparison Menu, which the Application class also controls. It compares sorting algorithms, searching algorithms, and BST with AVL.*
@@ -123,7 +120,7 @@ Run()
 
 See the real code of this module in our project repository:
 
-- [Application.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/Application.h)
-- [Application.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/Application.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/24-Application/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/24-Application/Application-flowcharts.drawio)
+- [Application.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/core/Application.h)
+- [Application.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/core/Application.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/24-Application/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/24-Application/Application-flowcharts.drawio)

@@ -6,14 +6,20 @@ CXXFLAGS = -Wall -Wextra -std=c++17
 # Include directories
 INCLUDES = -Isrc
 
-# Find all .cpp files starting from src directory
-SRCS = $(shell find src -name "*.cpp")
+# All .cpp files under src. $(wildcard) is used instead of `find` so the
+# build also works from PowerShell and cmd on Windows.
+SRCS = $(wildcard src/*.cpp src/*/*.cpp src/*/*/*.cpp src/*/*/*/*.cpp)
 
-# Object files
+# Object and header-dependency files
 OBJS = $(SRCS:.cpp=.o)
+DEPS = $(OBJS:.o=.d)
 
 # Target executable
+ifeq ($(OS),Windows_NT)
+TARGET = dsa_analyzer.exe
+else
 TARGET = dsa_analyzer
+endif
 
 # Default rule
 all: $(TARGET)
@@ -22,12 +28,14 @@ all: $(TARGET)
 $(TARGET): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -o $(TARGET) $(OBJS)
 
-# Compile source files
+# Compile source files. -MMD -MP rebuilds objects when a header changes.
 %.o: %.cpp
-	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@
 
-# Clean rule
+# Clean rule (needs a Unix-style shell: Linux, macOS, Git Bash or MSYS2)
 clean:
-	rm -f $(TARGET) $(OBJS)
+	rm -f $(TARGET) $(OBJS) $(DEPS)
+
+-include $(DEPS)
 
 .PHONY: all clean
