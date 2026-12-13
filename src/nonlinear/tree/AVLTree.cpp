@@ -50,17 +50,19 @@ AVLNode* AVLTree::rotateLeft(AVLNode* x) {
 }
 
 bool AVLTree::insert(int val) {
-    int before = countNodes();
-    root = insert(root, val);
-    int after = countNodes();
-    return after > before;
+    bool inserted = false;
+    root = insert(root, val, inserted);
+    return inserted;
 }
 
-AVLNode* AVLTree::insert(AVLNode* node, int val) {
-    if (!node) return new AVLNode(val);
+AVLNode* AVLTree::insert(AVLNode* node, int val, bool& inserted) {
+    if (!node) {
+        inserted = true;
+        return new AVLNode(val);
+    }
 
-    if (val < node->data) node->left = insert(node->left, val);
-    else if (val > node->data) node->right = insert(node->right, val);
+    if (val < node->data) node->left = insert(node->left, val, inserted);
+    else if (val > node->data) node->right = insert(node->right, val, inserted);
     else return node; // Duplicate
 
     node->height = 1 + max(getHeight(node->left), getHeight(node->right));
