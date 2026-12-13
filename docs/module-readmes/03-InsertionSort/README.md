@@ -76,7 +76,7 @@ These screenshots are taken from our own project running in VS Code. They show t
 
 ![Sorting Algorithm Comparison](12-sorting-algorithm-comparison.png)
 
-*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Insertion Sort row shows 18 comparisons, 0 swaps and 28 moves, and the output is verified.*
+*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Insertion Sort row shows 18 comparisons, 0 swaps and 28 moves, and the output is verified. This screenshot predates a fix: Quick Sort auxiliary space is now shown as O(log n).*
 
 ## Pseudocode
 
@@ -98,8 +98,8 @@ InsertionSort(array, size)
 | Work | Complexity |
 |---|---|
 | Best time | O(n) |
-| Average time | O(n^2) |
-| Worst time | O(n^2) |
+| Average time | O(n²) |
+| Worst time | O(n²) |
 | Extra space | O(1) |
 
 ## Points to remember
@@ -112,7 +112,7 @@ InsertionSort(array, size)
 
 See the real code of this module in our project repository:
 
-- [InsertionSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/InsertionSort.h)
-- [InsertionSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/InsertionSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/03-InsertionSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/03-InsertionSort/InsertionSort-flowcharts.drawio)
+- [InsertionSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/InsertionSort.h)
+- [InsertionSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/InsertionSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/03-InsertionSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/03-InsertionSort/InsertionSort-flowcharts.drawio)
