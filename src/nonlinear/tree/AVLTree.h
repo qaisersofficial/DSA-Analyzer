@@ -15,10 +15,9 @@ private:
     int rotationCount;
     int getHeight(AVLNode* node);
     int getBalance(AVLNode* node);
-    AVLNode* newNode(int val);
     AVLNode* rotateRight(AVLNode* y);
     AVLNode* rotateLeft(AVLNode* x);
-    AVLNode* insert(AVLNode* node, int val);
+    AVLNode* insert(AVLNode* node, int val, bool& inserted);
     AVLNode* deleteNode(AVLNode* node, int val);
     AVLNode* findMin(AVLNode* node);
     bool search(AVLNode* node, int val);
