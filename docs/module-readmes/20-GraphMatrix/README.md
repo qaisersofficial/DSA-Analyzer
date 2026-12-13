@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - Private helper functions check valid vertices and help DFS.
 - The matrix is a 2D dynamic array: int** matrix.
 
-![Graph (Adjacency Matrix) header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Graph (Adjacency Matrix) header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -44,7 +44,7 @@ written here actually runs.
 10. Update distances of its neighbours
 11. Print distance and path for every vertex
 
-![Graph (Adjacency Matrix) cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Graph (Adjacency Matrix) cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -54,7 +54,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Graph (Adjacency Matrix) combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Graph (Adjacency Matrix) combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `GraphMatrix-flowcharts.drawio`. It has three pages - header file,
@@ -69,6 +69,26 @@ Vertex 1: Distance = 3, Path = 0 -> 2 -> 1
 Vertex 3: Distance = 4, Path = 0 -> 2 -> 1 -> 3
 Vertex 4: Unreachable
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Graph Selection Menu](28-graph-selection-menu.png)
+
+*Figure 28: Graph Selection Menu. The Graph Selection Menu. Adjacency Matrix is option 1.*
+
+![Adjacency Matrix Menu](29-graph-matrix-menu.png)
+
+*Figure 29: Adjacency Matrix Menu. The Adjacency Matrix menu, with add edge, display, check edge, random graph, BFS, DFS, remove edge and Dijkstra options.*
+
+![Adjacency Matrix Display, BFS, DFS and Complexity](30-graph-matrix-display-bfs-dfs-complexity.png)
+
+*Figure 30: Adjacency Matrix Display, BFS, DFS and Complexity. The graph is displayed as a matrix, then BFS and DFS traversals are run and the complexity is shown.*
+
+![Adjacency Matrix Dijkstra Shortest Path](31-graph-matrix-dijkstra.png)
+
+*Figure 31: Adjacency Matrix Dijkstra Shortest Path. Dijkstra shortest paths in the matrix graph. It shows the shortest distance and the path from the start vertex to every other vertex.*
 
 ## Pseudocode
 
@@ -117,5 +137,5 @@ See the real code of this module in our project repository:
 
 - [GraphMatrix.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphMatrix.h)
 - [GraphMatrix.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/graph/GraphMatrix.cpp)
-- [Module notes and flowcharts](./20-GraphMatrix/README.md)
-- [Flowcharts draw.io file](./GraphMatrix-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/20-GraphMatrix/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/20-GraphMatrix/GraphMatrix-flowcharts.drawio)

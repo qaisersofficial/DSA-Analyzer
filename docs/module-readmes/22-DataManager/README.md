@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - Fourteen sorting wrapper functions are declared, one for each sort and order.
 - copyFrom, display, getData and getSize are declared.
 
-![Data Manager header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Data Manager header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -41,7 +41,7 @@ written here actually runs.
 8. For sorting, call the selected sorting class
 9. Return stats for the performance report
 
-![Data Manager cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Data Manager cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -51,7 +51,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Data Manager combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Data Manager combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `DataManager-flowcharts.drawio`. It has three pages - header file,
@@ -64,6 +64,18 @@ from that same draw.io file, so both always match.
 Manual input, size 8
 Array elements: [ 42, 17, 8, 99, 23, 4, 56, 31 ]
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Data Management Menu](02-data-management-menu.png)
+
+*Figure 2: Data Management Menu. The Data Management Menu. Data can be entered by hand, generated randomly, or made as an ascending or descending sequence.*
+
+![Display Current Data](07-display-current-data.png)
+
+*Figure 7: Display Current Data. Display Current Data shows the data that is stored in the project right now.*
 
 ## Pseudocode
 
@@ -104,5 +116,5 @@ See the real code of this module in our project repository:
 
 - [DataManager.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/DataManager.h)
 - [DataManager.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/DataManager.cpp)
-- [Module notes and flowcharts](./22-DataManager/README.md)
-- [Flowcharts draw.io file](./DataManager-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/22-DataManager/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/22-DataManager/DataManager-flowcharts.drawio)

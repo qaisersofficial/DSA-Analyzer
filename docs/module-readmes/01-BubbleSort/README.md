@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortAscending(data, size, stats)
 - Declared function: sortDescending(data, size, stats)
 
-![Bubble Sort header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Bubble Sort header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -43,7 +43,7 @@ written here actually runs.
 10. Start the next pass on the smaller remaining part
 11. Stop because the data is sorted
 
-![Bubble Sort cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Bubble Sort cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -53,7 +53,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Bubble Sort combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Bubble Sort combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `BubbleSort-flowcharts.drawio`. It has three pages - header file,
@@ -67,6 +67,18 @@ Input:  [ 42, 17, 8, 99, 23 ]
 Working: 42 17 8 99 23 -> 17 42 8 23 99 -> 17 8 23 42 99 -> 8 17 23 42 99
 Output: [ 8, 17, 23, 42, 99 ]
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Transformation Menu](03-transformation-menu.png)
+
+*Figure 3: Transformation Menu. The Transformation Menu of our project. Bubble Sort is option 1 for ascending order and option 2 for descending order.*
+
+![Sorting Algorithm Comparison](12-sorting-algorithm-comparison.png)
+
+*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Bubble Sort row shows 27 comparisons, 14 swaps and 42 moves, and the output is verified.*
 
 ## Pseudocode
 
@@ -105,5 +117,5 @@ See the real code of this module in our project repository:
 
 - [BubbleSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/BubbleSort.h)
 - [BubbleSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/BubbleSort.cpp)
-- [Module notes and flowcharts](./01-BubbleSort/README.md)
-- [Flowcharts draw.io file](./BubbleSort-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/01-BubbleSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/01-BubbleSort/BubbleSort-flowcharts.drawio)

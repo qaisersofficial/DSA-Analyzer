@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - heapifyUp, heapifyDown and resize are private helper functions.
 - Public functions are insert, remove minimum, get minimum, display, count and random generation.
 
-![Min Heap header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Min Heap header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 8. Heapify down to fix the order
 9. Display heap and count when asked
 
-![Min Heap cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Min Heap cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Min Heap combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Min Heap combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `MinHeap-flowcharts.drawio`. It has three pages - header file,
@@ -63,6 +63,14 @@ Inserted random values
 Heap: 5 42 8 88 63 47 37 88
 Minimum: 5
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Min Heap Random Generation and Complexity](26-min-heap-random-and-complexity.png)
+
+*Figure 26: Min Heap Random Generation and Complexity. A random Min Heap is generated and displayed. The smallest value is always at the top, and the complexity of the operations is shown.*
 
 ## Pseudocode
 
@@ -105,5 +113,5 @@ See the real code of this module in our project repository:
 
 - [MinHeap.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/MinHeap.h)
 - [MinHeap.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/MinHeap.cpp)
-- [Module notes and flowcharts](./18-MinHeap/README.md)
-- [Flowcharts draw.io file](./MinHeap-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/18-MinHeap/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/18-MinHeap/MinHeap-flowcharts.drawio)

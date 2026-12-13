@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Binary Tree combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Binary Tree combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `BinaryTree-flowcharts.drawio`. It has three pages - header file,
@@ -62,6 +62,18 @@ from that same draw.io file, so both always match.
 Inserted values level by level: 50 30 70 20 40 60 80
 Inorder Traversal: 20 30 40 50 60 70 80
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Tree Selection Menu](22-tree-selection-menu.png)
+
+*Figure 22: Tree Selection Menu. The Tree Selection Menu. Binary Tree is option 1.*
+
+![Binary Tree Random Generation, Traversal and Complexity](23-binary-tree-random-traversal-complexity.png)
+
+*Figure 23: Binary Tree Random Generation, Traversal and Complexity. A random Binary Tree is generated, its traversals are displayed, and the time and space complexity is shown.*
 
 ## Pseudocode
 
@@ -100,5 +112,5 @@ See the real code of this module in our project repository:
 
 - [BinaryTree.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/BinaryTree.h)
 - [BinaryTree.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/BinaryTree.cpp)
-- [Module notes and flowcharts](./15-BinaryTree/README.md)
-- [Flowcharts draw.io file](./BinaryTree-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/15-BinaryTree/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/15-BinaryTree/BinaryTree-flowcharts.drawio)

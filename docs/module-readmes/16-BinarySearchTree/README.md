@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Search can also count comparisons.
 - Height function is declared for the BST vs AVL comparison.
 
-![Binary Search Tree header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Binary Search Tree header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -42,7 +42,7 @@ written here actually runs.
 8. Count comparisons on the way
 9. Inorder traversal prints sorted values
 
-![Binary Search Tree cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Binary Search Tree cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -52,7 +52,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Binary Search Tree combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Binary Search Tree combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `BinarySearchTree-flowcharts.drawio`. It has three pages - header file,
@@ -66,6 +66,18 @@ Inserted: 50 30 70 20 40
 Inorder Traversal: 20 30 40 50 70
 Height: 3
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Binary Search Tree Traversal and Complexity](24-bst-traversal-and-complexity.png)
+
+*Figure 24: Binary Search Tree Traversal and Complexity. The Binary Search Tree traversals and complexity. Inorder traversal gives the values in sorted order.*
+
+![BST vs AVL Comparison](14-bst-vs-avl-comparison.png)
+
+*Figure 14: BST vs AVL Comparison. The same values are inserted in a BST and an AVL Tree. With sorted input the BST becomes tall like a line, so its search needs more comparisons.*
 
 ## Pseudocode
 
@@ -108,5 +120,5 @@ See the real code of this module in our project repository:
 
 - [BinarySearchTree.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/BinarySearchTree.h)
 - [BinarySearchTree.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/BinarySearchTree.cpp)
-- [Module notes and flowcharts](./16-BinarySearchTree/README.md)
-- [Flowcharts draw.io file](./BinarySearchTree-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/16-BinarySearchTree/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/16-BinarySearchTree/BinarySearchTree-flowcharts.drawio)

@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Head and tail pointers are stored.
 - The tail node's next pointer always points to the head.
 
-![Circular Linked List header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Circular Linked List header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 6. For display or search, stop after one full round
 7. List is ready in circular form
 
-![Circular Linked List cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Circular Linked List cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Circular Linked List combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Circular Linked List combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `CircularLinkedList-flowcharts.drawio`. It has three pages - header file,
@@ -62,6 +62,18 @@ from that same draw.io file, so both always match.
 Random list generated:
 25 -> 20 -> 35 -> 64 -> (back to head)
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Circular Linked List Menu](20-circular-linked-list-menu.png)
+
+*Figure 20: Circular Linked List Menu. The Circular Linked List menu, with insert, delete, search and display options.*
+
+![Circular Linked List Random Generation and Complexity](21-circular-random-and-complexity.png)
+
+*Figure 21: Circular Linked List Random Generation and Complexity. A random Circular Linked List is generated and displayed, and the time and space complexity of the operations is shown.*
 
 ## Pseudocode
 
@@ -108,5 +120,5 @@ See the real code of this module in our project repository:
 
 - [CircularLinkedList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/CircularLinkedList.h)
 - [CircularLinkedList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/CircularLinkedList.cpp)
-- [Module notes and flowcharts](./12-CircularLinkedList/README.md)
-- [Flowcharts draw.io file](./CircularLinkedList-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/12-CircularLinkedList/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/12-CircularLinkedList/CircularLinkedList-flowcharts.drawio)

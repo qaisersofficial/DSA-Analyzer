@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - heapifyUp, heapifyDown and resize are private helper functions.
 - Public functions are insert, remove maximum, get maximum, display, count and random generation.
 
-![Max Heap header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Max Heap header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 8. Heapify down to fix the order
 9. Display heap and count when asked
 
-![Max Heap cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Max Heap cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Max Heap combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Max Heap combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `MaxHeap-flowcharts.drawio`. It has three pages - header file,
@@ -63,6 +63,14 @@ Inserted random values
 Heap: 88 63 42 5 47 37 8
 Maximum: 88
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Max Heap Random Generation and Complexity](27-max-heap-random-and-complexity.png)
+
+*Figure 27: Max Heap Random Generation and Complexity. A random Max Heap is generated and displayed. The largest value is always at the top, and the complexity of the operations is shown.*
 
 ## Pseudocode
 
@@ -105,5 +113,5 @@ See the real code of this module in our project repository:
 
 - [MaxHeap.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/MaxHeap.h)
 - [MaxHeap.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/nonlinear/tree/MaxHeap.cpp)
-- [Module notes and flowcharts](./19-MaxHeap/README.md)
-- [Flowcharts draw.io file](./MaxHeap-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/19-MaxHeap/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/19-MaxHeap/MaxHeap-flowcharts.drawio)

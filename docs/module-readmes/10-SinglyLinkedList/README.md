@@ -17,7 +17,7 @@ this module can do, but it does not do the real work itself.
 - Only the head pointer is stored. There is no tail pointer.
 - Search has two forms. One also counts how many nodes were visited.
 
-![Singly Linked List header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Singly Linked List header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -41,7 +41,7 @@ written here actually runs.
 7. Free the deleted node memory
 8. Display or count the list when asked
 
-![Singly Linked List cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Singly Linked List cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -51,7 +51,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Singly Linked List combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Singly Linked List combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `SinglyLinkedList-flowcharts.drawio`. It has three pages - header file,
@@ -65,6 +65,22 @@ Insert 10, then 5 at beginning, then 7 at position 2:
 5 -> 7 -> 10 -> nullptr
 Search 7: found, node visits = 2
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Linked List Selection Menu](15-linked-list-selection-menu.png)
+
+*Figure 15: Linked List Selection Menu. The Linked List Selection Menu. Singly Linked List is option 1.*
+
+![Singly Linked List Menu](16-singly-linked-list-menu.png)
+
+*Figure 16: Singly Linked List Menu. The Singly Linked List menu, with insert, delete, search and display options.*
+
+![Singly Linked List Random Generation and Complexity](17-singly-random-and-complexity.png)
+
+*Figure 17: Singly Linked List Random Generation and Complexity. A random Singly Linked List is generated and displayed, and the time and space complexity of the operations is shown.*
 
 ## Pseudocode
 
@@ -109,5 +125,5 @@ See the real code of this module in our project repository:
 
 - [SinglyLinkedList.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/SinglyLinkedList.h)
 - [SinglyLinkedList.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/linkedlist/SinglyLinkedList.cpp)
-- [Module notes and flowcharts](./10-SinglyLinkedList/README.md)
-- [Flowcharts draw.io file](./SinglyLinkedList-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/10-SinglyLinkedList/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/10-SinglyLinkedList/SinglyLinkedList-flowcharts.drawio)

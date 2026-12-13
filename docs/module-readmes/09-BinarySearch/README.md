@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - The ascending flag tells the function which order the data is in.
 - Both return the first matching index, or -1.
 
-![Binary Search header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Binary Search header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -39,7 +39,7 @@ written here actually runs.
 7. Is low greater than high?
 8. Return the saved index or -1
 
-![Binary Search cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Binary Search cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -49,7 +49,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Binary Search combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Binary Search combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `BinarySearch-flowcharts.drawio`. It has three pages - header file,
@@ -64,6 +64,18 @@ Target: 42
 Middle checks: 23, then 42
 Result: Value found at index 3
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Searching Menu](05-searching-menu.png)
+
+*Figure 5: Searching Menu. The Searching Menu of our project. Iterative Binary Search is option 2 and Recursive Binary Search is option 3.*
+
+![Searching Algorithm Comparison](13-searching-algorithm-comparison.png)
+
+*Figure 13: Searching Algorithm Comparison. All three searches look for 56 in the same sorted data. Both Binary Searches find it at index 6 in only 3 comparisons, because they check the middle value and throw away half of the data each time.*
 
 ## Pseudocode
 
@@ -106,5 +118,5 @@ See the real code of this module in our project repository:
 
 - [BinarySearch.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/BinarySearch.h)
 - [BinarySearch.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/BinarySearch.cpp)
-- [Module notes and flowcharts](./09-BinarySearch/README.md)
-- [Flowcharts draw.io file](./BinarySearch-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/09-BinarySearch/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/09-BinarySearch/BinarySearch-flowcharts.drawio)
