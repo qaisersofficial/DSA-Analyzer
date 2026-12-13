@@ -78,7 +78,7 @@ These screenshots are taken from our own project running in VS Code. They show t
 
 ![Sorting Algorithm Comparison](../../../../../docs/module-readmes/01-BubbleSort/12-sorting-algorithm-comparison.png)
 
-*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Bubble Sort row shows 27 comparisons, 14 swaps and 42 moves, and the output is verified.*
+*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Bubble Sort row shows 27 comparisons, 14 swaps and 42 moves, and the output is verified. This screenshot predates a fix: Quick Sort auxiliary space is now shown as O(log n).*
 
 ## Pseudocode
 
@@ -101,8 +101,8 @@ BubbleSort(array, size)
 | Work | Complexity |
 |---|---|
 | Best time | O(n) |
-| Average time | O(n^2) |
-| Worst time | O(n^2) |
+| Average time | O(n²) |
+| Worst time | O(n²) |
 | Extra space | O(1) |
 
 ## Points to remember
@@ -115,7 +115,7 @@ BubbleSort(array, size)
 
 See the real code of this module in our project repository:
 
-- [BubbleSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/BubbleSort.h)
-- [BubbleSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/BubbleSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/01-BubbleSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/01-BubbleSort/BubbleSort-flowcharts.drawio)
+- [BubbleSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/BubbleSort.h)
+- [BubbleSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/BubbleSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/01-BubbleSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/01-BubbleSort/BubbleSort-flowcharts.drawio)
