@@ -17,6 +17,7 @@ private:
 
     int readChoice(int minChoice, int maxChoice);
     int readInteger(const std::string& prompt);
+    int readCount(const std::string& prompt, int maxValue);
     bool prepareDatasetCopy();
 
     void showDataManagementMenu();
