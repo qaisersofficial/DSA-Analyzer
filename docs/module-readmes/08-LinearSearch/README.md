@@ -74,7 +74,7 @@ These screenshots are taken from our own project running in VS Code. They show t
 
 ![Searching Algorithm Comparison](13-searching-algorithm-comparison.png)
 
-*Figure 13: Searching Algorithm Comparison. All three searches look for 56 in the same sorted data. Linear Search needs 7 comparisons, while both Binary Searches need only 3.*
+*Figure 13: Searching Algorithm Comparison. All three searches look for 56 in the same sorted data. Linear Search needs 7 comparisons, while both Binary Searches need only 3. This screenshot predates a fix: the Binary Search best case is now shown as O(log n).*
 
 ## Pseudocode
 
@@ -106,7 +106,7 @@ LinearSearch(array, size, target)
 
 See the real code of this module in our project repository:
 
-- [LinearSearch.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/LinearSearch.h)
-- [LinearSearch.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/LinearSearch.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/08-LinearSearch/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/08-LinearSearch/LinearSearch-flowcharts.drawio)
+- [LinearSearch.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/searching/LinearSearch.h)
+- [LinearSearch.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/searching/LinearSearch.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/08-LinearSearch/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/08-LinearSearch/LinearSearch-flowcharts.drawio)
