@@ -1,5 +1,6 @@
 #include "GraphMatrix.h"
 #include <chrono>
+#include <climits>
 #include <cstdlib>
 #include <iostream>
 
@@ -170,11 +171,9 @@ void GraphMatrix::BFS(int startVertex) {
     visited[startVertex] = true;
     queue[rear++] = startVertex;
 
-    cout << "BFS Traversal: ";
     while (front < rear) {
         int current = queue[front++];
         visitedCount++;
-        cout << current << " ";
 
         for (int i = 0; i < numVertices; ++i) {
             if (matrix[current][i] != 0) {
@@ -188,6 +187,8 @@ void GraphMatrix::BFS(int startVertex) {
     }
     auto end = chrono::steady_clock::now();
     double time = chrono::duration<double, micro>(end - start).count();
+    cout << "BFS Traversal: ";
+    for (int i = 0; i < rear; ++i) cout << queue[i] << " ";
     cout << endl;
     cout << "Vertices visited: " << visitedCount
          << ", Edges explored: " << edgesExplored
@@ -210,14 +211,16 @@ void GraphMatrix::DFS(int startVertex) {
 
     bool* visited = new bool[numVertices];
     for (int i = 0; i < numVertices; ++i) visited[i] = false;
+    int* order = new int[numVertices];
     int visitedCount = 0;
     int edgesExplored = 0;
 
     auto start = chrono::steady_clock::now();
-    cout << "DFS Traversal: ";
-    DFSUtil(startVertex, visited, visitedCount, edgesExplored);
+    DFSUtil(startVertex, visited, order, visitedCount, edgesExplored);
     auto end = chrono::steady_clock::now();
     double time = chrono::duration<double, micro>(end - start).count();
+    cout << "DFS Traversal: ";
+    for (int i = 0; i < visitedCount; ++i) cout << order[i] << " ";
     cout << endl;
     cout << "Vertices visited: " << visitedCount
          << ", Edges explored: " << edgesExplored
@@ -225,19 +228,19 @@ void GraphMatrix::DFS(int startVertex) {
     cout << "DFS Complexity (adjacency matrix): O(V^2)" << endl;
 
     delete[] visited;
+    delete[] order;
 }
 
-void GraphMatrix::DFSUtil(int vertex, bool visited[],
+void GraphMatrix::DFSUtil(int vertex, bool visited[], int order[],
                           int& visitedCount, int& edgesExplored) {
     visited[vertex] = true;
-    visitedCount++;
-    cout << vertex << " ";
+    order[visitedCount++] = vertex;
 
     for (int i = 0; i < numVertices; ++i) {
         if (matrix[vertex][i] != 0) {
             edgesExplored++;
             if (!visited[i]) {
-                DFSUtil(i, visited, visitedCount, edgesExplored);
+                DFSUtil(i, visited, order, visitedCount, edgesExplored);
             }
         }
     }
@@ -256,8 +259,9 @@ void GraphMatrix::dijkstra(int source) {
         return;
     }
 
-    const int INF = 1000000000;
-    int* dist = new int[numVertices];
+    // long long: a path of large int weights must not overflow.
+    const long long INF = LLONG_MAX;
+    long long* dist = new long long[numVertices];
     int* parent = new int[numVertices];
     bool* done = new bool[numVertices];
     for (int i = 0; i < numVertices; ++i) {
