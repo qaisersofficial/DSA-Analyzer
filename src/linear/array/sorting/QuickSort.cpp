@@ -13,10 +13,17 @@ void QuickSort::sortDescending(int* arr, int size, PerfStats& stats) {
 }
 
 void QuickSort::quickSortAsc(int* arr, int low, int high, PerfStats& stats) {
-    if (low < high) {
+    // Recurse into the smaller side and loop on the larger one. This keeps
+    // the call stack O(log n), so sorted input cannot overflow it.
+    while (low < high) {
         int pi = partitionAsc(arr, low, high, stats);
-        quickSortAsc(arr, low, pi - 1, stats);
-        quickSortAsc(arr, pi + 1, high, stats);
+        if (pi - low < high - pi) {
+            quickSortAsc(arr, low, pi - 1, stats);
+            low = pi + 1;
+        } else {
+            quickSortAsc(arr, pi + 1, high, stats);
+            high = pi - 1;
+        }
     }
 }
 
@@ -47,10 +54,17 @@ int QuickSort::partitionAsc(int* arr, int low, int high, PerfStats& stats) {
 }
 
 void QuickSort::quickSortDesc(int* arr, int low, int high, PerfStats& stats) {
-    if (low < high) {
+    // Recurse into the smaller side and loop on the larger one. This keeps
+    // the call stack O(log n), so sorted input cannot overflow it.
+    while (low < high) {
         int pi = partitionDesc(arr, low, high, stats);
-        quickSortDesc(arr, low, pi - 1, stats);
-        quickSortDesc(arr, pi + 1, high, stats);
+        if (pi - low < high - pi) {
+            quickSortDesc(arr, low, pi - 1, stats);
+            low = pi + 1;
+        } else {
+            quickSortDesc(arr, pi + 1, high, stats);
+            high = pi - 1;
+        }
     }
 }
 
