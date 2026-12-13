@@ -32,7 +32,7 @@ public:
     bool isDirected();
     bool isWeighted();
 private:
-    void DFSUtil(int vertex, bool visited[], int& visitedCount, int& edgesExplored);
+    void DFSUtil(int vertex, bool visited[], int order[], int& visitedCount, int& edgesExplored);
     bool validVertex(int vertex);
     bool removeFromList(int src, int dest);
 };
