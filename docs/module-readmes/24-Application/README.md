@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - Helper functions read choices safely and prepare a fresh data copy.
 - Report and complexity printing functions are declared here.
 
-![Application (Menus) header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Application (Menus) header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -43,7 +43,7 @@ written here actually runs.
 9. Show result and report
 10. Go back to the main menu
 
-![Application (Menus) cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Application (Menus) cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -53,7 +53,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Application (Menus) combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Application (Menus) combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `Application-flowcharts.drawio`. It has three pages - header file,
@@ -75,6 +75,18 @@ from that same draw.io file, so both always match.
 10. Queue Operations
 11. Exit
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Main Menu](01-main-menu.png)
+
+*Figure 1: Main Menu. The Main Menu of our project. The Application class shows this menu and opens the right module for every choice.*
+
+![Algorithm Comparison Menu](11-algorithm-comparison-menu.png)
+
+*Figure 11: Algorithm Comparison Menu. The Algorithm Comparison Menu, which the Application class also controls. It compares sorting algorithms, searching algorithms, and BST with AVL.*
 
 ## Pseudocode
 
@@ -113,5 +125,5 @@ See the real code of this module in our project repository:
 
 - [Application.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/Application.h)
 - [Application.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/Application.cpp)
-- [Module notes and flowcharts](./24-Application/README.md)
-- [Flowcharts draw.io file](./Application-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/24-Application/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/24-Application/Application-flowcharts.drawio)

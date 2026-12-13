@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - push, pop, peek, display, count, isEmpty and isFull are declared.
 - pop and peek return the value through a reference parameter and also return true or false.
 
-![Stack header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Stack header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -38,7 +38,7 @@ written here actually runs.
 7. Read the top value; pop also decreases top
 8. Display or count when asked
 
-![Stack cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Stack cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -48,7 +48,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Stack combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Stack combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `Stack-flowcharts.drawio`. It has three pages - header file,
@@ -64,6 +64,14 @@ Stack (bottom to top): [ 10, 20, 30 ] <- top
 Pop returns 30
 Push 40 on a full stack shows overflow
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Stack Operations](35-stack-operations.png)
+
+*Figure 35: Stack Operations. Stack operations in our project. Values are pushed on the top, and pop and peek always work on the top value, so the last value in is the first value out.*
 
 ## Pseudocode
 
@@ -105,5 +113,5 @@ See the real code of this module in our project repository:
 
 - [Stack.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/stack/Stack.h)
 - [Stack.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/stack/Stack.cpp)
-- [Module notes and flowcharts](./13-Stack/README.md)
-- [Flowcharts draw.io file](./Stack-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/13-Stack/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/13-Stack/Stack-flowcharts.drawio)

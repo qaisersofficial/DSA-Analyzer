@@ -18,7 +18,7 @@ this module can do, but it does not do the real work itself.
 - Declared function: sortDescending(arr, size, stats)
 - Declared function: Private heapifyMax and heapifyMin helper functions
 
-![Heap Sort header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Heap Sort header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -40,7 +40,7 @@ written here actually runs.
 6. Is the heap empty?
 7. Array is sorted
 
-![Heap Sort cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Heap Sort cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -50,7 +50,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Heap Sort combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Heap Sort combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `HeapSort-flowcharts.drawio`. It has three pages - header file,
@@ -64,6 +64,18 @@ Input:  [ 42, 17, 8, 99, 23 ]
 Working: 42 17 8 99 23 -> heap: 99 42 8 17 23 -> 8 17 23 42 99
 Output: [ 8, 17, 23, 42, 99 ]
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Transformation Menu](03-transformation-menu.png)
+
+*Figure 3: Transformation Menu. The Transformation Menu of our project. Heap Sort is option 11 for ascending order and option 12 for descending order.*
+
+![Sorting Algorithm Comparison](12-sorting-algorithm-comparison.png)
+
+*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Heap Sort row shows 28 comparisons, 20 swaps and 60 moves, and the output is verified.*
 
 ## Pseudocode
 
@@ -99,5 +111,5 @@ See the real code of this module in our project repository:
 
 - [HeapSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/HeapSort.h)
 - [HeapSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/HeapSort.cpp)
-- [Module notes and flowcharts](./06-HeapSort/README.md)
-- [Flowcharts draw.io file](./HeapSort-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/06-HeapSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/06-HeapSort/HeapSort-flowcharts.drawio)

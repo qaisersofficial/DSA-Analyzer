@@ -15,7 +15,7 @@ this module can do, but it does not do the real work itself.
 - It returns the index of the target, or -1 when the target is not found.
 - PerfStats is passed so comparisons can be counted.
 
-![Linear Search header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Linear Search header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -38,7 +38,7 @@ written here actually runs.
 7. Is the array finished?
 8. Return -1
 
-![Linear Search cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Linear Search cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -48,7 +48,7 @@ the function is called and the code in the cpp file runs. After the
 work is done, the result and counters come back and are shown on the
 screen.
 
-![Linear Search combined flowchart](../23-PerfStats/combined-flowchart.png)
+![Linear Search combined flowchart](combined-flowchart.png)
 
 All three flowcharts above are also in one draw.io file:
 `LinearSearch-flowcharts.drawio`. It has three pages - header file,
@@ -63,6 +63,18 @@ Target: 99
 Comparisons: 4
 Result: Value found at index 3
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Searching Result and Performance Report](06-searching-result-performance-report.png)
+
+*Figure 6: Searching Result and Performance Report. Linear Search for the value 56. It is found at index 6 after 7 comparisons, because the search checks the values one by one from the start.*
+
+![Searching Algorithm Comparison](13-searching-algorithm-comparison.png)
+
+*Figure 13: Searching Algorithm Comparison. All three searches look for 56 in the same sorted data. Linear Search needs 7 comparisons, while both Binary Searches need only 3.*
 
 ## Pseudocode
 
@@ -96,5 +108,5 @@ See the real code of this module in our project repository:
 
 - [LinearSearch.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/LinearSearch.h)
 - [LinearSearch.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/searching/LinearSearch.cpp)
-- [Module notes and flowcharts](./08-LinearSearch/README.md)
-- [Flowcharts draw.io file](./LinearSearch-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/08-LinearSearch/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/08-LinearSearch/LinearSearch-flowcharts.drawio)

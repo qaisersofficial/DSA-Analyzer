@@ -16,7 +16,7 @@ this module can do, but it does not do the real work itself.
 - reset() makes all counters zero again before a new run.
 - There is no cpp file because the work is very small.
 
-![Performance Stats header file flowchart](../15-BinaryTree/header-flowchart.png)
+![Performance Stats header file flowchart](header-flowchart.png)
 
 ## CPP file (.cpp)
 
@@ -38,7 +38,7 @@ written here actually runs.
 6. Algorithm finishes
 7. Report reads the final counters
 
-![Performance Stats cpp file flowchart](../15-BinaryTree/cpp-flowchart.png)
+![Performance Stats cpp file flowchart](cpp-flowchart.png)
 
 ## How both files work together
 
@@ -63,6 +63,22 @@ Comparisons: 16
 Swaps: 0
 Moves: 48
 ```
+
+## Output screenshots
+
+These screenshots are taken from our own project running in VS Code. They show the real menu and output of this module.
+
+![Performance Analyzer Menu](08-performance-analyzer-menu.png)
+
+*Figure 8: Performance Analyzer Menu. The Performance Analyzer Menu, for sorting performance and searching performance.*
+
+![Sorting Performance Report](09-sorting-performance-report.png)
+
+*Figure 9: Sorting Performance Report. A sorting performance report. PerfStats counted 16 comparisons, 0 swaps and 48 moves for Merge Sort, and the report also shows the time and complexity.*
+
+![Searching Performance Report](10-searching-performance-report.png)
+
+*Figure 10: Searching Performance Report. A searching performance report. PerfStats counted 7 comparisons for Linear Search, and the report also shows the result, time and complexity.*
 
 ## Pseudocode
 
@@ -98,5 +114,5 @@ Reset()
 See the real code of this module in our project repository:
 
 - [PerfStats.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/core/PerfStats.h)
-- [Module notes and flowcharts](./23-PerfStats/README.md)
-- [Flowcharts draw.io file](./PerfStats-flowcharts)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/23-PerfStats/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/23-PerfStats/PerfStats-flowcharts.drawio)

@@ -1,6 +1,6 @@
 # Module Notes
 
-This folder has one README for every module of the project. Each README explains the header file, the cpp file, and how both files work together. Flowcharts are given as pictures and also as one draw.io file with three pages.
+This folder has one README for every module of the project. Each README explains the header file, the cpp file, and how both files work together. It also has flowcharts, pseudocode, an example, output screenshots from VS Code, and links to the real code on GitHub. The flowcharts are given as pictures and also as one draw.io file with three pages.
 
 1. [Bubble Sort](01-BubbleSort/README.md)
 2. [Selection Sort](02-SelectionSort/README.md)
