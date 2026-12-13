@@ -111,7 +111,7 @@ Pop()
 
 See the real code of this module in our project repository:
 
-- [Stack.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/stack/Stack.h)
-- [Stack.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/stack/Stack.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/13-Stack/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/13-Stack/Stack-flowcharts.drawio)
+- [Stack.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/stack/Stack.h)
+- [Stack.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/stack/Stack.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/13-Stack/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/13-Stack/Stack-flowcharts.drawio)
