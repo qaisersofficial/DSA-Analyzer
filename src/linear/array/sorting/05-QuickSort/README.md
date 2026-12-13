@@ -38,9 +38,11 @@ written here actually runs.
 4. Is the value smaller than the pivot?
 5. Move it to the left side; count only a real swap
 6. Put the pivot at its correct index
-7. Sort the left side by recursion
-8. Sort the right side by recursion
+7. Sort the smaller side by recursion
+8. Repeat the steps for the larger side in a loop
 9. Array is sorted
+
+> The flowcharts show steps 7 and 8 as two recursive sorts. The code does the same work, but recurses only into the smaller side and loops over the larger one, so sorted input cannot overflow the call stack.
 
 ![Quick Sort cpp file flowchart](../../../../../docs/module-readmes/05-QuickSort/cpp-flowchart.png)
 
@@ -77,7 +79,7 @@ These screenshots are taken from our own project running in VS Code. They show t
 
 ![Sorting Algorithm Comparison](../../../../../docs/module-readmes/05-QuickSort/12-sorting-algorithm-comparison.png)
 
-*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Quick Sort row shows 15 comparisons, 8 swaps and 24 moves, and the output is verified.*
+*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Quick Sort row shows 15 comparisons, 8 swaps and 24 moves, and the output is verified. This screenshot predates a fix: Quick Sort auxiliary space is now shown as O(log n).*
 
 ## Pseudocode
 
@@ -85,11 +87,14 @@ The main working of this module in simple pseudocode:
 
 ```
 QuickSort(array, low, high)
-    if low >= high
-        return
-    pivotIndex = Partition(array, low, high)
-    QuickSort(array, low, pivotIndex - 1)
-    QuickSort(array, pivotIndex + 1, high)
+    while low < high
+        pivotIndex = Partition(array, low, high)
+        if left side is smaller than right side
+            QuickSort(array, low, pivotIndex - 1)
+            low = pivotIndex + 1
+        else
+            QuickSort(array, pivotIndex + 1, high)
+            high = pivotIndex - 1
 
 Partition(array, low, high)
     pivot = array[high]
@@ -108,8 +113,8 @@ Partition(array, low, high)
 |---|---|
 | Best time | O(n log n) |
 | Average time | O(n log n) |
-| Worst time | O(n^2) |
-| Extra space | Average O(log n), worst O(n) |
+| Worst time | O(n²) |
+| Extra space | O(log n) |
 
 ## Points to remember
 
@@ -121,7 +126,7 @@ Partition(array, low, high)
 
 See the real code of this module in our project repository:
 
-- [QuickSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/QuickSort.h)
-- [QuickSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/QuickSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/05-QuickSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/05-QuickSort/QuickSort-flowcharts.drawio)
+- [QuickSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/QuickSort.h)
+- [QuickSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/QuickSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/05-QuickSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/05-QuickSort/QuickSort-flowcharts.drawio)
