@@ -7,6 +7,7 @@
 #include "../linear/array/sorting/HeapSort.h"
 #include "../linear/array/sorting/ShellSort.h"
 #include "PerfStats.h"
+#include "Limits.h"
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
@@ -41,8 +42,9 @@ void DataManager::copyFrom(const DataManager& other) {
 bool DataManager::inputManually() {
     cout << "Enter the size of the array: ";
     int newSize;
-    if (!(cin >> newSize) || newSize <= 0) {
-        cout << "Invalid size. Please enter a positive integer." << endl;
+    if (!(cin >> newSize) || newSize <= 0 || newSize > MAX_ARRAY_SIZE) {
+        cout << "Invalid size. Please enter a number from 1 to "
+             << MAX_ARRAY_SIZE << "." << endl;
         cin.clear();
         cin.ignore(1000, '\n');
         return false;
@@ -54,6 +56,10 @@ bool DataManager::inputManually() {
     for (int i = 0; i < newSize; ++i) {
         cout << "Element [" << i << "]: ";
         while (!(cin >> newData[i])) {
+            if (cin.eof()) { // No more input: keep the old data.
+                delete[] newData;
+                return false;
+            }
             cout << "Invalid input. Please enter an integer: ";
             cin.clear();
             cin.ignore(1000, '\n');
@@ -69,8 +75,9 @@ bool DataManager::inputManually() {
 bool DataManager::generateRandom() {
     cout << "Enter the size of the array: ";
     int newSize;
-    if (!(cin >> newSize) || newSize <= 0) {
-        cout << "Invalid size. Please enter a positive integer." << endl;
+    if (!(cin >> newSize) || newSize <= 0 || newSize > MAX_ARRAY_SIZE) {
+        cout << "Invalid size. Please enter a number from 1 to "
+             << MAX_ARRAY_SIZE << "." << endl;
         cin.clear();
         cin.ignore(1000, '\n');
         return false;
@@ -119,7 +126,6 @@ void DataManager::sortAscending(PerfStats& stats) {
         return;
     }
     BubbleSort::sortAscending(data, size, stats);
-    cout << "Data sorted in ascending order using Bubble Sort." << endl;
 }
 
 void DataManager::sortDescending(PerfStats& stats) {
@@ -128,7 +134,6 @@ void DataManager::sortDescending(PerfStats& stats) {
         return;
     }
     BubbleSort::sortDescending(data, size, stats);
-    cout << "Data sorted in descending order using Bubble Sort." << endl;
 }
 
 void DataManager::sortSelectionAscending(PerfStats& stats) {
@@ -137,7 +142,6 @@ void DataManager::sortSelectionAscending(PerfStats& stats) {
         return;
     }
     SelectionSort::sortAscending(data, size, stats);
-    cout << "Data sorted in ascending order using Selection Sort." << endl;
 }
 
 void DataManager::sortSelectionDescending(PerfStats& stats) {
@@ -146,7 +150,6 @@ void DataManager::sortSelectionDescending(PerfStats& stats) {
         return;
     }
     SelectionSort::sortDescending(data, size, stats);
-    cout << "Data sorted in descending order using Selection Sort." << endl;
 }
 
 void DataManager::sortInsertionAscending(PerfStats& stats) {
@@ -155,7 +158,6 @@ void DataManager::sortInsertionAscending(PerfStats& stats) {
         return;
     }
     InsertionSort::sortAscending(data, size, stats);
-    cout << "Data sorted in ascending order using Insertion Sort." << endl;
 }
 
 void DataManager::sortInsertionDescending(PerfStats& stats) {
@@ -164,7 +166,6 @@ void DataManager::sortInsertionDescending(PerfStats& stats) {
         return;
     }
     InsertionSort::sortDescending(data, size, stats);
-    cout << "Data sorted in descending order using Insertion Sort." << endl;
 }
 
 void DataManager::sortMergeAscending(PerfStats& stats) {
@@ -173,7 +174,6 @@ void DataManager::sortMergeAscending(PerfStats& stats) {
         return;
     }
     MergeSort::sortAscending(data, size, stats);
-    cout << "Data sorted in ascending order using Merge Sort." << endl;
 }
 
 void DataManager::sortMergeDescending(PerfStats& stats) {
@@ -182,7 +182,6 @@ void DataManager::sortMergeDescending(PerfStats& stats) {
         return;
     }
     MergeSort::sortDescending(data, size, stats);
-    cout << "Data sorted in descending order using Merge Sort." << endl;
 }
 
 void DataManager::sortQuickAscending(PerfStats& stats) {
@@ -191,7 +190,6 @@ void DataManager::sortQuickAscending(PerfStats& stats) {
         return;
     }
     QuickSort::sortAscending(data, size, stats);
-    cout << "Data sorted in ascending order using Quick Sort." << endl;
 }
 
 void DataManager::sortQuickDescending(PerfStats& stats) {
@@ -200,7 +198,6 @@ void DataManager::sortQuickDescending(PerfStats& stats) {
         return;
     }
     QuickSort::sortDescending(data, size, stats);
-    cout << "Data sorted in descending order using Quick Sort." << endl;
 }
 
 void DataManager::sortHeapAscending(PerfStats& stats) {
@@ -209,7 +206,6 @@ void DataManager::sortHeapAscending(PerfStats& stats) {
         return;
     }
     HeapSort::sortAscending(data, size, stats);
-    cout << "Data sorted in ascending order using Heap Sort." << endl;
 }
 
 void DataManager::sortHeapDescending(PerfStats& stats) {
@@ -218,7 +214,6 @@ void DataManager::sortHeapDescending(PerfStats& stats) {
         return;
     }
     HeapSort::sortDescending(data, size, stats);
-    cout << "Data sorted in descending order using Heap Sort." << endl;
 }
 
 void DataManager::sortShellAscending(PerfStats& stats) {
@@ -227,7 +222,6 @@ void DataManager::sortShellAscending(PerfStats& stats) {
         return;
     }
     ShellSort::sortAscending(data, size, stats);
-    cout << "Data sorted in ascending order using Shell Sort." << endl;
 }
 
 void DataManager::sortShellDescending(PerfStats& stats) {
@@ -236,7 +230,6 @@ void DataManager::sortShellDescending(PerfStats& stats) {
         return;
     }
     ShellSort::sortDescending(data, size, stats);
-    cout << "Data sorted in descending order using Shell Sort." << endl;
 }
 
 void DataManager::display() const {
