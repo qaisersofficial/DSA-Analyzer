@@ -78,7 +78,7 @@ These screenshots are taken from our own project running in VS Code. They show t
 
 ![Sorting Algorithm Comparison](../../../../../docs/module-readmes/04-MergeSort/12-sorting-algorithm-comparison.png)
 
-*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Merge Sort row shows 16 comparisons, 0 swaps and 48 moves, and the output is verified.*
+*Figure 12: Sorting Algorithm Comparison. All seven sorting algorithms run on the same 8 elements. In this run the Merge Sort row shows 16 comparisons, 0 swaps and 48 moves, and the output is verified. This screenshot predates a fix: Quick Sort auxiliary space is now shown as O(log n).*
 
 ## Pseudocode
 
@@ -113,7 +113,7 @@ MergeSort(array, left, right)
 
 See the real code of this module in our project repository:
 
-- [MergeSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/MergeSort.h)
-- [MergeSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/src/linear/array/sorting/MergeSort.cpp)
-- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/04-MergeSort/README.md)
-- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/sammar-work/docs/module-readmes/04-MergeSort/MergeSort-flowcharts.drawio)
+- [MergeSort.h](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/MergeSort.h)
+- [MergeSort.cpp](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/src/linear/array/sorting/MergeSort.cpp)
+- [Module notes and flowcharts](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/04-MergeSort/README.md)
+- [Flowcharts draw.io file](https://github.com/qaisersofficial/DSA-Analyzer/blob/Master/docs/module-readmes/04-MergeSort/MergeSort-flowcharts.drawio)
